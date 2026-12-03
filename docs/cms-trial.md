@@ -43,4 +43,8 @@ Verified out/ artifact → GitHub Pages → updated French message on the live t
 
 ## Verification boundary
 
-The bootstrap can verify Markdown-to-HTML rendering, the GitHub Actions build and the public Pages deployment. It cannot verify the hosted CMS form, GitHub App commit, invitation delivery or email-only editor experience until the owner completes the account steps above. No claim of a completed CMS round-trip should be made before that test.
+On 2026-12-03, the [initial bootstrap run](https://github.com/SBoudrias/compagnie-medievale/actions/runs/47213707036) passed every CI and deployment step. All 12 unit tests passed, with 100% coverage for the content loader and home page. The export check verified the rendered Markdown, and the live smoke test verified the deployed commit and HTTP 200 responses for the home page and its Next.js assets.
+
+We did not perform a visual browser check because no browser with the bise extension was open. This is a hello-world layout, not a completed mobile accessibility or design review.
+
+We cannot verify the hosted CMS form, GitHub App commit, invitation delivery or email-only editor experience until the owner completes the account steps above. No claim of a completed CMS round-trip should be made before that test.
