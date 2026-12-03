@@ -1,0 +1,101 @@
+# Club site plan
+
+## Goal and current scope
+
+We are testing the publishing workflow before we design or migrate the club site. The bootstrap contains one French Markdown entry, one Next.js page and a deployment to GitHub Pages. It is a hello-world test, not a proposed visual design or a replacement for the current site at <https://compagniemedievale.ca/>.
+
+The public repository is <https://github.com/SBoudrias/compagnie-medievale>. The test site is <https://sboudrias.github.io/compagnie-medievale/>. The local clone is `~/github/compagnie-medievale`, registered as the `compagnie-medievale` bise project.
+
+## Decisions
+
+- We use a public repository because the site content is public and GitHub Pages can host the static export without a paid plan. Do not commit member details, private calendar events, credentials or unpublished personal information.
+- We use Next.js with `output: 'export'` because the site must run entirely on static hosting. Build-time React rendering and Markdown loading produce files in `out/`; no Next.js server, API routes, server actions, middleware or runtime secrets are required or deployed.
+- We use GitHub Actions and the official Pages artifact deployment because a commit should run checks, build the site and publish the verified files without manual copying.
+- We use Pages CMS because editors can be invited by email without creating GitHub accounts. The GitHub owner connects the repository once. Editors then change the content exposed in `.pages.yml`, and each save becomes a Git commit. Pages CMS is an external editing service; it is not a server component of the public site.
+- We keep Markdown in Git so the content remains portable. Sveltia CMS is the fallback if the club rejects the Pages CMS editing experience. We have not configured Sveltia; its GitHub authentication and editor access would need a separate decision.
+- We will redesign the site for mobile use. Single-page versus multiple-page navigation is not a constraint, so we can choose the structure after we inventory the content.
+
+## Architecture
+
+```text
+Editor → hosted Pages CMS → GitHub App → commit on main
+                                            ↓
+                               GitHub Actions quality checks
+                                            ↓
+                               Next.js static export to out/
+                                            ↓
+                                      GitHub Pages
+```
+
+The initial code stays in one package because a monorepo would add overhead without separating any useful responsibilities yet.
+
+| Path                       | Purpose                                                                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `.pages.yml`               | A restricted French home collection; editors can edit the existing entry but cannot create, rename or delete entries in this trial.  |
+| `content/fr/home.md`       | YAML `title` and Markdown body for the hello-world page.                                                                             |
+| `lib/content.ts`           | Loads and validates the Markdown during the build. A missing or empty title/body fails the build instead of publishing a blank page. |
+| `app/page.tsx`             | Renders the validated title and Markdown. Raw HTML is skipped and unsafe link protocols are filtered by `react-markdown`.            |
+| `app/globals.css`          | Readable system type, a narrow reading column and small-screen wrapping; no design system or brand treatment.                        |
+| `next.config.ts`           | Static export, trailing slashes and `/compagnie-medievale` as the project Pages base path.                                           |
+| `.github/workflows/ci.yml` | Quality checks, export verification, artifact deployment and live smoke test.                                                        |
+| `docs/cms-trial.md`        | Owner setup and the editor acceptance test.                                                                                          |
+
+The app does not call any model provider. If we add model-assisted tooling later, all model access must go through the Datadog AI gateway.
+
+## French first, with optional English translations
+
+French is the source language. For the eventual site, we will pair files by a stable page slug, with French in `content/fr/<slug>.md` and optional translations in `content/en/<slug>.md`.
+
+When someone requests an English page, we will use the English file if it exists. Otherwise, we will show the French content for that page, mark the content language as French and explain the fallback. We will not silently machine-translate text or hide an otherwise available French page. Each translated page needs its own title and body; a deliberately incomplete translation should not replace the complete French page.
+
+Language links must preserve the current page. We will decide the final route shape, canonical links and `hreflang` entries with the information architecture. Only the French hello-world route exists in this bootstrap; routing and translation fallback are planned, not implemented here.
+
+## Google Calendar near the top of the new home page
+
+Upcoming practices and events should be front and center on mobile, before long introductory copy. We will start with a responsive embed of a dedicated public Google Calendar, using agenda mode on small screens and an ordinary link to open or subscribe to the calendar. Google serves the event data, so calendar updates do not require a site rebuild or a server.
+
+Only a calendar intended for public viewing may be embedded. We need its public calendar ID, intended time zone, publishing permissions and a decision about which events belong there. A private members calendar must not be made public to satisfy the integration. The embed creates requests to Google; we will check the club privacy requirements before enabling it.
+
+If the embed is not readable or accessible enough, we can assess a browser-only Calendar API view of that public calendar. That alternative needs a browser-visible, referrer-restricted API key and a quota decision. We will not put a secret in the bundle or proxy calendar data through a server. We have not added a calendar integration to this hello-world test because the club has not supplied the public calendar yet.
+
+## Mobile-first redesign
+
+We will start with small screens and test at 320–430 CSS pixels before adding wider layouts. The new site should expose the next practice/event and the joining/contact action without a long scroll. Navigation must work by touch and keyboard, text must remain readable without zooming, controls need comfortable touch targets, and layouts must not scroll sideways. We will check heading structure, contrast, focus visibility, reduced-motion preferences and image sizes during the design phase.
+
+We have not chosen colors, typography, photos, a one-page layout or a multi-page layout. The bootstrap deliberately avoids making those design decisions.
+
+## Development and quality checks
+
+We follow the relevant setup in `SBoudrias/cocktails`: Node 24+, Yarn 4.18.0 with `node-modules` linking, strict TypeScript, type-aware oxlint, oxfmt, Knip, Vitest with V8 coverage, Next.js static export, and `SBoudrias/fast-setup-node` pinned to the same commit in CI. We do not copy the recipe schemas, monorepo orchestration, PWA checks, Codecov integration or content-specific workflows because they do not apply to this trial.
+
+```sh
+corepack yarn install --immutable
+corepack yarn dev
+# Open http://localhost:3000/compagnie-medievale/
+
+corepack yarn lint   # Next route types, TypeScript, oxlint, oxfmt check
+corepack yarn knip   # Unused code and dependencies
+corepack yarn test   # Content validation and page rendering, with coverage
+corepack yarn build  # Export, then check rendered CMS content and local asset paths
+```
+
+CI runs on pushes to `main`, pull requests and manual dispatch. Publication happens only from `main`, after every check succeeds. The deploy job uses short-lived GitHub credentials with Pages write permission; no stored deployment token is required. The smoke test waits for the deployed commit marker and checks that the home page and referenced Next.js assets return HTTP 200. A failed build leaves the previously published site in place. The Pages CMS App still needs write access to `main` for the direct-save trial.
+
+## Open questions after the trial
+
+1. Do the owner and an email-only editor find Pages CMS comfortable enough to use?
+2. Which public Google Calendar should appear, in what time zone, and which events may be public?
+3. Which existing content should move, which pages should exist, and what needs an English translation first?
+4. What brand assets, photos, contact details and accessibility requirements should guide the redesign?
+5. Who can publish, who reviews changes, and should direct publishing remain the rule after the trial?
+6. When should `compagniemedievale.ca` move? The current domain and DNS are unchanged; we will decide redirects and cutover only after the community approves the new site.
+
+## Reference documentation
+
+- [Reference project](https://github.com/SBoudrias/cocktails)
+- [Next.js static exports](https://nextjs.org/docs/app/guides/static-exports)
+- [Custom GitHub Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+- [Pages CMS quick start](https://pagescms.org/docs/quick-start/)
+- [Pages CMS collections and files](https://pagescms.org/docs/configuration/content/)
+- [Pages CMS email collaborators](https://pagescms.org/docs/guides/collaborators/)
+- [Google Calendar website embed](https://support.google.com/calendar/answer/41207)

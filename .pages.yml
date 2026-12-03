@@ -1,0 +1,22 @@
+content:
+  - name: home-fr
+    label: Accueil (français)
+    type: collection
+    path: content/fr
+    format: yaml-frontmatter
+    subfolders: false
+    operations:
+      create: false
+      rename: false
+      delete: false
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: body
+        label: Message
+        type: rich-text
+        required: true
+        options:
+          media: false

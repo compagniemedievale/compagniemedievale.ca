@@ -1,0 +1,46 @@
+# Pages CMS publishing trial
+
+## What is ready
+
+The test site reads `content/fr/home.md` during the Next.js build. `.pages.yml` exposes its `title` and `body` in a French home collection. Editors can change the existing file, but the trial does not let them create, rename or delete entries. There is no media library, migrated club content, custom domain, calendar or finished design.
+
+Saving an edit to `main` in Pages CMS creates a commit. GitHub Actions then checks types, lint, formatting, unused code, tests and the static export before deploying to GitHub Pages. If a check fails, GitHub Pages keeps the last successful deployment; the failed run is visible in Actions.
+
+## Owner setup: these steps need your account
+
+1. Open <https://app.pagescms.org/> and sign in with your `SBoudrias` GitHub account. Complete the sign-in and authorization prompts yourself.
+2. Install the Pages CMS GitHub App at <https://github.com/apps/pages-cms/installations/new>. Select the `SBoudrias` account and choose **Only select repositories → compagnie-medievale**. Review the permissions before accepting. The app needs to write content commits; the public site itself needs no credentials.
+3. Return to <https://app.pagescms.org/>, search for `SBoudrias/compagnie-medievale`, open it and select the **main** branch. Confirm that **Accueil (français)** lists `home.md` with the **Titre** and **Message** fields. The configuration is already committed; do not generate a replacement configuration.
+4. Open **Collaborators → Invite collaborator** inside that project. Invite yourself at a second email address first, then invite the club editors after the test succeeds. Email-only editors do not need GitHub accounts. The invitation must be sent by the owner; do not add these editors as GitHub repository collaborators just for this test. The official instructions are at <https://pagescms.org/docs/guides/collaborators/>.
+
+GitHub App installation, sign-in, authorization and editor invitations have not been performed by the bootstrap agent. Keep the app restricted to this repository when possible. The hosted service controls email delivery, collaboration limits and pricing; review its current terms before broader adoption.
+
+## First edit-to-publish test
+
+1. As the owner, open **Accueil (français) → home.md** in Pages CMS on `main`.
+2. Add a recognizable short sentence to **Message**, for example `Test de publication du club réussi.`, then choose **Save**. Keep both the title and message non-empty.
+3. Confirm the content commit appears at <https://github.com/SBoudrias/compagnie-medievale/commits/main/>.
+4. Open <https://github.com/SBoudrias/compagnie-medievale/actions> and wait for **CI and Pages** on that commit to pass, including **Deploy and verify GitHub Pages**. A save does not publish instantly; the checks and build run first.
+5. Open <https://sboudrias.github.io/compagnie-medievale/> and confirm that the sentence appears. Reload if an older page is cached.
+6. Accept the test invitation with the exact email address that received it, and repeat a small edit as the email-only collaborator. Confirm that the editor can change the message without a GitHub account.
+7. Remove the test sentence through Pages CMS when finished, so the removal also exercises the same workflow.
+
+The two-line flow is:
+
+```text
+Pages CMS save → content/fr/home.md commit on main → CI checks and static export.
+Verified out/ artifact → GitHub Pages → updated French message on the live test site.
+```
+
+## If a save does not publish
+
+- If the repository is missing in Pages CMS, check the GitHub App installation and repository selection. Manage installations at <https://github.com/settings/installations>.
+- If the collection is missing or malformed, compare the CMS view with [the committed configuration](https://github.com/SBoudrias/compagnie-medievale/blob/main/.pages.yml). Do not paste tokens into the configuration or Markdown.
+- If a check fails, read the failed step in [Actions](https://github.com/SBoudrias/compagnie-medievale/actions). A missing title/body or malformed front matter should block publication. Fix the content and save again. Code or formatting failures may need a developer.
+- If an invitation does not arrive, check the recipient address and spam folder, then resend from **Collaborators**. Do not weaken GitHub repository permissions as a workaround.
+- If the deployment succeeds but an old page appears, check the commit and reload. The automated smoke test verifies the deployed commit marker and asset responses.
+- To undo an unwanted published edit, restore the previous title/message in Pages CMS and save. The correction creates a new commit and deployment, so the history remains available.
+
+## Verification boundary
+
+The bootstrap can verify Markdown-to-HTML rendering, the GitHub Actions build and the public Pages deployment. It cannot verify the hosted CMS form, GitHub App commit, invitation delivery or email-only editor experience until the owner completes the account steps above. No claim of a completed CMS round-trip should be made before that test.
