@@ -9,9 +9,11 @@ import {
 
 describe('calendar config', () => {
   it('starts unconfigured so the live site stays unchanged', () => {
-    expect(calendarConfig.id).toBe('');
-    expect(calendarConfig.timezone).toBe('America/Montreal');
-    expect(isCalendarConfigured(calendarConfig)).toBe(false);
+    expect(calendarConfig.id).toBe(
+      '2kbrtomk8c3kvlde64tt8moj2k@group.calendar.google.com',
+    );
+    expect(calendarConfig.timezone).toBe('America/Toronto');
+    expect(isCalendarConfigured(calendarConfig)).toBe(true);
   });
 
   it('treats whitespace-only ids as unconfigured', () => {

@@ -1,9 +1,9 @@
 export type CalendarConfig = {
   /**
    * Identifiant du calendrier Google PUBLIC du club (ex. « abc123@group.calendar.google.com »).
-   * Laisser vide tant que le club n'a pas fourni le calendrier : le module
-   * d'agenda est alors absent de la page. Ne jamais mettre ici un calendrier
-   * privé ou réservé aux membres.
+   * Le club publie déjà ce calendrier sur compagniemedievale.ca. Laisser vide
+   * masque le module d'agenda. Ne jamais mettre ici un calendrier privé ou
+   * réservé aux membres.
    */
   id: string;
   /**
@@ -13,8 +13,8 @@ export type CalendarConfig = {
 };
 
 export const calendarConfig: CalendarConfig = {
-  id: '',
-  timezone: 'America/Montreal',
+  id: '2kbrtomk8c3kvlde64tt8moj2k@group.calendar.google.com',
+  timezone: 'America/Toronto',
 };
 
 export function isCalendarConfigured(config: CalendarConfig): boolean {
