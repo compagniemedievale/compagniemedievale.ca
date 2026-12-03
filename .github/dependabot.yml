@@ -1,0 +1,38 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      nextjs:
+        patterns:
+          - next
+          - '@next/*'
+          - next-*
+      react:
+        patterns:
+          - react
+          - react-dom
+          - '@types/react'
+          - '@types/react-dom'
+      testing:
+        patterns:
+          - vitest
+          - '@vitest/*'
+      typescript:
+        patterns:
+          - typescript
+          - '@types/node'
+      linting:
+        patterns:
+          - oxlint
+          - oxfmt
+          - knip
+          - nano-staged
+          - jscpd

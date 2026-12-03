@@ -6,6 +6,12 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import Markdown from 'react-markdown';
 import { readHomeContent } from '../lib/content.ts';
 
+// Keep in sync with next.config.ts: the PR-preview workflow builds with
+// NEXT_PUBLIC_BASE_PATH=/pr-preview/pr-N, and this check must verify the
+// export under whichever base path it was built with.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '/compagniemedievale.ca';
+const assetPattern = new RegExp(`(?:src|href)="(${basePath}/_next/[^"?#]+)`, 'g');
+
 const html = await readFile('out/index.html', 'utf8');
 const { title, body } = await readHomeContent();
 
@@ -19,12 +25,10 @@ assert.ok(
   'The exported body must render the Markdown managed by Pages CMS.',
 );
 
-const assets = [
-  ...html.matchAll(/(?:src|href)="(\/compagniemedievale\.ca\/_next\/[^"?#]+)/g),
-];
-assert.ok(assets.length > 0, 'Next.js assets must use the GitHub Pages base path.');
+const assets = [...html.matchAll(assetPattern)];
+assert.ok(assets.length > 0, 'Next.js assets must use the build base path.');
 for (const [, url] of assets) {
-  await access(resolve('out', url.replace('/compagniemedievale.ca/', '')));
+  await access(resolve('out', url.replace(`${basePath}/`, '')));
 }
 
 process.stdout.write(

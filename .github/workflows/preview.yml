@@ -1,0 +1,129 @@
+name: PR Preview
+
+# The PR preview pipeline: on every PR push, build the static export with
+# the app mounted under /compagniemedievale.ca/pr-preview/pr-N (same GitHub
+# Pages site, its own path), commit it to the gh-pages branch, verify the
+# URL serves, and link it on the PR. When the PR closes, its folder is
+# removed from the branch. Everything runs with the workflow's own
+# GITHUB_TOKEN — no secrets, no external accounts. Fork PRs get no preview:
+# GitHub keeps their token read-only, so the preview jobs are skipped.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# A newer push to the same PR cancels a publish nobody waits on; the closed
+# run that replaces it also cleans the folder up.
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  # Same Pages site as production, one folder per PR. The base path the
+  # export is built under (next.config.ts) — a project Pages site serves
+  # everything under the repo segment, so previews nest inside it.
+  PREVIEW_BASE_PATH: /compagniemedievale.ca/pr-preview/pr-${{ github.event.number }}
+  PREVIEW_URL: https://compagniemedievale.github.io/compagniemedievale.ca/pr-preview/pr-${{ github.event.number }}/
+
+jobs:
+  preview:
+    name: Build and publish the preview
+    if: >-
+      github.event.action != 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: SBoudrias/fast-setup-node@95d68654de46bf028db39ab4106675eb11017e98 # v1, same as cocktails
+
+      # Builds under the preview base path; tools/verify-export.ts (run by
+      # yarn build) checks the export against the same NEXT_PUBLIC_BASE_PATH.
+      - name: Build the export under the preview path
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ env.PREVIEW_BASE_PATH }}
+        run: yarn build
+
+      # tools/gh-pages.ts publishes pr-preview/pr-N on the gh-pages branch
+      # through a scratch clone and retries on a fresh clone if the push
+      # loses a race with another writer (the production deploy and other
+      # PR previews commit to the same branch). Pushes go through gh's
+      # credential helper: no secret beyond the job's own token.
+      - name: Publish to gh-pages/pr-preview/pr-N
+        env:
+          SITE_URL: ${{ github.server_url }}/${{ github.repository }}.git
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.number }}
+        run: |
+          set -eu
+          git config --global credential.helper '!gh auth git-credential'
+          node tools/gh-pages.ts preview "$PR" out
+
+      # Branch-based Pages builds run asynchronously after the push: smoke
+      # retries until the preview URL serves this run's build revision and
+      # its assets — the same check the production deploy runs.
+      - name: Verify the live preview URL
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ env.PREVIEW_BASE_PATH }}
+          SMOKE_TIMEOUT_S: '300'
+        run: node tools/smoke.ts "$PREVIEW_URL"
+
+      # One comment per PR, edited in place on every push — identified by a
+      # hidden marker, so the thread never accumulates preview links.
+      - name: Link the preview on the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body="<!-- pr-preview -->
+          **Preview:** $PREVIEW_URL
+
+          Built from ${GITHUB_SHA:0:7}. Updated on every push; removed when the PR closes."
+          existing=$(
+            gh api "repos/${{ github.repository }}/issues/${{ github.event.number }}/comments" \
+              --jq ".[] | select(.body | contains(\"<!-- pr-preview -->\")) | .id" \
+              | head -n1
+          )
+          if [ -n "$existing" ]; then
+            gh api --method PATCH "repos/${{ github.repository }}/issues/comments/$existing" \
+              -f body="$body" >/dev/null
+          else
+            gh api --method POST "repos/${{ github.repository }}/issues/${{ github.event.number }}/comments" \
+              -f body="$body" >/dev/null
+          fi
+
+  cleanup:
+    name: Remove the closed PR's preview
+    if: >-
+      github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Remove pr-preview/pr-N from gh-pages
+        env:
+          SITE_URL: ${{ github.server_url }}/${{ github.repository }}.git
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.number }}
+        run: |
+          set -eu
+          git config --global credential.helper '!gh auth git-credential'
+          node tools/gh-pages.ts cleanup "$PR"
+      - name: Mark the preview comment as closed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(
+            gh api "repos/${{ github.repository }}/issues/${{ github.event.number }}/comments" \
+              --jq ".[] | select(.body | contains(\"<!-- pr-preview -->\")) | .id" \
+              | head -n1
+          ) || true
+          if [ -n "$existing" ]; then
+            gh api --method PATCH "repos/${{ github.repository }}/issues/comments/$existing" \
+              -f body="<!-- pr-preview -->
+          Preview removed — this PR was closed." >/dev/null
+          fi

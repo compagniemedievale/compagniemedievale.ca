@@ -27,38 +27,89 @@ jobs:
         run: yarn knip
       - name: Unit tests with coverage
         run: yarn test
+      # Tokenless upload — the repo is public, so the default GITHUB_TOKEN
+      # carries the report (codecov-action supports public repos without a
+      # token). The blocking coverage gate is the 100% thresholds in
+      # vitest.config.ts; this upload only mirrors the numbers. Skipped on
+      # fork PRs, where the token cannot authenticate the upload.
+      - uses: codecov/codecov-action@v7
+        if: >-
+          github.event_name != 'pull_request' ||
+          github.event.pull_request.head.repo.full_name == github.repository
       - name: Build and verify the static export
         run: yarn build
-      - name: Upload the GitHub Pages artifact
+      # Only the verified export reaches the Pages site: the deploy job
+      # publishes exactly this artifact to the gh-pages branch.
+      - name: Upload the verified export
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
           path: out
 
   deploy:
-    name: Deploy and verify GitHub Pages
+    name: Publish the export to the gh-pages branch
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: read
-      pages: write
-      id-token: write
+      # Writes a commit to the gh-pages branch (the Pages source).
+      contents: write
     concurrency:
-      group: github-pages
+      # Serialize production deploys onto gh-pages. PR previews commit to
+      # the same branch from their own workflow; those races are retried on
+      # a fresh clone by tools/gh-pages.ts, never cancelled mid-publish.
+      group: gh-pages-writer
       cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - name: Deploy the verified artifact
-        id: deploy
-        uses: actions/deploy-pages@v5
+      - uses: actions/checkout@v7
+
+      # Download the artifact built by the verify job — the same bytes the
+      # old workflow-based deploy served. The deploy commit carries exactly
+      # the export the gates checked.
+      - name: Download the verified export
+        uses: actions/download-artifact@v7
+        with:
+          name: github-pages
+          path: artifact
+
+      # Publish through a scratch clone of gh-pages, never the main
+      # checkout: the main checkout carries node_modules and build caches
+      # that must not leak into the deploy tree. A push that loses a race
+      # with another writer retries on a fresh clone.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      # tools/gh-pages.ts publishes through a scratch clone of gh-pages and
+      # retries on a fresh clone if the push loses a race with a PR preview
+      # writing to the same branch. Pushes go through gh's credential
+      # helper: no token in argv or remotes, no secret beyond the job's own
+      # token.
+      - name: Publish to gh-pages
+        env:
+          SITE_URL: ${{ github.server_url }}/${{ github.repository }}.git
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git config --global credential.helper '!gh auth git-credential'
+          node tools/gh-pages.ts deploy artifact/artifact.tar
+
+  smoke:
+    name: Verify the live Pages site
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
           package-manager-cache: false
       - name: Verify the live commit and assets
-        run: node tools/smoke.ts '${{ steps.deploy.outputs.page_url }}'
+        env:
+          # Branch-based Pages builds run after the push; allow queue time.
+          SMOKE_TIMEOUT_S: '300'
+        run: node tools/smoke.ts 'https://compagniemedievale.github.io/compagniemedievale.ca/'

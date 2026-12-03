@@ -10,8 +10,10 @@
     "lint": "yarn typecheck && oxlint . --type-aware && oxfmt . --check",
     "format": "oxfmt .",
     "knip": "knip",
+    "jscpd": "jscpd",
     "test": "vitest run --coverage",
-    "smoke": "node tools/smoke.ts"
+    "smoke": "node tools/smoke.ts",
+    "prepare": "git config --local include.path ../.gitconfig || true"
   },
   "dependencies": {
     "gray-matter": "4.0.3",
@@ -25,7 +27,9 @@
     "@types/react": "19.3.2",
     "@types/react-dom": "19.3.0",
     "@vitest/coverage-v8": "5.1.2",
+    "jscpd": "5.4.3",
     "knip": "6.48.0",
+    "nano-staged": "1.0.2",
     "oxfmt": "0.80.0",
     "oxlint": "1.95.0",
     "oxlint-tsgolint": "7.0.2009",

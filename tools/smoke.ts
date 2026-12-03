@@ -9,7 +9,20 @@ assert.ok(
 );
 assert.ok(revision, 'Set GITHUB_SHA to the deployed commit to verify the live revision.');
 
-const deadline = Date.now() + 120_000;
+// Keep in sync with next.config.ts: the PR-preview workflow builds with
+// NEXT_PUBLIC_BASE_PATH=/compagniemedievale.ca/pr-preview/pr-N and smoke
+// checks the preview URL with the same variable set.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '/compagniemedievale.ca';
+// Same env knob the cocktails repo uses: branch-based Pages builds go live
+// asynchronously, so the CI smoke step allows a longer wait than the default.
+const timeoutSeconds = Number(process.env.SMOKE_TIMEOUT_S ?? 120);
+assert.ok(
+  Number.isInteger(timeoutSeconds) && timeoutSeconds > 0,
+  'SMOKE_TIMEOUT_S must be a positive integer.',
+);
+const assetPattern = new RegExp(`(?:src|href)="(${basePath}/_next/[^"?#]+)`, 'g');
+
+const deadline = Date.now() + timeoutSeconds * 1_000;
 let failure = 'No response received.';
 
 while (Date.now() < deadline) {
@@ -24,9 +37,7 @@ while (Date.now() < deadline) {
     assert.ok(html.includes('<html lang="fr"'));
     assert.ok(html.includes('<main>') && html.includes('<h1>'));
 
-    const assets = [
-      ...html.matchAll(/(?:src|href)="(\/compagniemedievale\.ca\/_next\/[^"?#]+)/g),
-    ];
+    const assets = [...html.matchAll(assetPattern)];
     assert.ok(assets.length > 0, 'The live page must reference project assets.');
     for (const [, asset] of assets) {
       const result = await fetch(new URL(asset, url), {

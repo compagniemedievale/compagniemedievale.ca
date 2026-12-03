@@ -26,6 +26,7 @@ export default async function HomePage() {
               src={buildCalendarEmbedUrl(calendarConfig)}
               title="Calendrier public des activités de la Compagnie médiévale"
               loading="lazy"
+              sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
             />
           </div>
           <p className="calendar-link">

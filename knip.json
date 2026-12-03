@@ -1,5 +1,16 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["tools/*.ts"],
+  // nano-staged is run by the .gitconfig pre-commit hook, not imported.
+  "ignoreDependencies": ["nano-staged"],
+  "entry": [
+    "app/**/page.tsx",
+    "app/**/layout.tsx",
+    "app/globals.css",
+    "tools/*.ts",
+    "public/**",
+    "next-env.d.ts"
+  ],
+  // CMS-managed Markdown is data, not code; knip never reports on it.
+  "ignore": ["content/**"],
   "project": ["**/*.{ts,tsx}"]
 }
