@@ -41,6 +41,7 @@ export default async function HomePage() {
         </section>
       )}
       <h1>{title}</h1>
+      <p id="preview-marker">Test de prévisualisation du PR</p>
       <Markdown skipHtml>{body}</Markdown>
     </main>
   );
