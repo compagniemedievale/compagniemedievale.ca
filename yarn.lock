@@ -1643,9 +1643,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"compagnie-medievale@workspace:.":
+"compagniemedievale.ca@workspace:.":
   version: 0.0.0-use.local
-  resolution: "compagnie-medievale@workspace:."
+  resolution: "compagniemedievale.ca@workspace:."
   dependencies:
     "@types/node": "npm:26.6.10"
     "@types/react": "npm:19.3.2"

@@ -4,7 +4,7 @@
 
 We are testing the publishing workflow before we design or migrate the club site. The bootstrap contains one French Markdown entry, one Next.js page and a deployment to GitHub Pages. It is a hello-world test, not a proposed visual design or a replacement for the current site at <https://compagniemedievale.ca/>.
 
-The public repository is <https://github.com/SBoudrias/compagnie-medievale>. The test site is <https://sboudrias.github.io/compagnie-medievale/>. The local clone is `~/github/compagnie-medievale`, registered as the `compagnie-medievale` bise project.
+The public repository is <https://github.com/compagniemedievale/compagniemedievale.ca>. The test site is <https://compagniemedievale.github.io/compagniemedievale.ca/>. The local clone is `~/github/compagnie-medievale`, registered as the `compagnie-medievale` bise project.
 
 ## Decisions
 
@@ -14,6 +14,21 @@ The public repository is <https://github.com/SBoudrias/compagnie-medievale>. The
 - We use Pages CMS because editors can be invited by email without creating GitHub accounts. The GitHub owner connects the repository once. Editors then change the content exposed in `.pages.yml`, and each save becomes a Git commit. Pages CMS is an external editing service; it is not a server component of the public site.
 - We keep Markdown in Git so the content remains portable. Sveltia CMS is the fallback if the club rejects the Pages CMS editing experience. We have not configured Sveltia; its GitHub authentication and editor access would need a separate decision.
 - We will redesign the site for mobile use. Single-page versus multiple-page navigation is not a constraint, so we can choose the structure after we inventory the content.
+
+## Organization and logo
+
+We transferred the repository to the `compagniemedievale` organization on GitHub Free and renamed it `compagniemedievale.ca`. `SBoudrias` remains an organization administrator. The clone path and bise project name above stay unchanged, and the clone fetches over HTTPS and pushes over SSH.
+
+The organization avatar uses the actual club logo. We found it on the club home page, where the structured data identifies it as the organization logo:
+
+- Source page: <https://compagniemedievale.ca/>
+- Source image: <https://compagniemedievale.ca/wp-content/uploads/2020/07/cropped-logo_cm_02_a.jpg>
+- Original 512 × 512 JPEG: [`assets/club-logo-source.jpg`](assets/club-logo-source.jpg)
+- Square 512 × 512 PNG for the GitHub avatar: [`assets/compagniemedievale-logo.png`](assets/compagniemedievale-logo.png)
+
+We converted the JPEG to PNG without cropping or resizing. The user created the organization and uploaded the avatar; we verified that the public organization avatar shows the club emblem. The copy in Downloads is `~/Downloads/compagniemedievale-logo.png`. These files are retained for the organization setup, not added to the hello-world page as a design change.
+
+The repository name matches the existing `compagniemedievale.ca` domain, but the test site still uses the GitHub Pages URL. We have not changed DNS, configured a custom domain or replaced the current club site.
 
 ## Architecture
 
@@ -36,7 +51,7 @@ The initial code stays in one package because a monorepo would add overhead with
 | `lib/content.ts`           | Loads and validates the Markdown during the build. A missing or empty title/body fails the build instead of publishing a blank page. |
 | `app/page.tsx`             | Renders the validated title and Markdown. Raw HTML is skipped and unsafe link protocols are filtered by `react-markdown`.            |
 | `app/globals.css`          | Readable system type, a narrow reading column and small-screen wrapping; no design system or brand treatment.                        |
-| `next.config.ts`           | Static export, trailing slashes and `/compagnie-medievale` as the project Pages base path.                                           |
+| `next.config.ts`           | Static export, trailing slashes and `/compagniemedievale.ca` as the project Pages base path.                                         |
 | `.github/workflows/ci.yml` | Quality checks, export verification, artifact deployment and live smoke test.                                                        |
 | `docs/cms-trial.md`        | Owner setup and the editor acceptance test.                                                                                          |
 
@@ -71,7 +86,7 @@ We follow the relevant setup in `SBoudrias/cocktails`: Node 24+, Yarn 4.18.0 wit
 ```sh
 corepack yarn install --immutable
 corepack yarn dev
-# Open http://localhost:3000/compagnie-medievale/
+# Open http://localhost:3000/compagniemedievale.ca/
 
 corepack yarn lint   # Next route types, TypeScript, oxlint, oxfmt check
 corepack yarn knip   # Unused code and dependencies

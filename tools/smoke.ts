@@ -3,7 +3,10 @@ import { setTimeout } from 'node:timers/promises';
 
 const url = process.argv[2];
 const revision = process.env.GITHUB_SHA;
-assert.ok(url, 'Usage: yarn smoke https://sboudrias.github.io/compagnie-medievale/');
+assert.ok(
+  url,
+  'Usage: yarn smoke https://compagniemedievale.github.io/compagniemedievale.ca/',
+);
 assert.ok(revision, 'Set GITHUB_SHA to the deployed commit to verify the live revision.');
 
 const deadline = Date.now() + 120_000;
@@ -22,7 +25,7 @@ while (Date.now() < deadline) {
     assert.ok(html.includes('<main>') && html.includes('<h1>'));
 
     const assets = [
-      ...html.matchAll(/(?:src|href)="(\/compagnie-medievale\/_next\/[^"?#]+)/g),
+      ...html.matchAll(/(?:src|href)="(\/compagniemedievale\.ca\/_next\/[^"?#]+)/g),
     ];
     assert.ok(assets.length > 0, 'The live page must reference project assets.');
     for (const [, asset] of assets) {

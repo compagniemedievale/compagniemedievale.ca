@@ -2,7 +2,7 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   output: 'export',
-  basePath: '/compagnie-medievale',
+  basePath: '/compagniemedievale.ca',
   trailingSlash: true,
   reactStrictMode: true,
   images: { unoptimized: true },

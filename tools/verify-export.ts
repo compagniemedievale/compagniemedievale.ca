@@ -20,11 +20,11 @@ assert.ok(
 );
 
 const assets = [
-  ...html.matchAll(/(?:src|href)="(\/compagnie-medievale\/_next\/[^"?#]+)/g),
+  ...html.matchAll(/(?:src|href)="(\/compagniemedievale\.ca\/_next\/[^"?#]+)/g),
 ];
 assert.ok(assets.length > 0, 'Next.js assets must use the GitHub Pages base path.');
 for (const [, url] of assets) {
-  await access(resolve('out', url.replace('/compagnie-medievale/', '')));
+  await access(resolve('out', url.replace('/compagniemedievale.ca/', '')));
 }
 
 process.stdout.write(
