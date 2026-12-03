@@ -81,6 +81,8 @@ corepack yarn build  # Export, then check rendered CMS content and local asset p
 
 CI runs on pushes to `main`, pull requests and manual dispatch. Publication happens only from `main`, after every check succeeds. The deploy job uses short-lived GitHub credentials with Pages write permission; no stored deployment token is required. The smoke test waits for the deployed commit marker and checks that the home page and referenced Next.js assets return HTTP 200. A failed build leaves the previously published site in place. The Pages CMS App still needs write access to `main` for the direct-save trial.
 
+We exclude `content/**` from oxfmt because Pages CMS writes Markdown for nontechnical editors. A normal CMS save must not fail because its line wrapping or front matter differs from our source-code formatting. Content still passes title/body validation and the export check on every build.
+
 ### Dependency audit at bootstrap
 
 On 2026-12-03, `corepack yarn npm audit --all --recursive --environment production --severity high` reported no high or critical advisories for production dependencies. The full audit still reports high-severity advisories for `tar@7.5.24` through the development-only chain `vite → fsevents → node-gyp → tar`. This chain supports the optional macOS file watcher; it is not deployed in the static site. We have not forced an incompatible major-version override of `tar`. We should recheck the upstream tooling before expanding the project; the CI checks above do not include a dependency-audit gate.

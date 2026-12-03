@@ -4,7 +4,7 @@
 
 The test site reads `content/fr/home.md` during the Next.js build. `.pages.yml` exposes its `title` and `body` in a French home collection. Editors can change the existing file, but the trial does not let them create, rename or delete entries. There is no media library, migrated club content, custom domain, calendar or finished design.
 
-Saving an edit to `main` in Pages CMS creates a commit. GitHub Actions then checks types, lint, formatting, unused code, tests and the static export before deploying to GitHub Pages. If a check fails, GitHub Pages keeps the last successful deployment; the failed run is visible in Actions.
+Saving an edit to `main` in Pages CMS creates a commit. GitHub Actions then checks types, lint, source-code formatting, unused code, tests and the static export before deploying to GitHub Pages. CMS Markdown is excluded from source-code formatting, so editors do not need to run a formatter. Content still needs a valid, non-empty title and body. If a check fails, GitHub Pages keeps the last successful deployment; the failed run is visible in Actions.
 
 ## Owner setup: these steps need your account
 
