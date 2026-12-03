@@ -1,0 +1,4 @@
+:HL["/compagniemedievale.ca/_next/static/chunks/0fvarur-18xb2.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"K7llpzOSWVnSUwr_MOqyX","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
