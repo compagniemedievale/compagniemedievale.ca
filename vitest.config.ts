@@ -5,7 +5,7 @@ export default defineConfig({
     include: ['**/*.test.{ts,tsx}'],
     coverage: {
       provider: 'v8',
-      include: ['lib/content.ts', 'app/page.tsx'],
+      include: ['lib/content.ts', 'lib/calendar.ts', 'app/page.tsx'],
       thresholds: { lines: 100, functions: 100, statements: 100, branches: 100 },
     },
   },

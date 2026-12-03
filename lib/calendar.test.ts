@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'vitest';
+import {
+  buildCalendarEmbedUrl,
+  buildCalendarOpenUrl,
+  calendarConfig,
+  isCalendarConfigured,
+  type CalendarConfig,
+} from './calendar.ts';
+
+describe('calendar config', () => {
+  it('starts unconfigured so the live site stays unchanged', () => {
+    expect(calendarConfig.id).toBe('');
+    expect(calendarConfig.timezone).toBe('America/Montreal');
+    expect(isCalendarConfigured(calendarConfig)).toBe(false);
+  });
+
+  it('treats whitespace-only ids as unconfigured', () => {
+    const config: CalendarConfig = { id: '   ', timezone: 'Europe/Paris' };
+    expect(isCalendarConfigured(config)).toBe(false);
+  });
+
+  it('treats a public id as configured', () => {
+    const config: CalendarConfig = {
+      id: 'club@group.calendar.google.com',
+      timezone: 'America/Montreal',
+    };
+    expect(isCalendarConfigured(config)).toBe(true);
+  });
+
+  it('builds a French agenda-mode embed URL', () => {
+    const config: CalendarConfig = {
+      id: 'club@group.calendar.google.com',
+      timezone: 'America/Montreal',
+    };
+    const url = new URL(buildCalendarEmbedUrl(config));
+    expect(url.origin).toBe('https://calendar.google.com');
+    expect(url.pathname).toBe('/calendar/embed');
+    expect(url.searchParams.get('src')).toBe('club@group.calendar.google.com');
+    expect(url.searchParams.get('ctz')).toBe('America/Montreal');
+    expect(url.searchParams.get('mode')).toBe('AGENDA');
+    expect(url.searchParams.get('hl')).toBe('fr');
+  });
+
+  it('builds an open/subscribe URL with the calendar id', () => {
+    const config: CalendarConfig = {
+      id: 'club@group.calendar.google.com',
+      timezone: 'America/Montreal',
+    };
+    const url = new URL(buildCalendarOpenUrl(config));
+    expect(url.origin).toBe('https://calendar.google.com');
+    expect(url.pathname).toBe('/calendar/render');
+    expect(url.searchParams.get('cid')).toBe('club@group.calendar.google.com');
+  });
+});
