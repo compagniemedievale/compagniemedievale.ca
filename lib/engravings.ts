@@ -1,6 +1,6 @@
 // Les planches de traités historiques (Talhoffer 1467, Marozzo 1536/1568,
-// Meyer 1570, Thibault 1628) en couleurs d'origine, recadrées sur les
-// escrimeurs — voir public/engravings/ et la direction Option D. Chaque
+// Meyer 1570, Thibault 1628, Ettenhard 1675) en couleurs d'origine, recadrées
+// sur les escrimeurs — voir public/engravings/ et la direction Option D. Chaque
 // emplacement du site porte une planche distincte ; le texte ne se pose
 // jamais directement sur une gravure, seulement dans un carton opaque.
 
@@ -22,7 +22,7 @@ export function engravingSrc(file: string): string {
 /** La planche d'ouverture d'une page d'arme, keyed par slug. */
 const weaponPlates: Record<string, string> = {
   'epee-longue': 'talhoffer-025.webp',
-  rapiere: 'thibault-bolswert.webp',
+  rapiere: 'ettenhard-destreza.webp',
   'epee-bocle': 'marozzo-bocle.webp',
   'autres-armes-historiques': 'talhoffer-132.webp',
 };
@@ -61,6 +61,9 @@ export function plateAlt(file: string): string {
   }
   if (file.includes('marozzo') || file.includes('bocle')) {
     return 'Gravure d\u2019Opera Nova d\u2019Achille Marozzo, édition de 1568';
+  }
+  if (file.includes('ettenhard')) {
+    return 'Gravure du Compendio de la verdadera destreza de Francisco Antonio de Ettenhard, 1675';
   }
 
   return 'Gravure de l\u2019Académie de l\u2019épée de Gérard Thibault, 1628';

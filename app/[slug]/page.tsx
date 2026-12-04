@@ -125,23 +125,34 @@ export default async function ContentPage({ params }: PageProps) {
             </div>
           )}
           {slug === 'activites-proposees' && (
-            <aside className="courses-cta" aria-label="Inscriptions aux cours">
-              <div className="courses-cta-copy">
-                <h2>Prêt à essayer un cours ?</h2>
-                <p>
-                  Le premier cours est gratuit et sans engagement. Consultez les modalités
-                  et remplissez la fiche d&apos;inscription.
+            <>
+              <aside className="courses-cta" aria-label="Inscriptions aux cours">
+                <div className="courses-cta-copy">
+                  <h2>Prêt à essayer un cours ?</h2>
+                  <p>
+                    Le premier cours est gratuit et sans engagement. Consultez les
+                    modalités et remplissez la fiche d&apos;inscription.
+                  </p>
+                </div>
+                <p className="courses-cta-actions">
+                  <a className="cta-primary" href={pageHref('politiques')}>
+                    Inscriptions <span aria-hidden="true">→</span>
+                  </a>
+                  <a className="cta-ghost" href={pageHref('calendrier')}>
+                    Horaires &amp; tarifs
+                  </a>
                 </p>
-              </div>
-              <p className="courses-cta-actions">
-                <a className="cta-primary" href={pageHref('politiques')}>
-                  Inscriptions <span aria-hidden="true">→</span>
+              </aside>
+              <aside className="courses-ondemand" aria-label="Activités sur demande">
+                <p>
+                  <strong>Activités sur demande :</strong> ateliers privés, initiations de
+                  groupe et démonstrations pour événements.
+                </p>
+                <a href={pageHref('activites-sur-demande')}>
+                  Voir les tarifs sur demande <span aria-hidden="true">→</span>
                 </a>
-                <a className="cta-ghost" href={pageHref('calendrier')}>
-                  Horaires &amp; tarifs
-                </a>
-              </p>
-            </aside>
+              </aside>
+            </>
           )}
         </>
       )}

@@ -1,6 +1,7 @@
 import { engravingSrc } from '../../lib/engravings.ts';
 import { navGroups, pageHref, type NavGroup } from '../../lib/navigation.ts';
 import { clubSocials } from '../../lib/socials.ts';
+import { clubVenues } from '../../lib/venues.ts';
 import { ClubSeal } from './club-seal.tsx';
 import { SocialLinks } from './social-links.tsx';
 
@@ -64,7 +65,27 @@ export function SiteFooter({ current }: { current: string }) {
             Académie d&apos;escrime ancienne : épée longue allemande, rapière espagnole et
             épée-bocle, cours tous niveaux deux fois par semaine.
           </p>
-          <p className="footer-hours">Jeu 20h00 (St-Brendan) · Sam 16h15 (Plateau)</p>
+          <p className="footer-hours">
+            Jeu 20h00 (
+            <a
+              href={clubVenues.stBrendan.mapsUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              title={`Ouvrir ${clubVenues.stBrendan.address} dans Google Maps`}
+            >
+              {clubVenues.stBrendan.short}
+            </a>
+            ) · Sam 16h15 (
+            <a
+              href={clubVenues.plateau.mapsUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              title={`Ouvrir ${clubVenues.plateau.address} dans Google Maps`}
+            >
+              {clubVenues.plateau.short}
+            </a>
+            )
+          </p>
           <SocialLinks
             links={clubSocials}
             variant="icons"
@@ -101,7 +122,8 @@ export function SiteFooter({ current }: { current: string }) {
         <p className="footer-plate-credit">
           Planches (domaine public) : Hans Talhoffer, <i>Fechtbuch</i> (1467) ; Achille
           Marozzo, <i>Opera Nova</i> (1536 / 1568) ; Joachim Meyer (1570) ; Gérard
-          Thibault, <i>Académie de l&apos;épée</i> (1628).
+          Thibault, <i>Académie de l&apos;épée</i> (1628) ; Francisco Antonio de
+          Ettenhard, <i>Compendio de la verdadera destreza</i> (1675).
         </p>
       </div>
     </footer>

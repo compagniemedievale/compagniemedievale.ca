@@ -104,6 +104,8 @@ describe('content page', () => {
     expect(twoCol).toContain('aria-label="En apprendre plus sur Épée longue"');
     expect(twoCol).toContain('class="courses-cta"');
     expect(twoCol).toContain('href="/compagniemedievale.ca/politiques/"');
+    expect(twoCol).toContain('class="courses-ondemand"');
+    expect(twoCol).toContain('href="/compagniemedievale.ca/activites-sur-demande/"');
   });
 
   it('exports one static route per content file', async () => {

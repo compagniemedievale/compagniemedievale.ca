@@ -13,6 +13,8 @@ import { HomeShell } from './components/page-shell.tsx';
 
 export const dynamic = 'force-static';
 
+const instagramUrl = 'https://www.instagram.com/lacompagniemedievale/';
+
 const homeDisciplines = [
   {
     slug: 'epee-longue',
@@ -22,12 +24,12 @@ const homeDisciplines = [
   {
     slug: 'rapiere',
     title: 'Rapière',
-    source: 'Verdadera Destreza · Gérard Thibault (1628)',
+    source: 'Verdadera Destreza · Ettenhard (1675) & Thibault',
   },
   {
     slug: 'epee-bocle',
     title: 'Épée & bocle',
-    source: 'Manuscrit I.33 & tradition italienne',
+    source: 'Manuscrit I.33 & tradition italienne (Marozzo)',
   },
 ] as const;
 
@@ -86,8 +88,13 @@ export default async function HomePage() {
               {homeDisciplines.map((item) => (
                 <li key={item.slug}>
                   <a href={pageHref(item.slug)}>
-                    <strong>{item.title}</strong>
-                    <span>{item.source}</span>
+                    <span className="home-discipline-copy">
+                      <strong>{item.title}</strong>
+                      <span>{item.source}</span>
+                    </span>
+                    <span className="home-discipline-arrow" aria-hidden="true">
+                      →
+                    </span>
                   </a>
                 </li>
               ))}
@@ -103,8 +110,12 @@ export default async function HomePage() {
       <section className="gallery" aria-labelledby="gallery-heading">
         <h2 id="gallery-heading">La vie du club</h2>
         <p className="gallery-intro">
-          Photographies publiées par le club sur son compte Instagram, montrant les
-          pratiques et les démonstrations — pas que des planches de traités.
+          Photographies publiées par le club sur{' '}
+          <a href={instagramUrl} target="_blank" rel="noreferrer noopener">
+            son compte Instagram
+          </a>
+          , montrant les pratiques et les démonstrations — pas que des planches de
+          traités.
         </p>
         <ul className="gallery-grid">
           {homeGallery.map((photo) => (

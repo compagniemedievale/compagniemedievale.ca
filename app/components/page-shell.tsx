@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { engravingSrc, plateAlt } from '../../lib/engravings.ts';
 import { pageHref } from '../../lib/navigation.ts';
+import { clubVenues } from '../../lib/venues.ts';
 import { SiteFooter } from './site-footer.tsx';
 import { SiteHeader } from './site-header.tsx';
 
@@ -73,10 +74,26 @@ function HomeHero() {
           </p>
           <ul className="home-hero-meta" aria-label="Horaires et tarifs en bref">
             <li>
-              <b>Jeu</b> 20h00 · St-Brendan
+              <b>Jeu</b> 20h00 ·{' '}
+              <a
+                href={clubVenues.stBrendan.mapsUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                title={`Ouvrir ${clubVenues.stBrendan.address} dans Google Maps`}
+              >
+                {clubVenues.stBrendan.short}
+              </a>
             </li>
             <li>
-              <b>Sam</b> 16h15 · Plateau
+              <b>Sam</b> 16h15 ·{' '}
+              <a
+                href={clubVenues.plateau.mapsUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                title={`Ouvrir ${clubVenues.plateau.address} dans Google Maps`}
+              >
+                {clubVenues.plateau.short}
+              </a>
             </li>
             <li>
               <b>150 $</b> / 12 sem.

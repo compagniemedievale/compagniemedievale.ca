@@ -23,7 +23,7 @@ describe('engraving source URLs', () => {
 describe('weapon page plates', () => {
   it('gives each weapon page a distinct treatise plate and lower frieze', () => {
     expect(plateForSlug('epee-longue')).toBe('talhoffer-025.webp');
-    expect(plateForSlug('rapiere')).toBe('thibault-bolswert.webp');
+    expect(plateForSlug('rapiere')).toBe('ettenhard-destreza.webp');
     expect(plateForSlug('epee-bocle')).toBe('marozzo-bocle.webp');
     expect(plateForSlug('autres-armes-historiques')).toBe('talhoffer-132.webp');
 
@@ -48,7 +48,8 @@ describe('weapon page plates', () => {
     expect(plateAlt('talhoffer-132.webp')).toContain('Talhoffer');
     expect(plateAlt('marozzo-bocle.webp')).toContain('Marozzo');
     expect(plateAlt('frieze-epee-bocle.webp')).toContain('Marozzo');
-    expect(plateAlt('thibault-bolswert.webp')).toContain('Thibault');
+    expect(plateAlt('ettenhard-destreza.webp')).toContain('Ettenhard');
+    expect(plateAlt('frieze-rapiere.webp')).toContain('Thibault');
     expect(plateAlt('frieze-thibault.webp')).toContain('Thibault');
   });
 });

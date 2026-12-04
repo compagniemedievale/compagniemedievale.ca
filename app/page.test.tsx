@@ -75,22 +75,35 @@ describe('home page', () => {
     expect(html.indexOf('id="gallery-heading"')).toBeGreaterThan(html.indexOf('<h1>'));
     expect(html).toContain('La vie du club');
 
-    // Photos are served from the build base path, never hotlinked. The
-    // check is scoped to the gallery: the footer may link the club's own
-    // Instagram profile, but no photo may come from there.
-    const gallerySection = html.slice(
-      html.indexOf('<section class="gallery"'),
+    // Photos are served from the build base path, never hotlinked. The intro
+    // links the club's own Instagram profile, while the gallery grid itself
+    // never pulls images from Instagram's CDN.
+    const galleryIntro = html.slice(
+      html.indexOf('<p class="gallery-intro">'),
+      html.indexOf('<ul class="gallery-grid">'),
+    );
+    expect(galleryIntro).toContain(
+      'href="https://www.instagram.com/lacompagniemedievale/"',
+    );
+    expect(galleryIntro).toContain('rel="noreferrer noopener"');
+
+    const galleryGrid = html.slice(
+      html.indexOf('<ul class="gallery-grid">'),
       html.indexOf('<footer class="site-footer"'),
     );
     // The manifest decides which photos the gallery shows, so the expected
     // file comes from it rather than from a name baked into this test: the
     // refresh may legitimately drop any given photo on the next run.
-    expect(gallerySection).toContain(
+    expect(galleryGrid).toContain(
       `src="/compagniemedievale.ca/photos/${homeGallery[0].file}"`,
     );
-    expect(gallerySection).not.toContain('instagram.com');
-    expect(gallerySection).not.toContain('cdninstagram');
-    expect(gallerySection).not.toContain('scontent');
+    expect(galleryGrid).not.toContain('instagram.com');
+    expect(galleryGrid).not.toContain('cdninstagram');
+    expect(galleryGrid).not.toContain('scontent');
+
+    // Home discipline cards carry an explicit arrow affordance and Google Maps venue links.
+    expect(html).toContain('class="home-discipline-arrow"');
+    expect(html).toContain('https://www.google.com/maps/search/?api=1&amp;query=');
 
     // Option D: intrinsic sizes + lazy loading, caption inside the card.
     expect(html).toContain('loading="lazy"');

@@ -426,6 +426,20 @@ body {
   font-weight: 600;
 }
 
+.home-hero-meta a,
+.home-hero-meta a:visited {
+  color: var(--stone);
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 244, 240, 0.45);
+  text-underline-offset: 0.2em;
+}
+
+.home-hero-meta a:hover,
+.home-hero-meta a:focus-visible {
+  color: #ffffff;
+  text-decoration-color: var(--terra-on-dark);
+}
+
 .cta-primary,
 .cta-ghost {
   display: inline-flex;
@@ -535,8 +549,10 @@ body {
 
 .home-disciplines a {
   display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 44px;
   padding: 0.6875rem 0.875rem;
   border: 1px solid var(--line-card);
   border-inline-start: 3px solid var(--terra);
@@ -549,11 +565,44 @@ body {
     border-color 0.15s ease;
 }
 
+.home-discipline-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.home-discipline-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1.5px solid var(--terra);
+  background: var(--card);
+  color: var(--terra);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
 .home-disciplines a:hover,
 .home-disciplines a:focus-visible {
   background: #eceae3;
   border-color: var(--terra);
   color: var(--ink);
+}
+
+.home-disciplines a:hover .home-discipline-arrow,
+.home-disciplines a:focus-visible .home-discipline-arrow {
+  background: var(--terra);
+  border-color: var(--terra);
+  color: #ffffff;
 }
 
 .home-disciplines strong {
@@ -717,6 +766,49 @@ body {
 
 .courses-cta :focus-visible {
   outline-color: var(--terra-on-dark);
+}
+
+.courses-ondemand {
+  margin-top: 0.875rem;
+  padding: 0.875rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line-card);
+  border-radius: var(--radius);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.courses-ondemand p {
+  margin: 0;
+}
+
+.courses-ondemand strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.courses-ondemand a,
+.courses-ondemand a:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--terra);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.courses-ondemand a:hover,
+.courses-ondemand a:focus-visible {
+  color: var(--terra-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .section-card h3 {
@@ -1139,6 +1231,20 @@ video {
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--ink-faint);
+}
+
+.site-footer .footer-hours a,
+.site-footer .footer-hours a:visited {
+  color: var(--stone);
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 244, 240, 0.45);
+  text-underline-offset: 0.2em;
+}
+
+.site-footer .footer-hours a:hover,
+.site-footer .footer-hours a:focus-visible {
+  color: #ffffff;
+  text-decoration-color: var(--terra-on-dark);
 }
 
 /* ---------- Icônes sociales (pied de page + page Contact) ---------- */
