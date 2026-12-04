@@ -4,4 +4,4 @@
 :HL["/compagniemedievale.ca/engravings/marozzo-bocle.webp","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"epee-bocle","s":["components","fonts"]},"h":64,"c":"$Q2"}]]
-0:{"b":"ogIGi0wtXE9Kho149RqOY","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"_HZLVrnwvYC-kH8Tz3_Gt","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
