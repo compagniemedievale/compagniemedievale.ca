@@ -47,6 +47,41 @@ assemblé la galerie à la main.
   remplit que les photos qu'il publie lui-même, avec la première ligne de la
   légende Instagram et une date en repli.
 
+### Limite connue : Instagram bloque les serveurs de GitHub
+
+**Le rafraîchissement automatique ne peut pas récolter depuis GitHub Actions.**
+Mesuré le 2026-12-04 : depuis un runner GitHub (ubuntu x64, ubuntu ARM et macOS,
+essayés tous les trois), Instagram renvoie une page de connexion sur toute route
+anonyme du profil :
+
+- `instaloader` échoue avec `LoginRequiredException: Redirected to login page` ;
+- `/api/v1/users/web_profile_info/` et `/api/v1/...` renvoient la page de
+  connexion (404) ;
+- la GraphQL publique du site répond 403 ;
+- un navigateur sans tête (Playwright/Chromium) tombe sur « Connexion •
+  Instagram » ;
+- la page d'une publication connue répond 200 mais ne porte plus aucune donnée
+  (ni `display_url`, ni `shortcode`, ni `og:image`).
+
+Depuis un poste résidentiel (le mien, le 2026-12-04), **la même récolte
+fonctionne** : 52 publications, 38 à 69 images. Le blocage vise donc les plages
+d'adresses des centres de données, pas la méthode.
+
+Conséquence : chaque récolte planifiée se termine en **succès sans rien
+changer** — elle avertit (`::warning::`) et laisse la galerie en place, comme
+prévu. Le site ne casse jamais, mais **il ne se rafraîchit pas tout seul tant
+que la récolte ne part pas d'une adresse non bloquée**. Trois suites possibles,
+à trancher :
+
+1. **Lancer la récolte depuis une machine du club** (le poste d'un membre, un
+   petit serveur à la maison) — `node tools/instagram-sync.ts` puis un commit.
+   C'est le seul chemin qui garde la galerie vivante sans compte Instagram.
+2. **Un runner auto-hébergé** sur une telle machine, avec le même workflow.
+3. **Rester manuel** : `yarn photos` de temps en temps, et la galerie suit.
+
+La liste d'exclusion et les règles de sélection, elles, restent valables quel
+que soit le chemin choisi.
+
 Pour lancer une récolte à la main ou la vérifier :
 
 ```sh
