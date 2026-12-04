@@ -21,11 +21,19 @@ vers Instagram au chargement d'une page).
 
 La galerie de l'accueil n'est plus une liste figée dans le code. Elle vient du
 manifeste **`public/photos/manifest.json`** (identifiant d'origine, date,
-publication, fichier, dimensions, légende, texte alternatif), que le workflow
-[`.github/workflows/instagram-sync.yml`](../.github/workflows/instagram-sync.yml)
-régénère **chaque jour à 08:17 UTC** (04:17 à Montréal) depuis le compte, puis
-commite. Aucun compte, aucune clé : la récolte est anonyme, comme celle qui a
-assemblé la galerie à la main.
+publication, fichier, dimensions, légende, texte alternatif). Le
+rafraîchissement se lance **à la main**, depuis une machine dont l'adresse n'est
+pas bloquée par Instagram :
+
+```sh
+pip install instaloader pillow   # une fois
+yarn photos                      # récolte, puis met à jour manifeste et photos
+yarn photos --dry-run            # montre ce qui entrerait et sortirait, sans écrire
+```
+
+Aucun compte, aucune clé : la récolte est anonyme, comme celle qui a assemblé la
+galerie à la main. **Aucune tâche planifiée** : elle ne peut pas tourner dans
+GitHub Actions (voir la limite ci-dessous) et le club veut garder la main.
 
 - `tools/instagram-fetch.py` lit le profil public avec **instaloader**, parcourt
   les publications et télécharge les images des plus récentes ; il les repasse
@@ -47,51 +55,54 @@ assemblé la galerie à la main.
   remplit que les photos qu'il publie lui-même, avec la première ligne de la
   légende Instagram et une date en repli.
 
-### Limite connue : Instagram bloque les serveurs de GitHub
+### Pourquoi la récolte est manuelle, et pas dans GitHub Actions
 
-**Le rafraîchissement automatique ne peut pas récolter depuis GitHub Actions.**
-Mesuré le 2026-12-04 : depuis un runner GitHub (ubuntu x64, ubuntu ARM et macOS,
-essayés tous les trois), Instagram renvoie une page de connexion sur toute route
-anonyme du profil :
+**Une récolte ne peut pas tourner dans GitHub Actions.** Mesuré le 2026-12-04 :
+depuis un runner GitHub (ubuntu x64, ubuntu ARM et macOS, essayés tous les
+trois), Instagram renvoie une page de connexion sur toute route anonyme du
+profil :
 
 - `instaloader` échoue avec `LoginRequiredException: Redirected to login page` ;
-- `/api/v1/users/web_profile_info/` et `/api/v1/...` renvoient la page de
-  connexion (404) ;
+- `/api/v1/users/web_profile_info/` renvoie la page de connexion (404) ;
 - la GraphQL publique du site répond 403 ;
 - un navigateur sans tête (Playwright/Chromium) tombe sur « Connexion •
   Instagram » ;
 - la page d'une publication connue répond 200 mais ne porte plus aucune donnée
   (ni `display_url`, ni `shortcode`, ni `og:image`).
 
-Depuis un poste résidentiel (le mien, le 2026-12-04), **la même récolte
-fonctionne** : 52 publications, 38 à 69 images. Le blocage vise donc les plages
-d'adresses des centres de données, pas la méthode.
+Depuis un poste résidentiel, **la même récolte fonctionne** : 52 publications,
+38 à 69 images le 2026-12-04. Le blocage vise les plages d'adresses des centres
+de données, pas la méthode.
 
-Conséquence : chaque récolte planifiée se termine en **succès sans rien
-changer** — elle avertit (`::warning::`) et laisse la galerie en place, comme
-prévu. Le site ne casse jamais, mais **il ne se rafraîchit pas tout seul tant
-que la récolte ne part pas d'une adresse non bloquée**. Trois suites possibles,
-à trancher :
+C'est pourquoi **aucune tâche planifiée** n'est en place : `yarn photos` se
+lance à la main, depuis une machine ordinaire, puis se commite. Le même
+`yarn photos` est inoffensif là où Instagram bloque — il avertit et laisse la
+galerie en place plutôt que d'échouer.
 
-1. **Lancer la récolte depuis une machine du club** (le poste d'un membre, un
-   petit serveur à la maison) — `node tools/instagram-sync.ts` puis un commit.
-   C'est le seul chemin qui garde la galerie vivante sans compte Instagram.
-2. **Un runner auto-hébergé** sur une telle machine, avec le même workflow.
-3. **Rester manuel** : `yarn photos` de temps en temps, et la galerie suit.
+### Ce qui pourrait être vivant, dans la page du visiteur
 
-La liste d'exclusion et les règles de sélection, elles, restent valables quel
-que soit le chemin choisi.
+Mesuré le même jour, depuis un domaine étranger, **sans compte ni clé** :
 
-Pour lancer une récolte à la main ou la vérifier :
-
-```sh
-pip install instaloader pillow        # une fois
-node tools/instagram-sync.ts --dry-run  # montre ce qui entrerait et sortirait
-node tools/instagram-sync.ts            # écrit le manifeste et les fichiers
-```
-
-Le workflow complet se déclenche aussi à la main (onglet **Actions** →
-_Sync the Instagram gallery_ → _Run workflow_).
+- **L'API est fermée au navigateur.** Les points d'entrée anonymes répondent une
+  page de connexion, et leurs réponses ne portent aucun
+  `Access-Control-Allow-Origin` : un script de la page n'a pas le droit de les
+  lire. L'API Graph officielle, elle, exige une application, un compte
+  professionnel et un jeton à renouveler — un secret dans un dépôt public, et
+  une tâche pour le rafraîchir.
+- **Les iframes d'Instagram sont ouvertes.** Quatre formes rendent pour un
+  visiteur qui n'est pas connecté, depuis un autre domaine :
+  `/p/<code>/embed/` (carte compacte), `/p/<code>/embed/captioned/` (avec la
+  légende), `/reel/<code>/embed/captioned/` (une vidéo) et
+  `/<compte>/embed/` (l'en-tête du profil **et une grille des dernières
+  publications**). Le widget officiel (`blockquote.instagram-media` +
+  `embed.js`) construit la même iframe à partir d'une adresse. La grille du
+  profil ne demande aucune liste de publications : Instagram la remplit, dans
+  son ordre, avec les plus récentes.
+- Ces iframes affichent la **chrome d'Instagram** (bouton « Afficher le
+  profil », icônes J'aime et Enregistrer) qu'on ne peut ni styler ni retirer, et
+  une grille vivante **ne peut rien écarter** : ni un plan de session, ni une
+  photo que le club a retirée. C'est ce qui distingue une reprise vivante de la
+  galerie filtrée décrite ici.
 
 ### Ce que le rafraîchissement écarte tout seul
 
