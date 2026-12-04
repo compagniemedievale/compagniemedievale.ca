@@ -1,0 +1,106 @@
+{
+  "syncedAt": "2026-12-04T00:00:00Z",
+  "source": "https://www.instagram.com/lacompagniemedievale/",
+  "photos": [
+    {
+      "id": "2025-08-03_01-45-45_UTC_5",
+      "date": "2025-08-03",
+      "postUrl": "https://www.instagram.com/p/DM3_o-esdno/",
+      "file": "rapiere-liaison.jpg",
+      "width": 1367,
+      "height": 1367,
+      "caption": "Atelier de rapière avec Russ Mitchell, été 2025.",
+      "alt": "Deux escrimeurs masqués en liaison de rapières"
+    },
+    {
+      "id": "2025-08-03_01-45-45_UTC_7",
+      "date": "2025-08-03",
+      "postUrl": "https://www.instagram.com/p/DM3_o-esdno/",
+      "file": "rapiere-gardes.jpg",
+      "width": 1367,
+      "height": 1367,
+      "caption": "Gardes de rapière, atelier d’été 2025.",
+      "alt": "Gros plan de deux escrimeurs masqués en gardes hautes de rapière"
+    },
+    {
+      "id": "2025-07-28_02-57-47_UTC_9",
+      "date": "2025-07-28",
+      "postUrl": "https://www.instagram.com/p/DMorHViMT50/",
+      "file": "demonstration-epee-bocle-ciel.jpg",
+      "width": 1093,
+      "height": 1367,
+      "caption": "Démonstration aux Dimanches de la Pointe, musée Pointe-à-Callière, été 2025.",
+      "alt": "Silhouettes de deux escrimeurs croisant leurs lames contre le ciel"
+    },
+    {
+      "id": "2025-07-28_02-57-47_UTC_8",
+      "date": "2025-07-28",
+      "postUrl": "https://www.instagram.com/p/DMorHViMT50/",
+      "file": "demonstration-epee-longue-garde.jpg",
+      "width": 1093,
+      "height": 1367,
+      "caption": "Garde d’épée longue en démonstration, été 2025.",
+      "alt": "Escrimeur masqué en garde, épée longue levée, devant un mur de pierre"
+    },
+    {
+      "id": "2024-09-02_02-18-31_UTC_2",
+      "date": "2024-09-02",
+      "postUrl": "https://www.instagram.com/p/C_ZdF3usD_X/",
+      "file": "epee-longue-affrontement.jpg",
+      "width": 1400,
+      "height": 1120,
+      "caption": "Affrontement à l’épée longue, session d’automne 2024.",
+      "alt": "Deux escrimeurs masqués en pleine liaison d’épée longue, au gymnase"
+    },
+    {
+      "id": "2023-04-15_21-16-11_UTC_3",
+      "date": "2023-04-15",
+      "postUrl": "https://www.instagram.com/p/CrElDkiLrPp/",
+      "file": "epee-longue-echanges.jpg",
+      "width": 1440,
+      "height": 810,
+      "caption": "Échanges contrôlés à l’épée longue, printemps 2023.",
+      "alt": "Deux escrimeurs masqués en échange d’épée longue à l’intérieur"
+    },
+    {
+      "id": "2022-10-11_14-34-33_UTC",
+      "date": "2022-10-11",
+      "postUrl": "https://www.instagram.com/p/Cjk7POFMQxG/",
+      "file": "gymnase-complete.jpg",
+      "width": 1080,
+      "height": 720,
+      "caption": "Affluence record au gymnase, automne 2022.",
+      "alt": "Gymnase rempli de paires pratiquant en parallèle"
+    },
+    {
+      "id": "2022-07-03_15-35-41_UTC",
+      "date": "2022-07-03",
+      "postUrl": "https://www.instagram.com/p/Cfjiva6MqMY/",
+      "file": "pratique-parc.jpg",
+      "width": 1080,
+      "height": 810,
+      "caption": "Pratique extérieure libre au parc du Père-Marquette.",
+      "alt": "Deux escrimeurs masqués pratiquant à l’extérieur dans un parc"
+    },
+    {
+      "id": "2020-02-27_19-17-28_UTC",
+      "date": "2020-02-27",
+      "postUrl": "https://www.instagram.com/p/B9FO3-2HQ57/",
+      "file": "epee-longue-neige.jpg",
+      "width": 1080,
+      "height": 1080,
+      "caption": "Un peu de neige? Pas de problème — hiver montréalais, 2020.",
+      "alt": "Épée longue d’entraînement plantée dans la neige"
+    },
+    {
+      "id": "2019-09-15_22-18-23_UTC",
+      "date": "2019-09-15",
+      "postUrl": "https://www.instagram.com/p/B2csapOA9t9/",
+      "file": "entrainement-halle-bois.jpg",
+      "width": 1080,
+      "height": 720,
+      "caption": "Entraînement à l’épée longue avec l’instructeur Philippe, rentrée 2019.",
+      "alt": "Rangée d’étudiants drillant à l’épée longue dans une salle au plafond de bois"
+    }
+  ]
+}
