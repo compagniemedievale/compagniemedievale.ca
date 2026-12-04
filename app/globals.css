@@ -1,6 +1,41 @@
+/*
+ * Option D · Atelier Moderne — direction artistique verrouillée par le club.
+ *
+ * La surface de lecture est une pierre claire (#F5F4F0) posée sur l'encre
+ * (#141413) : les bandeaux structurels — en-tête, pied de page, hero —
+ * portent le sceau blanc du club, et la transition entre eux se fait par
+ * une frise de lignes gravées blanches. Les cartes de contenu sont
+ * blanches (#FFFFFF) : les photographies y vivent dans leur cadre, la
+ * légende s'écrit sous la photo — jamais de texte sur une image. L'accent
+ * terracotta (#B83A2D sur clair, #D44B3C sur sombre) marque les liens et
+ * les actions ; ses contrastes sur la pierre et sur l'encre dépassent WCAG
+ * AA. Typographie : Fraunces pour les titres, Inter pour le texte —
+ * auto-hébergées (app/fonts), le site exporté n'appelle aucun service de
+ * polices. Mobile d'abord : 320–430 px sans défilement latéral, cibles
+ * tactiles ≥ 44 px, transitions respectant prefers-reduced-motion.
+ */
+
 :root {
-  font-family: system-ui, sans-serif;
-  line-height: 1.6;
+  /* Palette verroulée — voir l'artboard Option D de la direction artistique. */
+  --stone: #f5f4f0; /* Pierre claire : la surface de lecture */
+  --card: #ffffff; /* Cartes de contenu et photos */
+  --ink: #141413; /* Encre : bandeaux, texte structurel */
+  --ink-soft: #c9c6be; /* Texte secondaire sur l'encre */
+  --ink-faint: #a8a59e; /* Notes discrètes sur l'encre */
+  --muted: #575550; /* Texte secondaire sur la pierre */
+  --line: #dddad1; /* Filets sur la pierre */
+  --line-card: #e0ddd5; /* Filets des cartes */
+  --terra: #b83a2d; /* Terracotta sur fond clair */
+  --terra-bright: #d44b3c; /* Terracotta sur fond sombre */
+  --terra-dark: #8f2c21; /* Terracotta survolé, sur fond clair */
+
+  --font-display: var(--font-fraunces), Georgia, 'Times New Roman', serif;
+  --font-text: var(--font-inter), system-ui, sans-serif;
+
+  --measure: 44rem; /* Colonne de lecture maximale */
+  --gutter: 1.25rem; /* Marge latérale mobile */
+  --radius: 0.75rem;
+
   color-scheme: light;
 }
 
@@ -8,70 +43,391 @@
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
+html {
+  scroll-behavior: smooth;
 }
 
-main {
-  max-width: 45rem;
-  margin-inline: auto;
-  padding: 2rem 1rem;
-  overflow-wrap: anywhere;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-h1 {
-  font-size: clamp(1.6rem, 6vw, 2.4rem);
-  line-height: 1.2;
-}
-
-.calendar {
-  margin-block-end: 2rem;
-}
-
-.calendar-intro {
-  margin-block: 0.25rem;
-}
-
-.calendar-frame {
-  position: relative;
-  width: 100%;
-  height: 24rem;
-  max-height: 80vw;
-  border: 1px solid currentColor;
-  border-radius: 0.5rem;
-  overflow: hidden;
-}
-
-.calendar-frame iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-@media (min-width: 45rem) {
-  .calendar-frame {
-    height: 32rem;
-    max-height: none;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 
-.calendar-link {
-  margin-block-start: 0.5rem;
+body {
+  margin: 0;
+  background: var(--stone);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
 }
 
+/* Le socle du sceau : rendu une fois par document, invisible. */
+.seal-def {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Focus visible partout ; terracotta claire sur les bandeaux sombres. */
+:focus-visible {
+  outline: 3px solid var(--terra);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.site-header :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--terra-bright);
+}
+
+/* ---------- En-tête sombre ---------- */
+
+.site-header {
+  background: var(--ink);
+  color: var(--stone);
+  border-block-end: 2px solid var(--terra-bright);
+}
+
+.site-nav {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: 0.875rem var(--gutter) 1rem;
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.site-brand-seal {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+}
+
+.site-brand-name {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.site-brand-name small {
+  font-family: var(--font-text);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  margin-block-start: 0.125rem;
+}
+
+/* Menu déroulant natif — la page n'embarque aucun JavaScript. */
+.nav-menu {
+  margin-block-start: 0.875rem;
+}
+
+.nav-menu summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 1.125rem;
+  border: 1px solid #3a3936;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--stone);
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-menu summary::after {
+  content: '▾';
+  margin-inline-start: 0.5rem;
+  font-size: 0.75em;
+  transition: transform 0.2s ease;
+}
+
+.nav-menu[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.nav-groups {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid #3a3936;
+  border-radius: var(--radius);
+  background: #1d1d1b;
+}
+
+.nav-groups > li > a {
+  /* L'accueil, seul lien de premier niveau avant les groupes. */
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0.375rem 0.375rem 0;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.5rem;
+  color: var(--stone);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.nav-group h3,
+.footer-nav h3,
+.footer-contact h3 {
+  font-family: var(--font-text);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink-faint);
+  margin: 1rem 1rem 0.25rem;
+}
+
+.nav-group ul {
+  margin: 0;
+  padding: 0 0.375rem;
+  list-style: none;
+}
+
+.nav-group ul a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.5rem;
+  color: var(--stone);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.nav-group a:hover {
+  background: #2a2a28;
+}
+
+.nav-group a[aria-current='page'] {
+  color: var(--terra-bright);
+  font-weight: 600;
+}
+
+.nav-group:last-child ul {
+  padding-block-end: 0.375rem;
+}
+
+/* Barre de liens étendue — cachée sur mobile, ouverte à l'écran large. */
+.nav-links {
+  display: none;
+}
+
+/* ---------- Coquille et surface de lecture ---------- */
+
+.page-main {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) 3rem;
+  overflow-wrap: anywhere;
+}
+
+.home-main {
+  padding-inline: 0;
+}
+
+.home-main > * {
+  margin-inline: var(--gutter);
+}
+
+.home-main > .home-hero {
+  margin-inline: 0;
+}
+
+/* Le hero d'accueil : bandeau sombre d'ouverture, sans texte sur image. */
+.home-hero {
+  margin: 1.5rem var(--gutter) 0;
+  padding: 1.75rem 1.375rem 1.875rem;
+  background: var(--ink);
+  color: var(--stone);
+  border-radius: var(--radius);
+}
+
+.home-hero-seal {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.home-hero-lead {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.25;
+  font-weight: 500;
+  margin: 1rem 0 1.25rem;
+  max-width: 34ch;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.cta-primary,
+.cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 1.375rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cta-primary {
+  background: var(--terra-bright);
+  color: #ffffff;
+}
+
+.cta-primary:hover {
+  background: #e25848;
+}
+
+.cta-ghost {
+  border: 1px solid #4a4844;
+  color: var(--stone);
+}
+
+.cta-ghost:hover {
+  border-color: var(--terra-bright);
+  color: var(--terra-bright);
+}
+
+/* ---------- Typographie de lecture ---------- */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 6.5vw, 2.5rem);
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 4vw, 1.625rem);
+  margin: 2.5rem 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+  margin: 2rem 0 0.5rem;
+}
+
+h4 {
+  font-size: 1rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--terra);
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--terra-dark);
+}
+
+/* Listes et citations du Markdown migré. */
+ul,
+ol {
+  margin: 0 0 1rem;
+  padding-inline-start: 1.5rem;
+}
+
+li {
+  margin-block: 0.25rem;
+}
+
+blockquote {
+  margin: 0 0 1rem;
+  padding: 0.5rem 1rem;
+  border-inline-start: 3px solid var(--terra);
+  background: var(--card);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--muted);
+}
+
+code {
+  font-size: 0.9em;
+  background: #eceae3;
+  padding: 0.125em 0.375em;
+  border-radius: 4px;
+}
+
+pre {
+  padding: 1rem;
+  background: #eceae3;
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+hr {
+  border: 0;
+  border-block-start: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+/* ---------- Cartes, calendrier, galerie ---------- */
+
 /*
- * Option D · Atelier Moderne — galerie photo. Chaque photo vit dans une carte
- * blanche posée sur la surface claire : jamais de texte sur l'image, la
- * légende s'écrit sous la photo, dans la carte.
+ * Carte blanche : photographie dans son cadre, légende dessous, jamais de
+ * texte sur l'image. Traitement partagé par la galerie de l'accueil et les
+ * photos rédigées dans le Markdown (lib/page-photos.ts).
  */
 .gallery {
-  margin-block-start: 3rem;
+  margin-block-start: 2.5rem;
 }
 
 .gallery-intro {
-  margin-block: 0.25rem 1rem;
+  margin: 0.25rem 0 1rem;
+  color: var(--muted);
 }
 
 .gallery-grid {
@@ -83,34 +439,60 @@ h1 {
   list-style: none;
 }
 
-/* Carte blanche : photographie dans son cadre, légende dessous. */
 .gallery-card {
   display: flex;
   flex-direction: column;
-  background: #ffffff;
-  border-radius: 0.25rem;
+  background: var(--card);
+  border: 1px solid var(--line-card);
+  border-radius: var(--radius);
   padding: 0.5rem;
-  box-shadow: 0 1px 3px rgb(20 20 19 / 0.12);
 }
 
 .gallery-card img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 0.125rem;
+  border-radius: 0.5rem;
 }
 
 .gallery-caption {
   margin: 0.5rem 0.25rem 0.25rem;
   font-size: 0.875rem;
   line-height: 1.4;
-  color: #141413;
+  color: var(--ink);
 }
 
-@media (min-width: 40rem) {
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+/* Le calendrier public, près du sommet de l'accueil. */
+.calendar {
+  margin-block: 1.75rem;
+}
+
+.calendar-intro {
+  margin: 0.25rem 0 1rem;
+  color: var(--muted);
+}
+
+.calendar-frame {
+  position: relative;
+  width: 100%;
+  height: 24rem;
+  max-height: 80vw;
+  border: 1px solid var(--line-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card);
+}
+
+.calendar-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.calendar-link {
+  margin-block-start: 0.75rem;
 }
 
 img,
@@ -119,6 +501,191 @@ video {
   height: auto;
 }
 
-pre {
-  overflow-x: auto;
+/* ---------- Pied de page sombre ---------- */
+
+.site-footer {
+  background: var(--ink);
+  color: var(--stone);
+}
+
+/*
+ * La frise gravée : un motif de lignes blanches sur l'encre, dans la langue
+ * des planches de Meyer et Thibault — filets, losanges, hachures. SVG inline
+ * encodé en data URI : aucune requête réseau, et le carrelage couvre toute
+ * largeur sans déformation. La transition est purement décorative : aucun
+ * texte ne s'y pose.
+ */
+.frieze {
+  height: 72px;
+  background-color: var(--ink);
+  background-image: url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22240%22%20height=%2272%22%20viewBox=%220%200%20240%2072%22%3E%3Cpath%20d=%22M0%207h240M0%2065h240%22%20stroke=%22%23f5f4f0%22%20stroke-opacity=%22.9%22%20stroke-width=%221.2%22%20fill=%22none%22/%3E%3Cpath%20d=%22M0%2065%2030%207%2060%2065%2090%207%20120%2065%20150%207%20180%2065%20210%207%20240%2065%22%20stroke=%22%23f5f4f0%22%20stroke-opacity=%22.45%22%20stroke-width=%221.5%22%20fill=%22none%22/%3E%3Cpath%20d=%22M30%200l5.5%207-5.5%207-5.5-7zM90%200l5.5%207-5.5%207-5.5-7zM150%200l5.5%207-5.5%207-5.5-7zM210%200l5.5%207-5.5%207-5.5-7z%22%20fill=%22%23f5f4f0%22%20fill-opacity=%22.85%22/%3E%3Cpath%20d=%22M60%2058l5%207-5%207-5-7zM120%2058l5%207-5%207-5-7zM180%2058l5%207-5%207-5-7zM0%2058l5%207-5%207-5-7z%22%20fill=%22%23f5f4f0%22%20fill-opacity=%22.85%22/%3E%3C/svg%3E');
+  background-size: 240px 72px;
+  background-repeat: repeat-x;
+}
+
+.footer-inner {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: 2rem var(--gutter) 1.5rem;
+  display: grid;
+  gap: 2rem;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-seal {
+  width: 3rem;
+  height: 3rem;
+}
+
+.footer-tagline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  max-width: 26ch;
+}
+
+.footer-nav > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-nav > ul > li {
+  margin-block: 0.75rem;
+}
+
+.footer-nav h3 {
+  margin-block-start: 0;
+}
+
+.footer-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-nav .nav-group a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--stone);
+  text-decoration: none;
+  font-size: 0.9375rem;
+}
+
+.footer-nav .nav-group a:hover {
+  color: var(--terra-bright);
+  text-decoration: underline;
+}
+
+.footer-nav [aria-current='page'] {
+  color: var(--terra-bright) !important;
+  font-weight: 600;
+}
+
+.footer-contact h3 {
+  margin: 0 0 0.25rem;
+}
+
+.footer-contact ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-contact a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--stone);
+  text-decoration: none;
+  font-size: 0.9375rem;
+}
+
+.footer-contact a:hover {
+  color: var(--terra-bright);
+  text-decoration: underline;
+}
+
+.footer-note {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 1rem var(--gutter) 1.5rem;
+  border-block-start: 1px solid #2a2a28;
+  font-size: 0.8125rem;
+  color: var(--ink-faint);
+}
+
+/* ---------- Écran large ---------- */
+
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 2rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .calendar-frame {
+    height: 32rem;
+    max-height: none;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 2fr 1fr;
+  }
+
+  /* Le menu déroulant laisse place à la barre étendue. */
+  .nav-menu {
+    display: none;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-links a {
+    display: inline-block;
+    padding: 0.375rem 0;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.875rem;
+  }
+
+  .nav-links a:hover {
+    color: var(--stone);
+    text-decoration: underline;
+  }
+
+  .nav-links a[aria-current='page'] {
+    color: var(--terra-bright);
+    font-weight: 600;
+  }
+}
+
+@media (min-width: 60rem) {
+  .site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+  }
+
+  .nav-links {
+    margin: 0;
+  }
 }

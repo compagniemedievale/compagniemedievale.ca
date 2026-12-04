@@ -10,6 +10,7 @@ export default defineConfig({
         'lib/calendar.ts',
         'lib/photos.ts',
         'lib/page-photos.ts',
+        'lib/navigation.ts',
         'app/page.tsx',
         'app/[slug]/page.tsx',
       ],

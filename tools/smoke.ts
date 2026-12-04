@@ -35,7 +35,10 @@ while (Date.now() < deadline) {
     const html = await response.text();
     assert.ok(html.includes(`<meta name="build-revision" content="${revision}"`));
     assert.ok(html.includes('<html lang="fr"'));
-    assert.ok(html.includes('<main>') && html.includes('<h1>'));
+    // The page carries its main landmark and heading; the class list varies
+    // by route (home vs migrated pages), so only the tag itself is checked.
+    assert.ok(html.includes('<main'));
+    assert.ok(html.includes('<h1>'));
 
     const assets = [...html.matchAll(assetPattern)];
     assert.ok(assets.length > 0, 'The live page must reference project assets.');

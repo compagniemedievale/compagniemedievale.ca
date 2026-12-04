@@ -77,9 +77,9 @@ If the embed is not readable or accessible enough, we can assess a browser-only 
 
 ## Mobile-first redesign
 
-We will start with small screens and test at 320–430 CSS pixels before adding wider layouts. The new site should expose the next practice/event and the joining/contact action without a long scroll. Navigation must work by touch and keyboard, text must remain readable without zooming, controls need comfortable touch targets, and layouts must not scroll sideways. We will check heading structure, contrast, focus visibility, reduced-motion preferences and image sizes during the design phase.
+The art direction is decided and implemented: **Option D · Atelier Moderne** (locked by the user from the v3 direction board). A light stone reading surface (`#F5F4F0`) with white cards (`#FFFFFF`), dark structural bands (`#141413`) carrying the white club seal (the vector logo, painted through `currentColor`), engraved white-line friezes as transitions between sections, terracotta accents (`#B83A2D` on light, `#D44B3C` on dark), and Fraunces + Inter self-hosted through `next/font/local` (no Google Fonts requests at runtime). The strict rules hold: no text over images — photographs stay in their own white cards with captions below — and every page renders at 320–430 CSS pixels without sideways scrolling, with comfortable touch targets, accessible link contrast and `prefers-reduced-motion`-safe transitions.
 
-We have not chosen colors, typography, photos, a one-page layout or a multi-page layout. The bootstrap deliberately avoids making those design decisions.
+The header and footer cover all 18 migrated pages, grouped by section (cours & disciplines, club, équipement & lecture, références & contact). The mobile menu is a native `<details>` element and the current page is marked with `aria-current="page"`; the exported site therefore ships no client-side JavaScript of its own. The menu data lives in `lib/navigation.ts`, guarded at build time: a page missing from the menu, or a menu entry with no Markdown behind it, fails the build instead of shipping a broken link.
 
 ## Development and quality checks
 

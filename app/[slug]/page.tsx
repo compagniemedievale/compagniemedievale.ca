@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Markdown from 'react-markdown';
 import { readPageContent, readPageSlugs } from '../../lib/content.ts';
 import { markdownComponents } from '../../lib/page-photos.ts';
+import { PageShell } from '../components/page-shell.tsx';
 
 export const dynamic = 'force-static';
 
@@ -27,11 +28,11 @@ export default async function ContentPage({ params }: PageProps) {
   const { title, body } = await readPageContent(slug);
 
   return (
-    <main>
+    <PageShell current={slug}>
       <h1>{title}</h1>
       <Markdown skipHtml components={markdownComponents}>
         {body}
       </Markdown>
-    </main>
+    </PageShell>
   );
 }

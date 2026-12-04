@@ -5,17 +5,26 @@ import {
   calendarConfig,
   isCalendarConfigured,
 } from '../lib/calendar.ts';
-import { readHomeContent } from '../lib/content.ts';
+import { readHomeContent, readPageSlugs } from '../lib/content.ts';
+import { coverageProblems, navSlugs } from '../lib/navigation.ts';
 import { homeGallery, photoSrc } from '../lib/photos.ts';
+import { HomeShell } from './components/page-shell.tsx';
 
 export const dynamic = 'force-static';
 
 export default async function HomePage() {
+  // Le menu doit couvrir exactement les pages servies : une page migrée
+  // oubliée du menu, ou un lien vers une page inconnue, échoue le build.
+  const problems = coverageProblems(await readPageSlugs(), navSlugs());
+  if (problems.length > 0) {
+    throw new Error(`Navigation is out of sync with content:\n${problems.join('\n')}`);
+  }
+
   const { title, body } = await readHomeContent();
   const calendarEnabled = isCalendarConfigured(calendarConfig);
 
   return (
-    <main>
+    <HomeShell>
       {calendarEnabled && (
         <section className="calendar" aria-labelledby="calendar-heading">
           <h2 id="calendar-heading">Calendrier des activités</h2>
@@ -64,6 +73,6 @@ export default async function HomePage() {
           ))}
         </ul>
       </section>
-    </main>
+    </HomeShell>
   );
 }

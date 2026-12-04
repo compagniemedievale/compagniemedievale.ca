@@ -2,10 +2,14 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as CalendarModule from '../lib/calendar.ts';
 import { isCalendarConfigured } from '../lib/calendar.ts';
-import { readHomeContent } from '../lib/content.ts';
+import { readHomeContent, readPageSlugs } from '../lib/content.ts';
+import { navSlugs } from '../lib/navigation.ts';
 import HomePage from './page.tsx';
 
-vi.mock('../lib/content.ts', () => ({ readHomeContent: vi.fn() }));
+vi.mock('../lib/content.ts', () => ({
+  readHomeContent: vi.fn(),
+  readPageSlugs: vi.fn(),
+}));
 vi.mock('../lib/calendar.ts', async (importOriginal) => {
   const actual = await importOriginal<typeof CalendarModule>();
 
@@ -27,6 +31,9 @@ beforeEach(() => {
     title: 'Compagnie médiévale',
     body: 'Bienvenue au club.',
   });
+  // La garde de navigation de l'accueil compare le menu aux pages servies :
+  // par défaut, tout concorde.
+  vi.mocked(readPageSlugs).mockResolvedValue(navSlugs());
   mockedIsCalendarConfigured.mockReturnValue(false);
 });
 
@@ -67,11 +74,19 @@ describe('home page', () => {
     expect(html.indexOf('id="gallery-heading"')).toBeGreaterThan(html.indexOf('<h1>'));
     expect(html).toContain('La vie du club');
 
-    // Photos are served from the build base path, never hotlinked.
-    expect(html).toContain('src="/compagniemedievale.ca/photos/epee-longue-neige.jpg"');
-    expect(html).not.toContain('instagram.com');
-    expect(html).not.toContain('cdninstagram');
-    expect(html).not.toContain('scontent');
+    // Photos are served from the build base path, never hotlinked. The
+    // check is scoped to the gallery: the footer may link the club's own
+    // Instagram profile, but no photo may come from there.
+    const gallerySection = html.slice(
+      html.indexOf('<section class="gallery"'),
+      html.indexOf('<footer class="site-footer"'),
+    );
+    expect(gallerySection).toContain(
+      'src="/compagniemedievale.ca/photos/epee-longue-neige.jpg"',
+    );
+    expect(gallerySection).not.toContain('instagram.com');
+    expect(gallerySection).not.toContain('cdninstagram');
+    expect(gallerySection).not.toContain('scontent');
 
     // Option D: intrinsic sizes + lazy loading, caption inside the card.
     expect(html).toContain('loading="lazy"');
@@ -105,5 +120,30 @@ describe('home page', () => {
     expect(html).toMatch(
       /<a href="https:\/\/calendar\.google\.com\/calendar\/render\?cid=[^"]+"/,
     );
+  });
+
+  it('fails the build when a served page is missing from the navigation menu', async () => {
+    vi.mocked(readPageSlugs).mockResolvedValue([...navSlugs(), 'page-orpheline']);
+
+    await expect(HomePage()).rejects.toThrow('page-orpheline');
+  });
+
+  it('fails the build when the menu lists an unknown page', async () => {
+    vi.mocked(readPageSlugs).mockResolvedValue(navSlugs().slice(1));
+
+    await expect(HomePage()).rejects.toThrow('activites-proposees');
+  });
+
+  it('renders the dark header and footer with the club seal, without client JavaScript', async () => {
+    const html = renderToStaticMarkup(await HomePage());
+
+    expect(html).toContain('<header class="site-header"');
+    expect(html).toContain('<footer class="site-footer"');
+    expect(html).toContain('use href="#club-seal"');
+    // Le menu mobile natif et la barre étendue, la page courante marquée.
+    expect(html).toContain('<details class="nav-menu">');
+    expect(html).toContain('aria-current="page"');
+    // Les liens du menu portent le base path du build.
+    expect(html).toContain('href="/compagniemedievale.ca/epee-longue/"');
   });
 });
