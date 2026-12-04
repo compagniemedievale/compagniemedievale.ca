@@ -6,14 +6,22 @@ import { homePage, navGroups, pageHref } from '../../lib/navigation.ts';
 // (aria-current) est le même aux deux endroits.
 
 /** La liste des pages du club, destinée à vivre dans un <ul>. */
-export function NavMenu({ current }: { current: string }) {
+export function NavMenu({
+  current,
+  includeHome = true,
+}: {
+  current: string;
+  includeHome?: boolean;
+}) {
   return (
     <>
-      <li>
-        <a href={pageHref('')} aria-current={current === '' ? 'page' : undefined}>
-          {homePage.short}
-        </a>
-      </li>
+      {includeHome && (
+        <li>
+          <a href={pageHref('')} aria-current={current === '' ? 'page' : undefined}>
+            {homePage.short}
+          </a>
+        </li>
+      )}
       {navGroups.map((group) => (
         <li key={group.label} className="nav-group">
           <h3>{group.label}</h3>

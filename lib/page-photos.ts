@@ -50,15 +50,18 @@ function resolvePhotoSrc(src: string): string {
  * (an instructor portrait, named by its own heading) is a .gallery-portrait:
  * the same card, sized for a face rather than a scene.
  */
+const portraitPrefix = '/photos/portrait-';
+
 function MarkdownPhoto({ src, alt = '', title }: ComponentProps<'img'> & ExtraProps) {
   // React types an image source as string | Blob; a Markdown image is always a
   // URL, so anything else is treated as absent rather than indexed.
   const source = typeof src === 'string' ? src : '';
   const size = photoSizes[source];
+  const isPortrait = source.startsWith(portraitPrefix);
 
   return createElement(
     'figure',
-    { className: title ? 'gallery-card' : 'gallery-card gallery-portrait' },
+    { className: isPortrait ? 'gallery-card gallery-portrait' : 'gallery-card' },
     createElement('img', {
       // An absent source omits the attribute rather than emitting src="",
       // which would make the browser re-request the page.

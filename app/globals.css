@@ -1,41 +1,35 @@
 /*
  * Option D · Atelier Moderne — direction artistique verrouillée par le club.
  *
- * La surface de lecture est une pierre claire (#F5F4F0) posée sur l'encre
- * (#141413) : les bandeaux structurels — en-tête, pied de page, hero —
- * portent le sceau blanc du club, et la transition entre eux se fait par
- * une frise de lignes gravées blanches. Les cartes de contenu sont
- * blanches (#FFFFFF) : les photographies y vivent dans leur cadre, la
- * légende s'écrit sous la photo — jamais de texte sur une image. L'accent
- * terracotta (#B83A2D sur clair, #D44B3C sur sombre) marque les liens et
- * les actions ; ses contrastes sur la pierre et sur l'encre dépassent WCAG
- * AA. Typographie : Fraunces pour les titres, Inter pour le texte —
- * auto-hébergées (app/fonts), le site exporté n'appelle aucun service de
- * polices. Mobile d'abord : 320–430 px sans défilement latéral, cibles
- * tactiles ≥ 44 px, transitions respectant prefers-reduced-motion.
+ * Surface de lecture pierre claire (#F5F4F0) encadrée par des bandeaux
+ * sombres (#141413) portant le sceau blanc du club. Les gravures de traités
+ * (Meyer 1570, Thibault 1628) conservent leurs couleurs d'origine et leurs
+ * proportions exactes : en frises séparatrices, en planches d'ouverture
+ * sous un carton opaque, et en pilastres de marge sur très grand écran.
+ * Jamais de texte directement sur une image ; contraste WCAG AA/AAA partout.
  */
 
 :root {
-  /* Palette verroulée — voir l'artboard Option D de la direction artistique. */
-  --stone: #f5f4f0; /* Pierre claire : la surface de lecture */
-  --card: #ffffff; /* Cartes de contenu et photos */
-  --ink: #141413; /* Encre : bandeaux, texte structurel */
-  --ink-soft: #c9c6be; /* Texte secondaire sur l'encre */
-  --ink-faint: #a8a59e; /* Notes discrètes sur l'encre */
-  --muted: #575550; /* Texte secondaire sur la pierre */
-  --line: #dddad1; /* Filets sur la pierre */
-  --line-card: #e0ddd5; /* Filets des cartes */
-  --terra: #b83a2d; /* Terracotta sur fond clair (AA sur pierre et blanc) */
-  --terra-hover: #9e2f23; /* Terracotta survolé, boutons sur fond clair */
-  --terra-dark: #8f2c21; /* Terracotta survolé, liens sur fond clair */
-  --terra-on-dark: #e56b5d; /* Terracotta texte/bordure sur l'encre (AA) */
+  --stone: #f5f4f0;
+  --card: #ffffff;
+  --ink: #141413;
+  --ink-surface: #1e1e1c;
+  --ink-border: #383733;
+  --ink-soft: #c9c6be;
+  --ink-faint: #a8a59e;
+  --muted: #575550;
+  --line: #dddad1;
+  --line-card: #e0ddd5;
+  --terra: #b83a2d; /* Accent sur fond clair et fond de bouton CTA (5,70:1 avec #fff) */
+  --terra-hover: #8f2c21; /* Survol bouton CTA (7,73:1 avec #fff) et liens sur clair */
+  --terra-on-dark: #e56b5d; /* Repère actif sur fond sombre #141413 (5,79:1) */
 
   --font-display: var(--font-fraunces), Georgia, 'Times New Roman', serif;
   --font-text: var(--font-inter), system-ui, sans-serif;
 
-  --measure: 44rem; /* Colonne de lecture maximale */
-  --nav-width: 44rem; /* En-tête/pied de page ; 64rem à l'écran large */
-  --gutter: 1.25rem; /* Marge latérale mobile */
+  --measure: 44rem;
+  --nav-width: 64rem;
+  --gutter: 1.25rem;
   --radius: 0.75rem;
 
   color-scheme: light;
@@ -73,6 +67,13 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
+.page-shell {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
 /* Le socle du sceau : rendu une fois par document, invisible. */
 .seal-def {
   position: absolute;
@@ -81,7 +82,7 @@ body {
   overflow: hidden;
 }
 
-/* Focus visible partout ; terracotta claire sur les bandeaux sombres. */
+/* Focus visible partout ; repère lumineux sur les bandeaux sombres. */
 :focus-visible {
   outline: 3px solid var(--terra);
   outline-offset: 2px;
@@ -89,82 +90,126 @@ body {
 }
 
 .site-header :focus-visible,
+.home-hero :focus-visible,
 .site-footer :focus-visible {
   outline-color: var(--terra-on-dark);
+}
+
+/* Liens génériques en zone de lecture claire (faible spécificité via :where
+ * pour ne jamais écraser les boutons ni les bandeaux sombres). */
+:where(a) {
+  color: var(--terra);
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.15em;
+}
+
+:where(a:hover) {
+  color: var(--terra-hover);
 }
 
 /* ---------- En-tête sombre ---------- */
 
 .site-header {
+  position: relative;
+  z-index: 20;
   background: var(--ink);
   color: var(--stone);
-  border-block-end: 2px solid var(--terra-on-dark);
+  border-block-end: 2px solid var(--terra);
 }
 
 .site-nav {
   max-width: var(--nav-width);
   margin-inline: auto;
-  padding: 0.75rem var(--gutter) 0.875rem;
-  /* Une seule rangée sur mobile : sceau à gauche, menu à droite. */
+  padding: 0.625rem var(--gutter);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
-  flex-wrap: wrap;
 }
 
 .site-brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.625rem;
+  min-width: 0;
+  flex: 1 1 auto;
   text-decoration: none;
-  color: inherit;
+  color: #ffffff;
+}
+
+.site-brand:hover,
+.site-brand:focus-visible {
+  color: #ffffff;
+}
+
+.site-brand:hover .site-brand-name {
+  text-decoration: underline;
+  text-decoration-color: var(--terra-on-dark);
+  text-underline-offset: 0.2em;
 }
 
 .site-brand-seal {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
   flex-shrink: 0;
-  /* Le sceau, blanc, posé directement sur l'encre — sans fond ni cadre. */
   color: #ffffff;
 }
 
 .site-brand-name {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   font-family: var(--font-display);
-  font-size: 1.125rem;
+  font-size: clamp(0.9375rem, 3.8vw, 1.125rem);
   font-weight: 600;
   line-height: 1.15;
+  color: #ffffff;
 }
 
 .site-brand-name small {
   font-family: var(--font-text);
-  font-size: 0.6875rem;
+  font-size: 0.65rem;
   font-weight: 400;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.01em;
   color: var(--ink-soft);
   margin-block-start: 0.125rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Menu déroulant natif — la page n'embarque aucun JavaScript. Posé à
- * droite du sceau sur mobile, une seule rangée d'en-tête. */
+@media (max-width: 22rem) {
+  .site-brand-name small {
+    display: none;
+  }
+}
+
+/* Menu déroulant natif sans JS : une seule rangée sur mobile (320-430 px) ;
+ * panneau déployé pleine largeur sous l'en-tête. */
 .nav-menu {
   margin: 0;
+  flex-shrink: 0;
 }
 
 .nav-menu summary {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding-inline: 1.125rem;
-  border: 1px solid #3a3936;
+  padding-inline: 0.9375rem;
+  border: 1px solid var(--ink-border);
   border-radius: 999px;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--stone);
+  background: transparent;
   cursor: pointer;
   list-style: none;
+}
+
+.nav-menu summary:hover {
+  background: var(--ink-surface);
+  border-color: #6b6862;
+  color: #ffffff;
 }
 
 .nav-menu summary::-webkit-details-marker {
@@ -172,53 +217,74 @@ body {
 }
 
 .nav-menu summary::after {
-  content: '▾';
+  content: '';
+  display: inline-block;
+  width: 0.4375rem;
+  height: 0.4375rem;
   margin-inline-start: 0.5rem;
-  font-size: 0.75em;
+  margin-block-end: 0.125rem;
+  border-inline-end: 1.75px solid currentColor;
+  border-block-end: 1.75px solid currentColor;
+  transform: rotate(45deg);
   transition: transform 0.2s ease;
 }
 
 .nav-menu[open] summary::after {
-  transform: rotate(180deg);
+  transform: rotate(-135deg);
+  margin-block-end: -0.125rem;
 }
 
 .nav-groups {
-  margin: 0.75rem 0 0;
-  padding: 0;
+  position: absolute;
+  inset-inline: var(--gutter);
+  top: calc(100% + 0.5rem);
+  z-index: 30;
+  margin: 0;
+  padding: 0.5rem;
   list-style: none;
-  border: 1px solid #3a3936;
+  border: 1px solid var(--ink-border);
   border-radius: var(--radius);
-  background: #1d1d1b;
+  background: var(--ink-surface);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  max-height: min(75dvh, 34rem);
+  overflow-y: auto;
 }
 
 .nav-groups > li > a {
-  /* L'accueil, seul lien de premier niveau avant les groupes. */
   display: flex;
   align-items: center;
   min-height: 44px;
-  margin: 0.375rem 0.375rem 0;
-  padding: 0.625rem 0.875rem;
+  padding: 0.5rem 0.875rem;
   border-radius: 0.5rem;
   color: var(--stone);
   font-size: 0.9375rem;
+  font-weight: 500;
   text-decoration: none;
 }
 
-.nav-group h3,
-.footer-nav h3,
-.footer-contact h3 {
+.nav-groups > li > a:hover {
+  background: #2b2b28;
+  color: #ffffff;
+}
+
+.nav-groups > li > a[aria-current='page'] {
+  color: var(--terra-on-dark);
+  font-weight: 600;
+}
+
+.nav-group h3 {
   font-family: var(--font-text);
   font-size: 0.6875rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.09em;
   color: var(--ink-faint);
-  margin: 1rem 1rem 0.25rem;
+  margin: 0.875rem 0.875rem 0.25rem;
 }
 
 .nav-group ul {
   margin: 0;
-  padding: 0 0.375rem;
+  padding: 0;
   list-style: none;
 }
 
@@ -226,24 +292,21 @@ body {
   display: flex;
   align-items: center;
   min-height: 44px;
-  padding: 0.625rem 0.875rem;
+  padding: 0.5rem 0.875rem;
   border-radius: 0.5rem;
   color: var(--stone);
   font-size: 0.9375rem;
   text-decoration: none;
 }
 
-.nav-group a:hover {
-  background: #2a2a28;
+.nav-group ul a:hover {
+  background: #2b2b28;
+  color: #ffffff;
 }
 
 .nav-group a[aria-current='page'] {
   color: var(--terra-on-dark);
   font-weight: 600;
-}
-
-.nav-group:last-child ul {
-  padding-block-end: 0.375rem;
 }
 
 /* Barre de liens étendue — cachée sur mobile, ouverte à l'écran large. */
@@ -254,31 +317,36 @@ body {
 /* ---------- Coquille et surface de lecture ---------- */
 
 .page-main {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  width: 100%;
   max-width: var(--measure);
   margin-inline: auto;
-  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) 3rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem) var(--gutter) 3rem;
   overflow-wrap: anywhere;
 }
 
 .home-main {
-  padding-inline: 0;
+  max-width: none;
+  padding: 0 0 3rem;
 }
 
-.home-main > * {
-  margin-inline: var(--gutter);
+.home-main > :not(.home-hero) {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-.home-main > .home-hero {
-  margin-inline: 0;
-}
-
-/* Le hero d'accueil : planche de Meyer en gravure blanche sur encre, le
- * texte du club dans un carton opaque — jamais posé sur la gravure. */
+/* Le hero d'accueil : planche de Meyer (1570) en couleurs d'origine,
+ * recadrée sur les escrimeurs, encadrée de sombre. Le texte vit dans un
+ * carton opaque — jamais posé directement sur la gravure. */
 .home-hero {
   position: relative;
   margin: 0;
   background: var(--ink);
   overflow: hidden;
+  border-block-end: 1px solid #2a2926;
 }
 
 .home-hero-plate {
@@ -287,29 +355,37 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 40%;
-  opacity: 0.5;
+  object-position: 65% 32%;
+  opacity: 0.92;
+}
+
+.home-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--nav-width);
+  margin-inline: auto;
+  padding: clamp(2.25rem, 6vw, 3.5rem) var(--gutter) clamp(1.75rem, 5vw, 3.25rem);
 }
 
 .home-hero-card {
-  position: relative;
-  max-width: var(--measure);
-  margin-inline: auto;
-  padding: 1.75rem 1.375rem 1.5rem;
+  max-width: 34rem;
+  padding: clamp(1.25rem, 3.5vw, 2rem);
   background: var(--ink);
-  border: 1px solid #3d3b37;
-  border-block-start: 0;
-  border-inline-start: 3px solid var(--terra-on-dark);
+  color: var(--stone);
+  border: 1px solid var(--ink-border);
+  border-inline-start: 4px solid var(--terra);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
 }
 
 .home-hero-lead {
   font-family: var(--font-display);
-  font-size: 1.375rem;
+  font-size: clamp(1.25rem, 3.5vw, 1.625rem);
   line-height: 1.25;
   font-weight: 500;
   margin: 0 0 1.25rem;
-  max-width: 34ch;
-  color: var(--stone);
+  max-width: 32ch;
+  color: #ffffff;
 }
 
 .home-hero-actions {
@@ -320,22 +396,20 @@ body {
 }
 
 .home-hero-chips {
-  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  max-width: var(--measure);
-  margin: 0 auto;
-  padding: 0 1.375rem 1.5rem;
+  margin: 1.25rem auto 0;
+  padding-block: 0;
   list-style: none;
 }
 
 .home-hero-chips li {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem; /* l'espace textuel du JSX ne survit pas à inline-flex */
-  min-height: 2rem;
-  padding: 0.25rem 0.75rem;
+  gap: 0.375rem;
+  min-height: 2.125rem;
+  padding: 0.25rem 0.875rem;
   border-radius: 999px;
   background: var(--card);
   border: 1px solid var(--line-card);
@@ -354,43 +428,56 @@ body {
 .cta-ghost {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
   padding-inline: 1.375rem;
   border-radius: 999px;
   font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
-.cta-primary {
+.cta-primary,
+.cta-primary:visited {
   background: var(--terra);
+  color: #ffffff;
+  border: 1px solid transparent;
+}
+
+.cta-primary:hover,
+.cta-primary:focus-visible {
+  background: var(--terra-hover);
   color: #ffffff;
 }
 
-.cta-primary:hover {
-  background: var(--terra-hover);
-}
-
-.cta-ghost {
-  border: 1px solid #4a4844;
+.cta-ghost,
+.cta-ghost:visited {
+  border: 1px solid #6b6862;
   color: var(--stone);
+  background: transparent;
 }
 
-.cta-ghost:hover {
-  border-color: var(--terra-on-dark);
-  color: var(--terra-on-dark);
+.cta-ghost:hover,
+.cta-ghost:focus-visible {
+  background: rgba(245, 244, 240, 0.12);
+  border-color: #ffffff;
+  color: #ffffff;
 }
 
-/* L'ouverture d'une page d'arme : la planche du traité source en gravure
- * blanche sur encre, pleine largeur ; le titre vit dans un carton opaque,
- * jamais posé sur la gravure. */
+/* L'ouverture d'une page d'arme : planche du traité en couleurs d'origine,
+ * proportions préservées ; le titre vit dans un carton opaque net. */
 .page-header-plate {
   position: relative;
   margin: 0 0 2rem;
-  padding: clamp(4rem, 12vw, 7rem) var(--gutter) clamp(1.75rem, 6vw, 3rem);
+  padding: clamp(5rem, 16vw, 8.5rem) 1.25rem 1.25rem;
   background: var(--ink);
   overflow: hidden;
   border-radius: var(--radius);
+  border: 1px solid var(--line-card);
 }
 
 .page-header-plate img {
@@ -399,19 +486,21 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 45%;
-  opacity: 0.5;
+  object-position: 50% 35%;
 }
 
 .page-header-plate h1 {
   position: relative;
+  z-index: 1;
   display: inline-block;
   margin: 0;
-  padding: 0.75rem 1.25rem;
-  background: var(--stone);
+  padding: 0.6875rem 1.25rem;
+  background: var(--card);
   color: var(--ink);
-  border-inline-start: 3px solid var(--terra);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  border: 1px solid var(--line-card);
+  border-inline-start: 4px solid var(--terra);
+  border-radius: 0.375rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   max-width: 100%;
 }
 
@@ -429,18 +518,20 @@ h4 {
 }
 
 h1 {
-  font-size: clamp(1.75rem, 6.5vw, 2.5rem);
+  font-size: clamp(1.75rem, 6vw, 2.375rem);
   margin: 0 0 1rem;
 }
 
 h2 {
   font-size: clamp(1.25rem, 4vw, 1.625rem);
-  margin: 2.5rem 0 0.75rem;
+  margin: 2.25rem 0 0.75rem;
+  clear: both;
 }
 
 h3 {
   font-size: 1.125rem;
-  margin: 2rem 0 0.5rem;
+  margin: 1.75rem 0 0.5rem;
+  clear: both;
 }
 
 h4 {
@@ -452,17 +543,6 @@ p {
   margin: 0 0 1rem;
 }
 
-a {
-  color: var(--terra);
-  text-decoration-thickness: from-font;
-  text-underline-offset: 0.15em;
-}
-
-a:hover {
-  color: var(--terra-dark);
-}
-
-/* Listes et citations du Markdown migré. */
 ul,
 ol {
   margin: 0 0 1rem;
@@ -475,7 +555,7 @@ li {
 
 blockquote {
   margin: 0 0 1rem;
-  padding: 0.5rem 1rem;
+  padding: 0.625rem 1rem;
   border-inline-start: 3px solid var(--terra);
   background: var(--card);
   border-radius: 0 var(--radius) var(--radius) 0;
@@ -509,17 +589,12 @@ hr {
 
 /* ---------- Cartes, calendrier, galerie ---------- */
 
-/*
- * Carte blanche : photographie dans son cadre, légende dessous, jamais de
- * texte sur l'image. Traitement partagé par la galerie de l'accueil et les
- * photos rédigées dans le Markdown (lib/page-photos.ts).
- */
 .gallery {
   margin-block-start: 2.5rem;
 }
 
 .gallery-intro {
-  margin: 0.25rem 0 1rem;
+  margin: 0.25rem 0 1.25rem;
   color: var(--muted);
 }
 
@@ -535,17 +610,32 @@ hr {
 .gallery-card {
   display: flex;
   flex-direction: column;
+  margin: 0 0 1.25rem;
   background: var(--card);
   border: 1px solid var(--line-card);
   border-radius: var(--radius);
   padding: 0.5rem;
 }
 
+.gallery-grid .gallery-card {
+  margin: 0;
+}
+
 .gallery-card img {
   display: block;
   width: 100%;
   height: auto;
+  max-height: 24rem;
+  object-fit: cover;
+  object-position: 50% 25%;
   border-radius: 0.5rem;
+}
+
+.gallery-grid .gallery-card img {
+  aspect-ratio: 4 / 3;
+  max-height: none;
+  object-fit: cover;
+  object-position: 50% 22%;
 }
 
 .gallery-caption {
@@ -555,32 +645,48 @@ hr {
   color: var(--ink);
 }
 
-/* Portraits des instructeurs : la même carte blanche, au format d'un
- * visage — carrée, compacte — plutôt qu'une photo pleine colonne. */
+/* Portraits des instructeurs (avec ou sans crédit photo) : carte carrée
+ * compacte plutôt qu'une photo pleine colonne. */
 .gallery-portrait {
-  max-width: 14rem;
+  max-width: 13rem;
 }
 
 .gallery-portrait img {
   aspect-ratio: 1 / 1;
+  max-height: none;
   object-fit: cover;
   object-position: 50% 15%;
 }
 
-/* Les photos de discipline restent dans leur cadre, sans dépasser
- * deux écrans de haut sur mobile. */
-.gallery-card img {
-  max-height: 26rem;
-  object-fit: cover;
+.gallery-portrait .gallery-caption {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--muted);
 }
 
 /* Le calendrier public, près du sommet de l'accueil. */
 .calendar {
-  margin-block: 1.75rem;
+  margin-block: 1.25rem 2rem;
   padding: 1.25rem;
   background: var(--card);
   border: 1px solid var(--line-card);
   border-radius: var(--radius);
+}
+
+.home-main > .calendar {
+  max-width: calc(var(--measure) - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+@media (max-width: 46rem) {
+  .home-main > .calendar {
+    margin-inline: var(--gutter);
+    max-width: none;
+  }
+}
+
+.calendar h2 {
+  margin-block-start: 0;
 }
 
 .calendar-intro {
@@ -591,10 +697,9 @@ hr {
 .calendar-frame {
   position: relative;
   width: 100%;
-  height: 24rem;
-  max-height: 80vw;
+  height: 26rem;
   border: 1px solid var(--line-card);
-  border-radius: var(--radius);
+  border-radius: 0.5rem;
   overflow: hidden;
   background: var(--card);
 }
@@ -608,7 +713,29 @@ hr {
 }
 
 .calendar-link {
-  margin-block-start: 0.75rem;
+  margin: 0.75rem 0 0;
+}
+
+/* La frise de l'accueil : Meyer 1570 en couleurs d'origine, recadrée sur les
+ * escrimeurs — background-size: cover préserve 100 % les proportions. */
+.home-frieze {
+  height: clamp(110px, 22vw, 175px);
+  margin-block: 2.25rem;
+  padding-inline: 0 !important;
+  max-width: calc(var(--measure) - 2 * var(--gutter)) !important;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-card);
+  background-color: var(--ink);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 46rem) {
+  .home-frieze {
+    margin-inline: var(--gutter) !important;
+    max-width: none !important;
+  }
 }
 
 img,
@@ -620,62 +747,117 @@ video {
 /* ---------- Pied de page sombre ---------- */
 
 .site-footer {
+  position: relative;
+  z-index: 2;
   background: var(--ink);
   color: var(--stone);
 }
 
-/*
- * La frise du pied de page : le cercle de Gérard Thibault (Académie de
- * l'épée, 1628), traité en gravure blanche sur l'encre — public/engravings/
- * frieze-thibault.webp, prétraité (aucun filtre CSS au chargement). Le fond
- * est posé par le composant en style inline : l'URL porte le base path du
- * build, que le CSS statique ne peut pas connaître (aperçus de PR).
- * Purement décorative : aucun texte ne s'y pose.
- */
-.frieze {
-  height: 88px;
-  background-color: var(--ink);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
+.site-footer a,
+.site-footer a:visited {
+  color: var(--stone);
+  text-decoration: none;
 }
 
-/* La frise de l'accueil : Meyer 1570 entre le calendrier et la présentation. */
-.home-frieze {
-  height: 96px;
-  margin-block: 2.5rem;
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Frise de pied de page : Thibault 1628 en couleurs d'origine, proportions
+ * intactes via cover + ancrage haut (têtes et lames intactes). */
+.frieze {
+  height: clamp(120px, 18vw, 220px);
   background-color: var(--ink);
-  background-size: 100% 100%;
+  background-size: cover;
+  background-position: center 12%;
   background-repeat: no-repeat;
+  border-block-start: 2px solid var(--terra);
+  border-block-end: 1px solid #2a2926;
 }
 
 .footer-inner {
-  max-width: var(--measure);
+  max-width: var(--nav-width);
   margin-inline: auto;
-  padding: 2rem var(--gutter) 1.5rem;
+  padding: 2rem var(--gutter) 1.75rem;
   display: grid;
+  grid-template-columns: 1fr;
   gap: 2rem;
 }
 
 .footer-brand {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
+}
+
+.footer-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #ffffff;
+  text-decoration: none;
+  align-self: flex-start;
+}
+
+.footer-brand-link:hover {
+  color: #ffffff;
 }
 
 .footer-seal {
-  width: 3rem;
-  height: 3rem;
-  /* Blanc franc sur l'encre, la gravure sans son fond carré. */
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
   color: #ffffff;
 }
 
 .footer-tagline {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  line-height: 1.35;
+  font-size: 0.9375rem;
+  line-height: 1.45;
   color: var(--ink-soft);
-  max-width: 26ch;
+  max-width: 34ch;
+}
+
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-social li {
+  margin: 0;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--ink-border);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--stone);
+}
+
+.footer-social a:hover {
+  background: var(--ink-surface);
+  border-color: #6b6862;
+  color: #ffffff;
+  text-decoration: none;
 }
 
 .footer-nav > ul {
@@ -683,115 +865,109 @@ video {
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
 }
 
 .footer-nav > ul > li {
-  margin-block: 0.75rem;
+  margin: 0;
+  min-width: 0;
 }
 
 .footer-nav h3 {
-  margin-block-start: 0;
+  font-family: var(--font-text);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink-faint);
+  margin: 0 0 0.5rem;
 }
 
-.footer-nav ul {
+.footer-nav ul ul {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.footer-nav .nav-group li {
+  margin: 0;
 }
 
 .footer-nav .nav-group a {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 40px;
+  padding-block: 0.25rem;
   color: var(--stone);
-  text-decoration: none;
   font-size: 0.9375rem;
+  line-height: 1.3;
 }
 
 .footer-nav .nav-group a:hover {
-  color: var(--terra-on-dark);
+  background: transparent;
+  color: #ffffff;
   text-decoration: underline;
 }
 
-.footer-nav [aria-current='page'] {
-  color: var(--terra-on-dark) !important;
+.site-footer .footer-nav a[aria-current='page'] {
+  color: var(--terra-on-dark);
   font-weight: 600;
 }
 
-.footer-contact h3 {
-  margin: 0 0 0.25rem;
-}
-
-.footer-contact ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.footer-contact a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--stone);
-  text-decoration: none;
-  font-size: 0.9375rem;
-}
-
-.footer-contact a:hover {
-  color: var(--terra-on-dark);
-  text-decoration: underline;
-}
-
-.footer-note {
-  max-width: var(--measure);
-  margin: 0 auto;
-  padding: 1rem var(--gutter) 1.5rem;
+.footer-bottom {
+  max-width: var(--nav-width);
+  margin-inline: auto;
+  padding: 1.25rem var(--gutter) 1.75rem;
   border-block-start: 1px solid #2a2a28;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.footer-note,
+.footer-plate-credit {
+  margin: 0;
   font-size: 0.8125rem;
+  line-height: 1.5;
   color: var(--ink-faint);
 }
 
-/* ---------- Écran large ---------- */
+/* ---------- Tablette et bureau (≥ 40rem / 640 px) ---------- */
 
 @media (min-width: 40rem) {
   :root {
     --gutter: 2rem;
-    --nav-width: 64rem;
   }
 
   .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .gallery-grid .gallery-card img {
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    object-position: 50% 22%;
-  }
-
-  /* Portraits en marge du texte sur écran large : la carte flotte à
-   * gauche de la biographie plutôt qu'au-dessus. */
   .gallery-portrait {
     float: inline-start;
-    margin: 0.5rem 1.25rem 1rem 0;
+    width: 11.5rem;
+    max-width: 11.5rem;
+    margin: 0.25rem 1.5rem 1rem 0;
   }
 
   .calendar-frame {
     height: 32rem;
-    max-height: none;
-  }
-
-  .footer-inner {
-    grid-template-columns: 1fr 2fr 1fr;
   }
 
   .footer-nav > ul {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem 1.5rem;
+  }
+}
+
+/* ---------- Barre étendue (≥ 56rem / 896 px) ---------- */
+
+@media (min-width: 56rem) {
+  .site-brand {
+    flex: 0 1 auto;
   }
 
-  /* Le menu déroulant laisse place à la barre étendue. */
   .nav-menu {
     display: none;
   }
@@ -799,23 +975,32 @@ video {
   .nav-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-    margin: 1rem 0 0;
+    align-items: center;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  .nav-links li {
+    margin: 0;
+  }
+
   .nav-links a {
-    display: inline-block;
-    padding: 0.375rem 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--ink-soft);
     text-decoration: none;
     font-size: 0.875rem;
+    font-weight: 500;
   }
 
-  .nav-links a:hover {
-    color: var(--stone);
+  .nav-links a:hover,
+  .nav-links a:focus-visible {
+    color: #ffffff;
     text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 
   .nav-links a[aria-current='page'] {
@@ -824,36 +1009,52 @@ video {
   }
 }
 
-@media (min-width: 60rem) {
-  .site-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem 2rem;
+/* ---------- Pied de page 5 colonnes (≥ 64rem / 1024 px) ---------- */
+
+@media (min-width: 64rem) {
+  .footer-inner {
+    grid-template-columns: minmax(14rem, 1.35fr) minmax(0, 3fr);
+    gap: 2.5rem;
+    align-items: start;
   }
 
-  .nav-links {
-    margin: 0;
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
   }
 }
 
-/* ---------- Pilastres de marge (très grand écran) ---------- */
+/* ---------- Pilastres de marge (très grand écran ≥ 1240 px) ---------- */
 
-/* Meyer 1570 en miroir dans les gouttières extérieures, discret (alpha
- * intégrée aux images) : la gravure n'apparaît qu'au-delà de 1120 px,
- * jamais sous le contenu. Les URLs sont posées en style inline par la
- * coquille (base path du build). */
-@media (min-width: 1120px) {
-  .page-shell {
-    background-image: var(--pilaster-left), var(--pilaster-right);
-    background-repeat: no-repeat, no-repeat;
-    background-position:
-      0 0,
-      100% 0;
-    background-size:
-      150px 100%,
-      150px 100%;
-    background-attachment: fixed, fixed;
+/* Meyer 1570 en couleurs d'origine, en miroir dans les gouttières pierre,
+ * répété verticalement à sa proportion naturelle (110 px × auto — jamais
+ * étiré). Discret via mix-blend-mode: multiply et faible opacité. */
+@media (min-width: 1240px) {
+  .page-shell::before,
+  .page-shell::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 112px;
+    background-size: 112px auto;
+    background-repeat: repeat-y;
+    background-position: top center;
+    opacity: 0.18;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-shell::before {
+    left: 0;
+    background-image: var(--pilaster-left);
+  }
+
+  .page-shell::after {
+    right: 0;
+    background-image: var(--pilaster-right);
   }
 }
