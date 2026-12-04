@@ -209,6 +209,19 @@
       "rules": {
         "no-console": "off"
       }
+    },
+    {
+      // The Google Calendar embed needs allow-scripts and allow-same-origin
+      // together: without allow-same-origin the frame runs on an opaque
+      // origin, which breaks the embed's storage and postMessage calls and
+      // leaves the calendar blank. The rule targets frames that sandbox
+      // themselves back into their own origin; here the frame is a
+      // cross-origin, trusted Google URL, which the sandbox still isolates
+      // from this site.
+      "files": ["app/page.tsx"],
+      "rules": {
+        "react/iframe-missing-sandbox": "off"
+      }
     }
   ]
 }
