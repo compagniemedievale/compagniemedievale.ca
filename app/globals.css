@@ -573,22 +573,13 @@ body {
 }
 
 .home-discipline-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: 1.125rem;
+  height: 1.125rem;
   flex-shrink: 0;
-  border-radius: 999px;
-  border: 1.5px solid var(--terra);
-  background: var(--card);
   color: var(--terra);
-  font-size: 0.9375rem;
-  font-weight: 600;
   transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
+    color 0.15s ease,
+    transform 0.15s ease;
 }
 
 .home-disciplines a:hover,
@@ -600,9 +591,8 @@ body {
 
 .home-disciplines a:hover .home-discipline-arrow,
 .home-disciplines a:focus-visible .home-discipline-arrow {
-  background: var(--terra);
-  border-color: var(--terra);
-  color: #ffffff;
+  color: var(--terra-hover);
+  transform: translateX(3px);
 }
 
 .home-disciplines strong {

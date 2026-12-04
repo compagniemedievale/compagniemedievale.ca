@@ -87,14 +87,29 @@ export default async function HomePage() {
             <ul>
               {homeDisciplines.map((item) => (
                 <li key={item.slug}>
-                  <a href={pageHref(item.slug)}>
+                  <a
+                    href={pageHref(item.slug)}
+                    aria-label={`${item.title} — ${item.source}`}
+                  >
                     <span className="home-discipline-copy">
                       <strong>{item.title}</strong>
                       <span>{item.source}</span>
                     </span>
-                    <span className="home-discipline-arrow" aria-hidden="true">
-                      →
-                    </span>
+                    <svg
+                      className="home-discipline-arrow"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M9 6l6 6-6 6"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                   </a>
                 </li>
               ))}
