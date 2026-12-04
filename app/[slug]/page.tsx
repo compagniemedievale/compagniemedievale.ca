@@ -2,7 +2,11 @@ import type { Metadata } from 'next';
 import Markdown from 'react-markdown';
 import { readPageContent, readPageSlugs } from '../../lib/content.ts';
 import { engravingSrc, plateAlt, plateForSlug } from '../../lib/engravings.ts';
-import { splitMarkdownSections } from '../../lib/markdown-sections.ts';
+import {
+  sectionHeadingLink,
+  splitMarkdownSections,
+} from '../../lib/markdown-sections.ts';
+import { pageHref } from '../../lib/navigation.ts';
 import { markdownComponents } from '../../lib/page-photos.ts';
 import { socialChannels } from '../../lib/socials.ts';
 import { PageShell } from '../components/page-shell.tsx';
@@ -78,25 +82,60 @@ export default async function ContentPage({ params }: PageProps) {
           )}
           {sections.length > 0 && (
             <div className={gridClass}>
-              {sections.map((section) =>
-                slug === 'contact' && section.startsWith('## Nous suivre') ? (
-                  <article key={section} className="section-card section-card-wide">
-                    <h2>Nous suivre</h2>
-                    <SocialLinks
-                      links={socialChannels}
-                      variant="list"
-                      label="Réseaux sociaux du club"
-                    />
-                  </article>
-                ) : (
+              {sections.map((section) => {
+                if (slug === 'contact' && section.startsWith('## Nous suivre')) {
+                  return (
+                    <article key={section} className="section-card section-card-wide">
+                      <h2>Nous suivre</h2>
+                      <SocialLinks
+                        links={socialChannels}
+                        variant="list"
+                        label="Réseaux sociaux du club"
+                      />
+                    </article>
+                  );
+                }
+
+                const headingLink = sectionHeadingLink(section);
+
+                return (
                   <article key={section} className="section-card">
                     <Markdown skipHtml components={markdownComponents}>
                       {section}
                     </Markdown>
+                    {headingLink && (
+                      <p className="section-card-more">
+                        <a
+                          href={headingLink.href}
+                          aria-label={`En apprendre plus sur ${headingLink.label}`}
+                        >
+                          En apprendre plus <span aria-hidden="true">→</span>
+                        </a>
+                      </p>
+                    )}
                   </article>
-                ),
-              )}
+                );
+              })}
             </div>
+          )}
+          {slug === 'activites-proposees' && (
+            <aside className="courses-cta" aria-label="Inscriptions aux cours">
+              <div className="courses-cta-copy">
+                <h2>Prêt à essayer un cours ?</h2>
+                <p>
+                  Le premier cours est gratuit et sans engagement. Consultez les modalités
+                  et remplissez la fiche d&apos;inscription.
+                </p>
+              </div>
+              <p className="courses-cta-actions">
+                <a className="cta-primary" href={pageHref('politiques')}>
+                  Inscriptions <span aria-hidden="true">→</span>
+                </a>
+                <a className="cta-ghost" href={pageHref('calendrier')}>
+                  Horaires &amp; tarifs
+                </a>
+              </p>
+            </aside>
           )}
         </>
       )}

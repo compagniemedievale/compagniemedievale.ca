@@ -89,14 +89,19 @@ describe('content page', () => {
     expect(threeCol).toContain('class="sections-grid sections-grid-3"');
 
     vi.mocked(readPageContent).mockResolvedValue({
-      title: 'Horaires',
-      body: 'Intro.\n\n## Régulier\n\nJeudi.\n\n## Été\n\nParc.',
+      title: 'Cours & Sources',
+      body: 'Intro.\n\n## [Épée longue](../epee-longue/)\n\nTradition allemande.\n\n## Déroulement des cours\n\nSessions de trois mois.',
     });
     const twoCol = renderToStaticMarkup(
-      await ContentPage({ params: Promise.resolve({ slug: 'calendrier' }) }),
+      await ContentPage({ params: Promise.resolve({ slug: 'activites-proposees' }) }),
     );
     expect(twoCol).toContain('class="page-intro"');
     expect(twoCol).toContain('class="sections-grid"');
+    expect(twoCol).toContain('class="section-card-more"');
+    expect(twoCol).toContain('En apprendre plus');
+    expect(twoCol).toContain('aria-label="En apprendre plus sur Épée longue"');
+    expect(twoCol).toContain('class="courses-cta"');
+    expect(twoCol).toContain('href="/compagniemedievale.ca/politiques/"');
   });
 
   it('exports one static route per content file', async () => {

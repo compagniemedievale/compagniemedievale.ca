@@ -72,14 +72,12 @@ export function navPages(): NavPage[] {
   return navGroups.flatMap((group) => group.pages);
 }
 
-// La barre étendue de l'en-tête, à l'écran large : quelques pages clés
-// plutôt que les 16 — le plan complet vit dans le menu déroulant mobile
-// et dans le pied de page. La page courante s'y ajoute au rendu si elle
-// n'y figure pas (app/components/site-header.tsx).
+// La barre étendue de l'en-tête, à l'écran large : les 5 entrées principales
+// du site. Les 4 disciplines individuelles (épée longue, rapière, épée &
+// bocle, autres armes) vivent dans la page « Cours » (activites-proposees),
+// ainsi que dans le plan complet du menu mobile et du pied de page.
 export const headerPages: NavPage[] = [
   { slug: 'activites-proposees', short: 'Cours' },
-  { slug: 'epee-longue', short: 'Épée longue' },
-  { slug: 'rapiere', short: 'Rapière' },
   { slug: 'equipe-dinstructeurs', short: 'Équipe' },
   { slug: 'calendrier', short: 'Horaires' },
   { slug: 'politiques', short: 'Inscriptions' },

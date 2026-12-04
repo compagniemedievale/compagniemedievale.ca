@@ -431,6 +431,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.375rem;
   min-height: 44px;
   padding-inline: 1.375rem;
   border-radius: 999px;
@@ -634,6 +635,11 @@ body {
   min-width: 0;
 }
 
+.section-card:has(.section-card-more) {
+  display: flex;
+  flex-direction: column;
+}
+
 .section-card > h2:first-child {
   margin: 0 0 0.875rem;
   padding-bottom: 0.5rem;
@@ -643,6 +649,74 @@ body {
 
 .section-card > :last-child {
   margin-bottom: 0;
+}
+
+.section-card-more {
+  margin: auto 0 0;
+  padding-top: 0.875rem;
+}
+
+.section-card-more a,
+.section-card-more a:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  padding-inline: 1.125rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--terra);
+  background: var(--stone);
+  color: var(--terra);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.section-card-more a:hover,
+.section-card-more a:focus-visible {
+  background: var(--terra);
+  border-color: var(--terra);
+  color: #ffffff;
+}
+
+.courses-cta {
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  background: var(--ink);
+  color: var(--stone);
+  border: 1px solid var(--ink-border);
+  border-inline-start: 4px solid var(--terra);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.courses-cta h2 {
+  margin: 0 0 0.375rem;
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  color: #ffffff;
+}
+
+.courses-cta-copy p {
+  margin: 0;
+  color: var(--ink-soft);
+  max-width: 48ch;
+}
+
+.courses-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.courses-cta :focus-visible {
+  outline-color: var(--terra-on-dark);
 }
 
 .section-card h3 {
@@ -1325,6 +1399,17 @@ video {
 
   .section-card-wide .social-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .courses-cta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .courses-cta-actions {
+    flex-shrink: 0;
   }
 }
 
