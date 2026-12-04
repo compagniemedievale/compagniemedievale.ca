@@ -1,18 +1,13 @@
 import { engravingSrc } from '../../lib/engravings.ts';
 import { navGroups, pageHref, type NavGroup } from '../../lib/navigation.ts';
+import { clubSocials } from '../../lib/socials.ts';
 import { ClubSeal } from './club-seal.tsx';
+import { SocialLinks } from './social-links.tsx';
 
 // Le pied de page sombre de la direction Option D : frise gravée de Thibault
-// (1628) en ouverture, bloc identité + réseaux composé sur une rangée, puis
+// (1628) en ouverture, bloc identité + 7 icônes sociales SVG inline, puis
 // trois colonnes équilibrées (6 · 5 · 5 liens) qui regroupent toutes les
 // pages du club sans colonne orpheline.
-
-/** Les moyens de rejoindre le club, servis par content/fr/contact.md. */
-const contactLinks = [
-  { label: 'Courriel', href: 'mailto:lacompagniemedievale.mtl@gmail.com' },
-  { label: 'Facebook', href: 'https://www.facebook.com/compagniemedievale.mtl' },
-  { label: 'Instagram', href: 'https://www.instagram.com/lacompagniemedievale/' },
-] as const;
 
 /**
  * Regroupe les 4 groupes de navigation en 3 colonnes de hauteur équilibrée
@@ -70,18 +65,11 @@ export function SiteFooter({ current }: { current: string }) {
             épée-bocle, cours tous niveaux deux fois par semaine.
           </p>
           <p className="footer-hours">Jeu 20h00 (St-Brendan) · Sam 16h15 (Plateau)</p>
-          <ul className="footer-social" aria-label="Nous suivre">
-            {contactLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  rel={link.href.startsWith('http') ? 'noreferrer noopener' : undefined}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <SocialLinks
+            links={clubSocials}
+            variant="icons"
+            label="Nous joindre et nous suivre"
+          />
         </div>
         <nav className="footer-nav" aria-label="Plan du site">
           <ul>

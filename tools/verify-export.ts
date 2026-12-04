@@ -7,6 +7,7 @@ import Markdown from 'react-markdown';
 import { readHomeContent, readPageContent, readPageSlugs } from '../lib/content.ts';
 import { splitMarkdownSections } from '../lib/markdown-sections.ts';
 import { markdownComponents } from '../lib/page-photos.ts';
+import { socialChannels } from '../lib/socials.ts';
 
 // Keep in sync with next.config.ts: the PR-preview workflow builds with
 // NEXT_PUBLIC_BASE_PATH=/pr-preview/pr-N, and this check must verify the
@@ -63,10 +64,19 @@ for (const slug of slugs) {
   const blocks = intro ? [intro, ...sections] : sections;
 
   for (const block of blocks) {
-    assert.ok(
-      pageHtml.includes(renderMarkdown(block)),
-      `The exported /${slug}/ page must render the Markdown managed by Pages CMS.`,
-    );
+    if (slug === 'contact' && block.startsWith('## Nous suivre')) {
+      for (const link of socialChannels) {
+        assert.ok(
+          pageHtml.includes(link.href),
+          `The exported /contact/ page must include social link ${link.href}.`,
+        );
+      }
+    } else {
+      assert.ok(
+        pageHtml.includes(renderMarkdown(block)),
+        `The exported /${slug}/ page must render the Markdown managed by Pages CMS.`,
+      );
+    }
   }
 
   // A photo named on a page must be published: a wrong filename renders a

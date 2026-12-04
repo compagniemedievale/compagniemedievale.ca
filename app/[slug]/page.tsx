@@ -4,7 +4,9 @@ import { readPageContent, readPageSlugs } from '../../lib/content.ts';
 import { engravingSrc, plateAlt, plateForSlug } from '../../lib/engravings.ts';
 import { splitMarkdownSections } from '../../lib/markdown-sections.ts';
 import { markdownComponents } from '../../lib/page-photos.ts';
+import { socialChannels } from '../../lib/socials.ts';
 import { PageShell } from '../components/page-shell.tsx';
+import { SocialLinks } from '../components/social-links.tsx';
 
 export const dynamic = 'force-static';
 
@@ -74,13 +76,24 @@ export default async function ContentPage({ params }: PageProps) {
           )}
           {sections.length > 0 && (
             <div className={gridClass}>
-              {sections.map((section) => (
-                <article key={section} className="section-card">
-                  <Markdown skipHtml components={markdownComponents}>
-                    {section}
-                  </Markdown>
-                </article>
-              ))}
+              {sections.map((section) =>
+                slug === 'contact' && section.startsWith('## Nous suivre') ? (
+                  <article key={section} className="section-card">
+                    <h2>Nous suivre</h2>
+                    <SocialLinks
+                      links={socialChannels}
+                      variant="list"
+                      label="Réseaux sociaux du club"
+                    />
+                  </article>
+                ) : (
+                  <article key={section} className="section-card">
+                    <Markdown skipHtml components={markdownComponents}>
+                      {section}
+                    </Markdown>
+                  </article>
+                ),
+              )}
             </div>
           )}
         </>

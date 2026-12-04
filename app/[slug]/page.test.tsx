@@ -66,13 +66,17 @@ describe('content page', () => {
   it('renders multi-section pages as a responsive card grid (2-col and 3-col)', async () => {
     vi.mocked(readPageContent).mockResolvedValue({
       title: 'Contact',
-      body: '## Lieu\n\nMontréal.\n\n## Courriel\n\ninfo@example.org\n\n## Réseaux\n\nInstagram.',
+      body: '## Lieu\n\nMontréal.\n\n## Courriel\n\ninfo@example.org\n\n## Nous suivre\n\nInstagram.',
     });
 
     const threeCol = renderToStaticMarkup(
       await ContentPage({ params: Promise.resolve({ slug: 'contact' }) }),
     );
     expect(threeCol).toContain('class="sections-grid sections-grid-3"');
+    expect(threeCol).toContain('class="social-list"');
+    expect(threeCol).toContain('Facebook – Page principale');
+    expect(threeCol).toContain('Facebook – Groupe de discussion');
+    expect(threeCol).toContain('https://discord.com/invite/xwrMmtBe');
 
     vi.mocked(readPageContent).mockResolvedValue({
       title: 'Horaires',
