@@ -333,6 +333,7 @@ body {
 .home-hero-chips li {
   display: inline-flex;
   align-items: center;
+  gap: 0.375rem; /* l'espace textuel du JSX ne survit pas à inline-flex */
   min-height: 2rem;
   padding: 0.25rem 0.75rem;
   border-radius: 999px;
