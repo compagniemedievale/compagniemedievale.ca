@@ -1,6 +1,6 @@
-:HL["/compagniemedievale.ca/_next/static/chunks/0f1gx6myg0e43.css","style"]
+:HL["/compagniemedievale.ca/_next/static/chunks/3lci5k4h0cr2b.css","style"]
 :HL["/compagniemedievale.ca/_next/static/media/fraunces_latin-s.p.0ggqn9ig56u4s.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/compagniemedievale.ca/_next/static/media/inter_latin-s.p.2bn3s6zvc0dyp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"armes","s":["components","fonts"]},"h":64,"c":"$Q2"}]]
-0:{"b":"ViPBW1Md4Rpmmxwkdfdq7","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"Fi5u5A1e6Y6OoN7P70QqB","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
