@@ -99,9 +99,9 @@ export function SiteFooter({ current }: { current: string }) {
           auteurs d&apos;origine.
         </p>
         <p className="footer-plate-credit">
-          Planches (domaine public) : Ms. I.33 (v. 1320) ; Hans Talhoffer,{' '}
-          <i>Fechtbuch</i> (1467) ; Joachim Meyer (1570) ; Gérard Thibault,{' '}
-          <i>Académie de l&apos;épée</i> (1628).
+          Planches (domaine public) : Hans Talhoffer, <i>Fechtbuch</i> (1467) ; Achille
+          Marozzo, <i>Opera Nova</i> (1536 / 1568) ; Joachim Meyer (1570) ; Gérard
+          Thibault, <i>Académie de l&apos;épée</i> (1628).
         </p>
       </div>
     </footer>

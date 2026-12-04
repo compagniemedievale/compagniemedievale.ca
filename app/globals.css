@@ -574,7 +574,7 @@ body {
 .page-header-plate {
   position: relative;
   margin: 0 0 1.75rem;
-  padding: clamp(4.5rem, 12vw, 7.5rem) 1.5rem 1.25rem;
+  padding: clamp(5rem, 14vw, 9.5rem) 1.5rem 1.25rem;
   background: var(--ink);
   overflow: hidden;
   border-radius: var(--radius);
@@ -587,7 +587,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 18%;
+  object-position: 50% 10%;
 }
 
 .page-header-plate h1 {
@@ -1005,16 +1005,16 @@ hr {
   background-repeat: no-repeat;
 }
 
-/* Frise basse propre à chaque page d'arme (sous le texte) : légèrement plus
- * haute que la frise d'accueil pour laisser lire les attitudes du traité. */
+/* Frise basse propre à chaque page d'arme (sous le texte) : assez haute
+ * pour montrer les planches en pied sans rogner les têtes ni les armes. */
 .course-frieze {
-  height: clamp(145px, 24vw, 270px);
+  height: clamp(180px, 27vw, 330px);
   margin-top: 2.25rem;
   border-radius: var(--radius);
   border: 1px solid var(--line-card);
   background-color: var(--stone);
   background-size: cover;
-  background-position: center 22%;
+  background-position: center 14%;
   background-repeat: no-repeat;
 }
 

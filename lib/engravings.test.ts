@@ -24,7 +24,7 @@ describe('weapon page plates', () => {
   it('gives each weapon page a distinct treatise plate and lower frieze', () => {
     expect(plateForSlug('epee-longue')).toBe('talhoffer-025.webp');
     expect(plateForSlug('rapiere')).toBe('thibault-bolswert.webp');
-    expect(plateForSlug('epee-bocle')).toBe('i33-28v.webp');
+    expect(plateForSlug('epee-bocle')).toBe('marozzo-bocle.webp');
     expect(plateForSlug('autres-armes-historiques')).toBe('talhoffer-132.webp');
 
     expect(friezeForSlug('epee-longue')).toBe('frieze-epee-longue.webp');
@@ -46,7 +46,8 @@ describe('weapon page plates', () => {
     expect(plateAlt('frieze-talhoffer.webp')).toContain('Talhoffer');
     expect(plateAlt('talhoffer-025.webp')).toContain('Talhoffer');
     expect(plateAlt('talhoffer-132.webp')).toContain('Talhoffer');
-    expect(plateAlt('i33-28v.webp')).toContain('I.33');
+    expect(plateAlt('marozzo-bocle.webp')).toContain('Marozzo');
+    expect(plateAlt('frieze-epee-bocle.webp')).toContain('Marozzo');
     expect(plateAlt('thibault-bolswert.webp')).toContain('Thibault');
     expect(plateAlt('frieze-thibault.webp')).toContain('Thibault');
   });

@@ -1,4 +1,4 @@
-// Les planches de traités historiques (Ms. I.33 v. 1320, Talhoffer 1467,
+// Les planches de traités historiques (Talhoffer 1467, Marozzo 1536/1568,
 // Meyer 1570, Thibault 1628) en couleurs d'origine, recadrées sur les
 // escrimeurs — voir public/engravings/ et la direction Option D. Chaque
 // emplacement du site porte une planche distincte ; le texte ne se pose
@@ -23,7 +23,7 @@ export function engravingSrc(file: string): string {
 const weaponPlates: Record<string, string> = {
   'epee-longue': 'talhoffer-025.webp',
   rapiere: 'thibault-bolswert.webp',
-  'epee-bocle': 'i33-28v.webp',
+  'epee-bocle': 'marozzo-bocle.webp',
   'autres-armes-historiques': 'talhoffer-132.webp',
 };
 
@@ -59,8 +59,8 @@ export function plateAlt(file: string): string {
   if (file.includes('talhoffer')) {
     return 'Planche du Fechtbuch de Hans Talhoffer, 1467';
   }
-  if (file.includes('i33')) {
-    return 'Enluminure du manuscrit d\u2019épée et bocle Ms. I.33, vers 1320';
+  if (file.includes('marozzo') || file.includes('bocle')) {
+    return 'Gravure d\u2019Opera Nova d\u2019Achille Marozzo, édition de 1568';
   }
 
   return 'Gravure de l\u2019Académie de l\u2019épée de Gérard Thibault, 1628';
