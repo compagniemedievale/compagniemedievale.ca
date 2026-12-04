@@ -79,8 +79,12 @@ yarn build   # static export, then tools/verify-export.ts
 | `app/layout.tsx`         | Root layout and metadata (`<html lang="fr">`)                 |
 | `app/globals.css`        | Global styles                                                 |
 | `lib/content.ts`         | Content loading and validation                                |
-| `lib/calendar.ts`        | Public Google Calendar embed URLs                             |
+| `lib/calendar.ts`        | Public Google Calendar embed + ICS feed URLs                  |
+| `lib/ics.ts`             | Pure ICS parsing and weekly recurrence expansion              |
+| `lib/events.ts`          | Events manifest reading, staleness guard, French labels       |
+| `lib/events-sync.ts`     | Events manifest building and validation                       |
 | `tools/verify-export.ts` | Post-build export check (run by `yarn build`)                 |
+| `tools/events-sync.ts`   | Daily calendar ICS → `public/events.json` manifest refresh    |
 | `tools/smoke.ts`         | Live-site check (`yarn smoke`, used by CI)                    |
 | `tools/gh-pages.ts`      | Publishes the export and PR previews to `gh-pages`            |
 | `content/fr/`            | The French Markdown, one file per page (home at the root)     |

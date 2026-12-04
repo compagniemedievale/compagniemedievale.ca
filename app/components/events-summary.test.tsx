@@ -26,7 +26,8 @@ describe('EventsSummary', () => {
           day: 'jeu. 17 décembre',
           time: '19 h 30',
           title: 'TOUS NIVEAUX ST-LAMBERT',
-          location: '600 Av. Oak, Saint-Lambert',
+          location: 'Centre de loisirs de St-Lambert',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=600+avenue+Oak',
           description: 'Groupe 7',
         },
       ],
@@ -38,7 +39,10 @@ describe('EventsSummary', () => {
     expect(html).toContain('jeu.<span class="upcoming-day-date">17 décembre</span>');
     expect(html).toContain('TOUS NIVEAUX ST-LAMBERT');
     expect(html).toContain('19 h 30');
-    expect(html).toContain('600 Av. Oak, Saint-Lambert');
+    expect(html).toContain('Centre de loisirs de St-Lambert');
+    expect(html).toContain(
+      'href="https://www.google.com/maps/search/?api=1&amp;query=600+avenue+Oak"',
+    );
     expect(html).toContain('Groupe 7');
   });
 
@@ -49,7 +53,8 @@ describe('EventsSummary', () => {
           day: 'sam. 20 février',
           time: null,
           title: 'Stage de sabre',
-          location: '',
+          location: 'Salle du presbytère Saint-Édouard',
+          mapsUrl: null,
           description: '',
         },
       ],
@@ -59,7 +64,9 @@ describe('EventsSummary', () => {
 
     expect(html).toContain('Stage de sabre');
     expect(html).not.toContain('upcoming-time');
-    expect(html).not.toContain('upcoming-place');
+    // Un lieu inconnu du club reste du texte plein, sans lien inventé.
+    expect(html).toContain('Salle du presbytère Saint-Édouard');
+    expect(html).not.toContain('google.com/maps');
     expect(html).not.toContain('upcoming-note');
   });
 

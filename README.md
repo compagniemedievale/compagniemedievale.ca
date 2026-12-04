@@ -33,6 +33,7 @@ it with `NEXT_PUBLIC_BASE_PATH`.
 corepack yarn install --immutable
 corepack yarn dev        # dev server on http://localhost:3000
 corepack yarn lint       # Next route types, TypeScript, oxlint, oxfmt --check
+corepack yarn events    # refresh public/events.json from the club calendar
 corepack yarn test       # Vitest with coverage (100% thresholds)
 corepack yarn knip       # unused code and dependencies
 corepack yarn build      # static export, then tools/verify-export.ts

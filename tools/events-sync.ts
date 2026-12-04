@@ -19,6 +19,7 @@ import { resolve } from 'node:path';
 import { buildCalendarIcsUrl, calendarConfig } from '../lib/calendar.ts';
 import { buildManifest, emptyManifest, isEventsManifest } from '../lib/events-sync.ts';
 import { upcomingFromIcs } from '../lib/ics.ts';
+import { runMain } from './run-main.ts';
 
 const manifestPath = resolve('public/events.json');
 
@@ -137,14 +138,5 @@ async function main(): Promise<number> {
 }
 
 if (import.meta.main) {
-  main()
-    .then((code) => {
-      process.exitCode = code;
-    })
-    .catch((error: unknown) => {
-      // Une panne inattendue (dépôt abîmé, droits) doit se voir : le
-      // workflow échoue, mais le site publié reste la dernière bonne liste.
-      process.exitCode = 1;
-      process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
-    });
+  runMain(main);
 }

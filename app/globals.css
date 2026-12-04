@@ -1168,10 +1168,6 @@ hr {
 
   .upcoming h2,
   .upcoming-list,
-  .upcoming-quiet {
-    padding-inline: var(--gutter);
-  }
-
   .calendar > h2,
   .calendar-intro,
   .calendar-link {

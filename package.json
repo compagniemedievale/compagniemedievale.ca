@@ -14,7 +14,8 @@
     "test": "vitest run --coverage",
     "smoke": "node tools/smoke.ts",
     "photos": "node tools/instagram-sync.ts",
-    "prepare": "git config --local include.path ../.gitconfig || true"
+    "prepare": "git config --local include.path ../.gitconfig || true",
+    "events": "node tools/events-sync.ts"
   },
   "dependencies": {
     "gray-matter": "4.0.3",

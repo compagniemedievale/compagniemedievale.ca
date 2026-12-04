@@ -7,6 +7,7 @@
 
 import manifest from '../public/events.json' with { type: 'json' };
 import type { EventsManifest } from './events-sync.ts';
+import { clubVenues, type ClubVenue } from './venues.ts';
 
 /** Le fuseau du club : celui de l'agenda, celui des heures affichées. */
 const clubTimezone = 'America/Toronto';
@@ -27,6 +28,8 @@ type UpcomingEvent = {
   title: string;
   /** Lieu, ou chaîne vide. */
   location: string;
+  /** Lien Google Maps du lieu officiel reconnu, ou null. */
+  mapsUrl: string | null;
   /** Précisions en texte plein, ou chaîne vide. */
   description: string;
 };
@@ -123,6 +126,53 @@ function shortPlace(location: string): string {
   return `${cut.slice(0, lastSpace > 0 ? lastSpace : 80).trimEnd()}…`;
 }
 
+/** Un texte ramené à ses lettres et chiffres : accents pliés, ponctuation
+ * en espaces, tout en minuscules — « Collège Rosemont » et « college
+ * rosemont » s'y rencontrent. */
+function normalized(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replaceAll(/\p{Diacritic}/gu, '')
+    .replaceAll(/[^a-z0-9]+/gu, ' ')
+    .replaceAll(spacesPattern, ' ')
+    .trim();
+}
+
+// Les lieux officiels du club (lib/venues.ts), reconnus par les écritures
+// du calendrier : un numéro de rue distinctif d'abord — un même gymnase
+// s'y écrit de dix façons —, puis le nom du lieu pour ceux que le
+// calendrier nomme sans adresse. Les clés sont déjà en écriture pliée.
+const venueMatchers: { venue: ClubVenue; keys: string[] }[] = [
+  { venue: clubVenues.stBrendan, keys: ['5740 15e avenue', 'st brendan'] },
+  {
+    venue: clubVenues.rosemont,
+    keys: ['6400 16e avenue', 'college rosemont', 'rosemont college'],
+  },
+  { venue: clubVenues.plateau, keys: ['2275', 'centre du plateau'] },
+  { venue: clubVenues.cartier, keys: ['5945', 'centre cartier'] },
+  { venue: clubVenues.stLambert, keys: ['oak', 'saint lambert', 'st lambert'] },
+  { venue: clubVenues.pereMarquette, keys: ['marquette'] },
+];
+
+/**
+ * Le lieu officiel que l'écriture du calendrier désigne, ou null. Un lieu
+ * reconnu porte le nom du club et son adresse exacte ; un autre écrit
+ * reste ce que le calendrier en dit.
+ */
+function venueOf(location: string): ClubVenue | null {
+  const haystack = normalized(location);
+
+  if (haystack.length === 0) {
+    return null;
+  }
+
+  return (
+    venueMatchers.find(({ keys }) => keys.some((key) => haystack.includes(key)))?.venue ??
+    null
+  );
+}
+
 /** Le manifeste devient ce que l'accueil affiche.
  *
  * - un manifeste frais portant des activités à venir : la liste, les
@@ -144,15 +194,20 @@ export function upcomingFromManifest(manifest: EventsManifest, now: number): Upc
     // La liste se lit de la plus tôt à la plus tard, même si le manifeste
     // arrive dans un autre ordre.
     .toSorted((first, second) => first.start - second.start)
-    .map((event) => ({
-      day: dayLabel(event.start),
-      time: event.dateOnly ? null : hourLabel(timeLabel(event.start)),
-      title: event.title,
-      location: shortPlace(event.location),
-      description: shortDescription(
-        usefulDescription(event.description, event.title, event.location),
-      ),
-    }));
+    .map((event) => {
+      const venue = venueOf(event.location);
+
+      return {
+        day: dayLabel(event.start),
+        time: event.dateOnly ? null : hourLabel(timeLabel(event.start)),
+        title: event.title,
+        location: venue === null ? shortPlace(event.location) : venue.name,
+        mapsUrl: venue === null ? null : venue.mapsUrl,
+        description: shortDescription(
+          usefulDescription(event.description, event.title, event.location),
+        ),
+      };
+    });
 
   return events.length === 0 ? { fallback: { reason: 'empty' } } : { events };
 }

@@ -36,7 +36,9 @@ describe('upcomingFromManifest', () => {
           day: 'jeu. 17 décembre',
           time: '19 h 30',
           title: 'TOUS NIVEAUX ST-LAMBERT',
-          location: '600 Av. Oak, Saint-Lambert, QC J4P 2R6, Canada',
+          location: 'Centre de loisirs de St-Lambert',
+          mapsUrl:
+            'https://www.google.com/maps/search/?api=1&query=600+avenue+Oak%2C+Saint-Lambert%2C+QC+J4P+2R6',
           description: '',
         },
       ],
@@ -163,7 +165,7 @@ describe('upcomingFromManifest', () => {
     expect('events' in upcoming && upcoming.events[0]?.description).toBe('Groupe 7');
   });
 
-  it('hides a place that is a web address, and cuts a long one', () => {
+  it('hides a place that is a web address, and cuts a long unknown one', () => {
     const places = manifestOf([
       {
         ...thursday,
@@ -173,15 +175,64 @@ describe('upcomingFromManifest', () => {
         ...thursday,
         start: Date.UTC(2026, 11, 18, 1),
         location:
-          'Collège Rosemont, 6400 16e Avenue, Montréal, QC H1X 2S9, Canada, salle secondaire du gymnase',
+          'Salle communautaire du presbytère, 1234 rue Sainte-Catherine Est, Montréal, QC H2L 1S8, rez-de-chaussée, entrée par la cour latérale',
       },
     ]);
 
     const upcoming = upcomingFromManifest(places, now);
 
     expect('events' in upcoming && upcoming.events[0]?.location).toBe('');
+    expect('events' in upcoming && upcoming.events[0]?.mapsUrl).toBeNull();
     expect('events' in upcoming && upcoming.events[1]?.location).toBe(
-      'Collège Rosemont, 6400 16e Avenue, Montréal, QC H1X 2S9, Canada, salle…',
+      'Salle communautaire du presbytère, 1234 rue Sainte-Catherine Est, Montréal, QC…',
+    );
+  });
+
+  it('renders an event without any place at all', () => {
+    const bare = manifestOf([{ ...thursday, location: '' }]);
+
+    const upcoming = upcomingFromManifest(bare, now);
+
+    expect('events' in upcoming && upcoming.events[0]?.location).toBe('');
+    expect('events' in upcoming && upcoming.events[0]?.mapsUrl).toBeNull();
+  });
+
+  it('keeps a short unknown place as written', () => {
+    // Un lieu que le club ne tient pas (une salle invitée) reste ce que
+    // le calendrier en dit — court, tel quel, sans lien inventé.
+    const elsewhere = manifestOf([
+      { ...thursday, location: 'Presbytère Saint-Édouard, Montréal' },
+    ]);
+
+    const upcoming = upcomingFromManifest(elsewhere, now);
+
+    expect('events' in upcoming && upcoming.events[0]?.location).toBe(
+      'Presbytère Saint-Édouard, Montréal',
+    );
+    expect('events' in upcoming && upcoming.events[0]?.mapsUrl).toBeNull();
+  });
+
+  it('recognizes the official club venues with their exact Maps link', () => {
+    const venues = manifestOf([
+      {
+        ...thursday,
+        location: 'Collège Rosemont, 6400 16e Avenue, Montréal, QC H1X 2S9',
+      },
+      {
+        ...thursday,
+        start: Date.UTC(2026, 11, 18, 1),
+        location: '600 Av. Oak, Saint-Lambert, QC J4P 2R6, Canada',
+      },
+    ]);
+
+    const upcoming = upcomingFromManifest(venues, now);
+
+    expect('events' in upcoming && upcoming.events[0]?.location).toBe('Collège Rosemont');
+    expect('events' in upcoming && upcoming.events[0]?.mapsUrl).toBe(
+      'https://www.google.com/maps/search/?api=1&query=6400+16e+Avenue%2C+Montr%C3%A9al%2C+QC+H1X+2S9',
+    );
+    expect('events' in upcoming && upcoming.events[1]?.location).toBe(
+      'Centre de loisirs de St-Lambert',
     );
   });
 

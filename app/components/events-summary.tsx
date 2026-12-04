@@ -13,12 +13,14 @@ function EventRow({
   time,
   title,
   location,
+  mapsUrl,
   description,
 }: {
   day: string;
   time: string | null;
   title: string;
   location: string;
+  mapsUrl: string | null;
   description: string;
 }) {
   // « mer. 12 août » : le jour de semaine seul en pastille, le chiffre et
@@ -37,7 +39,17 @@ function EventRow({
           {title}
           {time !== null && <span className="upcoming-time"> · {time}</span>}
         </p>
-        {location.length > 0 && <p className="upcoming-place">{location}</p>}
+        {location.length > 0 && (
+          <p className="upcoming-place">
+            {mapsUrl === null ? (
+              location
+            ) : (
+              <a href={mapsUrl} target="_blank" rel="noreferrer noopener">
+                {location}
+              </a>
+            )}
+          </p>
+        )}
         {description.length > 0 && <p className="upcoming-note">{description}</p>}
       </div>
     </li>
@@ -91,6 +103,7 @@ export function EventsSummary() {
               time={event.time}
               title={event.title}
               location={event.location}
+              mapsUrl={event.mapsUrl}
               description={event.description}
             />
           ))

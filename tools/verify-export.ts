@@ -30,6 +30,19 @@ const html = await readFile('out/index.html', 'utf8');
 const { title, body } = await readHomeContent();
 
 assert.ok(html.includes('<html lang="fr"'), 'The exported page must declare French.');
+
+// The upcoming-events card must reach the export in one of its two states:
+// the list read from public/events.json, or the between-sessions fallback
+// that points to the club channels. An empty section fails the check —
+// a broken card would ship otherwise.
+assert.ok(
+  html.includes('Prochaines activités'),
+  'The exported home page must render the upcoming-events card.',
+);
+assert.ok(
+  html.includes('class="upcoming-item"') || html.includes('class="upcoming-quiet"'),
+  'The upcoming-events card must carry either the events list or the fallback.',
+);
 assert.ok(
   html.includes(renderToStaticMarkup(createElement('h1', null, title))),
   'The exported title must come from content/fr/home.md.',

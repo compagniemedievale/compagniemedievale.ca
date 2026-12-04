@@ -13,9 +13,9 @@ name: Sync the upcoming events
 
 on:
   schedule:
-    # Tous les jours à 08:37 UTC (04:37 à Montréal), décalé de la récolte
-    # Instagram (08:17) pour ne jamais se marcher dessus. Une heure ronde
-    # déclencherait le pic de charge de GitHub.
+    # Tous les jours à 08:37 UTC (04:37 à Montréal), l'heure la plus creuse
+    # de la journée. Une heure ronde déclencherait le pic de charge de
+    # GitHub.
     - cron: '37 8 * * *'
   # Sert aussi à lancer une récolte à la main pour la vérifier.
   workflow_dispatch:
