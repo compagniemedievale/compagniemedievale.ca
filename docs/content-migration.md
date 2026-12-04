@@ -50,9 +50,11 @@ The old site also serves these short aliases (`/rapiere/`, `/epee-bocle/`,
 - Members-only or private material: there is none on this site. `/membres/`,
   `/adhesion/`, `/inscription/` and similar paths return 404. The `robots.txt` only
   closes the WordPress admin paths.
-- Images. The art direction is being decided separately, so no image was copied into the
-  repository. See the media inventory in the club-photos thread for the 44 files under
-  `wp-content/uploads`, their sizes and any EXIF credit.
+- Images. The migration itself moved text only: the art direction was being decided
+  separately, so no image came with the pages. The media inventory (the 44 files under
+  `wp-content/uploads`, their sizes and any EXIF credit) went to the photos task, and
+  the pictures were placed afterwards — see the photo placement plan in
+  [`docs/photo-placement.md`](photo-placement.md).
 
 ## Migrated with small corrections
 
@@ -87,12 +89,14 @@ otherwise unchanged.
 
 ## Still open
 
-- **Images.** Nothing is wired up. Whoever lands the art direction, or club-photos, has to
-  decide the placement; these pages then get the pictures.
 - **English.** `content/en/<slug>.md` is planned in `docs/site-plan.md` but no translation
   exists. The only English artefact is the participant contract PDF.
 - **Navigation.** These pages have no index or menu; the site is a flat set of routes, and
   the home page does not link to them yet. That is design work.
+- **Photos on the remaining pages.** The placement in [`docs/photo-placement.md`](photo-placement.md)
+  is done. That plan deliberately leaves the contract pages (`politiques`, `contact`,
+  `calendrier`, `liens-utiles`) and the practice/sources pages that only carry a treatise
+  plate without a club photograph.
 - **Broken or missing search hits.** `<https://compagniemedievale.ca/rapiere/>` and a few
   other short aliases answered 429 during the crawl, then 200 later; they are aliases, so
   nothing was lost.
