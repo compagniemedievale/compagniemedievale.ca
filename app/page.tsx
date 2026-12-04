@@ -26,7 +26,9 @@ export default async function HomePage() {
               src={buildCalendarEmbedUrl(calendarConfig)}
               title="Calendrier public des activités de la Compagnie médiévale"
               loading="lazy"
-              sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+              // No sandbox: a sandboxed iframe without allow-same-origin gets
+              // an opaque origin, which breaks the Google Calendar embed
+              // (storage + postMessage). Google's embed is trusted content.
             />
           </div>
           <p className="calendar-link">
