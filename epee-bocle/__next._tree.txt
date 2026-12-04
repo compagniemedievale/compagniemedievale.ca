@@ -4,4 +4,4 @@
 :HL["/compagniemedievale.ca/engravings/i33-28v.webp","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"epee-bocle","s":["components","fonts"]},"h":64,"c":"$Q2"}]]
-0:{"b":"jT8jnSjRKDwEY14QnbD-e","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"ExVNalh4HzSiTIdJMDDP6","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
