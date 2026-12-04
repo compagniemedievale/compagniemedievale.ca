@@ -1,4 +1,4 @@
-# Photos du club — inventaire et règles de sélection
+# Photos du club — inventaire, rafraîchissement et règles de sélection
 
 Le site doit montrer la vie réelle du club, pas seulement des planches de
 traités. Les photographies proviennent du compte Instagram public du club,
@@ -7,14 +7,120 @@ reprendre sur le site du club n'est pas une reprise par un tiers. Elles sont
 **téléchargées** dans `public/photos/`, jamais liées à chaud (pas de requête
 vers Instagram au chargement d'une page).
 
-- Compte source : <https://www.instagram.com/lacompagniemedievale/> (52
-  publications, 84 fichiers photo, relevés du 2026-12-04)
-- Sélection : 15 photos retenues, ~2,9 Mo au total, redimensionnées à 1400 px
-  de côté maximal, recompressées, **métadonnées EXIF supprimées** (une
-  réoptimisation PIL repart de zéro, sans date, GPS ou crédits résiduels).
+- Compte source : <https://www.instagram.com/lacompagniemedievale/>
+- La galerie de l'accueil se **rafraîchit toute seule** depuis ce compte : voir
+  « Rafraîchissement » ci-dessous.
+- Les photos publiées sont redimensionnées à 1400 px de côté maximal,
+  recompressées, **métadonnées EXIF supprimées** (une réoptimisation PIL repart
+  de zéro, sans date, GPS ou crédits résiduels).
 - Les textes alternatifs et légendes sont écrits ici : Instagram n'en fournit
   aucun.
 - Le plan de placement page par page vit dans [`docs/photo-placement.md`](photo-placement.md).
+
+## Rafraîchissement de la galerie
+
+La galerie de l'accueil n'est plus une liste figée dans le code. Elle vient du
+manifeste **`public/photos/manifest.json`** (identifiant d'origine, date,
+publication, fichier, dimensions, légende, texte alternatif), que le workflow
+[`.github/workflows/instagram-sync.yml`](../.github/workflows/instagram-sync.yml)
+régénère **chaque jour à 08:17 UTC** (04:17 à Montréal) depuis le compte, puis
+commite. Aucun compte, aucune clé : la récolte est anonyme, comme celle qui a
+assemblé la galerie à la main.
+
+- `tools/instagram-fetch.py` lit le profil public avec **instaloader**, parcourt
+  les publications et télécharge les images des plus récentes ; il les repasse
+  par la chaîne du club (≤ 1400 px, EXIF supprimés, JPEG progressif) et mesure
+  chacune.
+- `lib/photo-sync.ts` porte les **décisions** — quelles photos entrent, ce qui
+  sort, ce qui est écarté — et elles sont testées. `tools/instagram-sync.ts` ne
+  fait que les entrées-sorties : lancer la récolte, copier les fichiers, écrire
+  le manifeste, supprimer les fichiers sortis.
+- **Une récolte refusée par Instagram** (429, mur de connexion) n'échoue pas :
+  le manifeste précédent reste en place, le site continue de servir la dernière
+  bonne galerie, et l'avertissement est dans le journal du run.
+- **Une publication supprimée sur Instagram** disparaît de la galerie au
+  rafraîchissement suivant, avec son fichier. La comparaison ne se fait que si
+  la marche du compte est allée jusqu'au bout : une récolte interrompue ne
+  prouve rien et ne retire aucune photo.
+- **Les légendes et les textes alternatifs écrits à la main sont conservés** :
+  le rafraîchissement ne réécrit jamais un texte rédigé par le club. Il ne
+  remplit que les photos qu'il publie lui-même, avec la première ligne de la
+  légende Instagram et une date en repli.
+
+Pour lancer une récolte à la main ou la vérifier :
+
+```sh
+pip install instaloader pillow        # une fois
+node tools/instagram-sync.ts --dry-run  # montre ce qui entrerait et sortirait
+node tools/instagram-sync.ts            # écrit le manifeste et les fichiers
+```
+
+Le workflow complet se déclenche aussi à la main (onglet **Actions** →
+_Sync the Instagram gallery_ → _Run workflow_).
+
+### Ce que le rafraîchissement écarte tout seul
+
+Le compte publie beaucoup de **plans de session** et d'affiches, que la règle 3
+ci-dessous n'accepte pas dans une galerie photo. Deux mesures suffisent à les
+reconnaître, et leur calibration est sur le corpus du club :
+
+- la **part de pixels très sombres** — un plan de session est un tableau clair
+  sur fond noir : il dépasse 0,45, aucune photo du club n'y arrive ;
+- la **part tenue par une seule couleur** — une affiche à fond uni dépasse 0,30,
+  aucune photo du club n'y arrive ;
+- la **part de contours nets avec peu de teintes** — un plan de salle ou une
+  planche gravée : beaucoup de contours et quelques centaines de teintes.
+
+Une photo limite est **écartée plutôt que publiée**, et le journal du
+rafraîchissement la nomme : un refus se voit, une affiche publiée se verrait
+aussi. Le rafraîchissement ne devine pas tout pour autant — une **illustration**
+colorée (une affiche dessinée, une enluminure) passe ces mesures, parce qu'aucune
+statistique ne sépare proprement un dessin d'une photographie. Ces images-là
+s'écartent à la main, par la liste d'exclusion.
+
+## Écarter une publication ou une photo
+
+Tout ce que le club ne veut pas voir sur le site s'inscrit dans
+**`docs/photo-exclusions.json`**, un fichier versionné qui survit à chaque
+rafraîchissement. Une entrée nomme soit une image, soit une publication entière
+(tout son lot), et dit toujours **pourquoi** :
+
+```json
+{
+  "excluded": [
+    {
+      "id": "2025-07-28_02-57-47_UTC_7",
+      "reason": "Démonstration du 2025-07-28 : enfant nettement identifiable. Règle 1."
+    },
+    {
+      "shortcode": "DZlrKjpkTup",
+      "reason": "Toute la publication est retirée (demande d'un membre)."
+    }
+  ]
+}
+```
+
+- **`id`** : l'identifiant d'une image, de la forme `AAAA-MM-JJ_HH-MM-SS_UTC`
+  (avec `_2`, `_3`… pour les images d'un carrousel). C'est aussi la première
+  colonne du journal du rafraîchissement, qui liste tout ce qu'il écarte.
+- **`shortcode`** : le code de la publication, visible dans son adresse
+  (`instagram.com/p/<shortcode>/`). Écarte le lot entier.
+- **`reason`** : en clair, et obligatoire. C'est la trace de la décision.
+
+Une entrée prend effet au rafraîchissement suivant : la photo sort de la galerie
+au prochain passage du workflow, même si elle y était déjà. Pour aller plus
+vite, lancer `node tools/instagram-sync.ts` à la main puis pousser. Une entrée
+qui ne nomme ni `id` ni `shortcode` fait **échouer** le rafraîchissement plutôt
+que de passer inaperçue.
+
+Exclusions en place aujourd'hui :
+
+| Image                     | Raison                                                  |
+| ------------------------- | ------------------------------------------------------- |
+| 2025-07-28_02-57-47_UTC_7 | Règle 1 — enfant nettement identifiable (démonstration) |
+| 2025-07-28_02-57-47_UTC_2 | Règle 1 — possible mineur au bord du cadre              |
+| 2025-07-22_15-07-09_UTC_2 | Règle 3 — affiche dessinée (« L'été sur la Pointe »)    |
+| 2025-06-27_18-17-04_UTC   | Règle 3 — enluminure de manuscrit, pas une photographie |
 
 ## Règles de sélection
 
@@ -32,9 +138,20 @@ vers Instagram au chargement d'une page).
 4. **Un trait du club par photo** : le gymnase, le parc Père-Marquette, la
    neige, le drapeau en démonstration, le matériel.
 
-## Galerie de l'accueil — `lib/photos.ts` (`homeGallery`)
+Les règles 1 et 3 sont désormais appliquées par le rafraîchissement lui-même
+(voir « Ce que le rafraîchissement écarte tout seul » et la liste d'exclusion) ;
+les règles 2 et 4 restent un jugement humain, aidé par les planches-contact des
+sections suivantes.
 
-Dix photos, servies par `photoSrc()` avec le base path du build.
+## Galerie de l'accueil — `public/photos/manifest.json`
+
+Douze photos au plus, quatre au plus par publication, la plus récente d'abord ;
+`lib/photos.ts` les lit du manifeste et les sert par `photoSrc()` avec le base
+path du build. Le manifeste est un **fichier de données**, pas du code : le
+rafraîchissement le réécrit, et le club peut y corriger une légende ou un texte
+alternatif sans toucher à quoi que ce soit d'autre.
+
+Le manifeste de départ reprend les dix photos que la galerie portait à la main :
 
 | Fichier                             | Date       | Publication d'origine                    |
 | ----------------------------------- | ---------- | ---------------------------------------- |
@@ -48,6 +165,12 @@ Dix photos, servies par `photoSrc()` avec le base path du build.
 | rapiere-gardes.jpg                  | 2025-08-03 | https://www.instagram.com/p/DM3_o-esdno/ |
 | epee-longue-neige.jpg               | 2020-02-27 | https://www.instagram.com/p/B9FO3-2HQ57/ |
 | entrainement-halle-bois.jpg         | 2019-09-15 | https://www.instagram.com/p/B2csapOA9t9/ |
+
+Les photos rafraîchies portent un nom construit sur leur origine
+(`2026-06-15-dzlrkjpktup-1.jpg`) : la date et le code de la publication, pour
+retrouver d'où vient une photo à partir de son nom. Seuls ces fichiers-là sont
+supprimés quand une photo sort — les fichiers du club (portraits, photos de
+pages) ne sont jamais touchés.
 
 ## Banque pour les autres pages — `public/photos/`
 

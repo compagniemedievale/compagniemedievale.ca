@@ -1,0 +1,20 @@
+{
+  "excluded": [
+    {
+      "id": "2025-07-28_02-57-47_UTC_7",
+      "reason": "Démonstration du musée Pointe-à-Callière (2025-07-28) : enfant nettement identifiable derrière la clôture. Exclusion sans exception, règle 1 de docs/photos.md."
+    },
+    {
+      "id": "2025-07-28_02-57-47_UTC_2",
+      "reason": "Même démonstration : possible mineur au bord du cadre. Exclusion sans exception, règle 1 de docs/photos.md."
+    },
+    {
+      "id": "2025-07-22_15-07-09_UTC_2",
+      "reason": "Affiche illustrée de l'été à la Pointe-à-Callière (dessin, pas une photographie). Règle 3 de docs/photos.md : la pratique, pas les affiches. Le filtre du rafraîchissement ne distingue pas une illustration d'une photo ; c'est à la main qu'on l'écarte."
+    },
+    {
+      "id": "2025-06-27_18-17-04_UTC",
+      "reason": "Enluminure tirée d'un manuscrit, publiée pour annoncer un changement d'horaire (image, pas une photographie). Règle 3 de docs/photos.md."
+    }
+  ]
+}

@@ -13,6 +13,7 @@
     "jscpd": "jscpd",
     "test": "vitest run --coverage",
     "smoke": "node tools/smoke.ts",
+    "photos": "node tools/instagram-sync.ts",
     "prepare": "git config --local include.path ../.gitconfig || true"
   },
   "dependencies": {

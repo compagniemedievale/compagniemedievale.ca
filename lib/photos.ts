@@ -1,8 +1,18 @@
 // Galerie du club : photos publiques tirées du compte Instagram
 // @lacompagniemedievale et téléchargées dans public/photos/ (jamais liées à
-// chaud). L'inventaire complet — source, date, publication d'origine — vit
-// dans docs/photos.md.
+// chaud). La galerie n'est plus figée dans ce fichier : elle vient du manifeste
+// public/photos/manifest.json, que tools/instagram-sync.ts rafraîchit depuis le
+// compte. L'inventaire, les règles de sélection et la marche à suivre pour
+// écarter une publication vivent dans docs/photos.md.
 
+import manifest from '../public/photos/manifest.json' with { type: 'json' };
+import type { Manifest } from './photo-sync.ts';
+
+/**
+ * Une photo telle que la page la rend. Le manifeste porte plus de champs
+ * (identifiant d'origine, publication) qui servent au rafraîchissement et à la
+ * traçabilité, pas au rendu.
+ */
 export type Photo = {
   /**
    * Nom du fichier dans public/photos/.
@@ -35,82 +45,23 @@ export function photoSrc(file: string): string {
   return `${basePath}/photos/${file}`;
 }
 
+// Le manifeste lu sur le disque. Le typage vient du fichier lui-même
+// (`resolveJsonModule`) pour les valeurs, et du type partagé pour la forme : un
+// manifeste abîmé à la main ne compile pas, au lieu de rendre une galerie vide
+// sans rien dire.
+const gallery: Manifest = manifest;
+
 /**
- * Galerie de la page d'accueil : dix photos de la vie du club (pratiques,
- * démonstrations publiques), sans visage nettement identifiable ni mineur
- * identifiable — voir les règles de sélection dans docs/photos.md.
+ * Galerie de la page d'accueil : les photos du manifeste, de la plus récente à
+ * la plus ancienne. Elles montrent la vie du club (pratiques, démonstrations
+ * publiques), sans visage nettement identifiable ni mineur identifiable, et
+ * jamais un plan de session ni une affiche : ces règles de sélection sont
+ * appliquées à chaque rafraîchissement et détaillées dans docs/photos.md.
  */
-export const homeGallery: Photo[] = [
-  {
-    file: 'epee-longue-affrontement.jpg',
-    width: 1400,
-    height: 1120,
-    alt: "Deux escrimeurs masqués en pleine liaison d'épée longue, au gymnase",
-    caption: "Affrontement à l'épée longue, session d'automne 2024.",
-  },
-  {
-    file: 'epee-longue-echanges.jpg',
-    width: 1440,
-    height: 810,
-    alt: "Deux escrimeurs masqués en échange d'épée longue à l'intérieur",
-    caption: 'Échanges contrôlés à l\u2019épée longue, printemps 2023.',
-  },
-  {
-    file: 'gymnase-complete.jpg',
-    width: 1080,
-    height: 720,
-    alt: 'Gymnase rempli de paires pratiquant en parallèle',
-    caption: 'Affluence record au gymnase, automne 2022.',
-  },
-  {
-    file: 'pratique-parc.jpg',
-    width: 1080,
-    height: 810,
-    alt: 'Deux escrimeurs masqués pratiquant à l\u2019extérieur dans un parc',
-    caption: 'Pratique extérieure libre au parc du Père-Marquette.',
-  },
-  {
-    file: 'demonstration-epee-bocle-ciel.jpg',
-    width: 1093,
-    height: 1367,
-    alt: 'Silhouettes de deux escrimeurs croisant leurs lames contre le ciel',
-    caption:
-      'Démonstration aux Dimanches de la Pointe, musée Pointe-à-Callière, été 2025.',
-  },
-  {
-    file: 'demonstration-epee-longue-garde.jpg',
-    width: 1093,
-    height: 1367,
-    alt: 'Escrimeur masqué en garde, épée longue levée, devant un mur de pierre',
-    caption: 'Garde d\u2019épée longue en démonstration, été 2025.',
-  },
-  {
-    file: 'rapiere-liaison.jpg',
-    width: 1367,
-    height: 1367,
-    alt: 'Deux escrimeurs masqués en liaison de rapières',
-    caption: 'Atelier de rapière avec Russ Mitchell, été 2025.',
-  },
-  {
-    file: 'rapiere-gardes.jpg',
-    width: 1367,
-    height: 1367,
-    alt: 'Gros plan de deux escrimeurs masqués en gardes hautes de rapière',
-    caption: 'Gardes de rapière, atelier d\u2019été 2025.',
-  },
-  {
-    file: 'epee-longue-neige.jpg',
-    width: 1080,
-    height: 1080,
-    alt: 'Épée longue d\u2019entraînement plantée dans la neige',
-    caption: 'Un peu de neige? Pas de problème — hiver montréalais, 2020.',
-  },
-  {
-    file: 'entrainement-halle-bois.jpg',
-    width: 1080,
-    height: 720,
-    alt: "Rangée d'étudiants drillant à l'épée longue dans une salle au plafond de bois",
-    caption:
-      'Entraînement à l\u2019épée longue avec l\u2019instructeur Philippe, rentrée 2019.',
-  },
-];
+export const homeGallery: Photo[] = gallery.photos.map((photo) => ({
+  file: photo.file,
+  width: photo.width,
+  height: photo.height,
+  alt: photo.alt,
+  caption: photo.caption,
+}));

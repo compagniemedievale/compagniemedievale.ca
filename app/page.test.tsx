@@ -4,6 +4,7 @@ import type * as CalendarModule from '../lib/calendar.ts';
 import { isCalendarConfigured } from '../lib/calendar.ts';
 import { readHomeContent, readPageSlugs } from '../lib/content.ts';
 import { navSlugs } from '../lib/navigation.ts';
+import { homeGallery } from '../lib/photos.ts';
 import HomePage from './page.tsx';
 
 vi.mock('../lib/content.ts', () => ({
@@ -81,8 +82,11 @@ describe('home page', () => {
       html.indexOf('<section class="gallery"'),
       html.indexOf('<footer class="site-footer"'),
     );
+    // The manifest decides which photos the gallery shows, so the expected
+    // file comes from it rather than from a name baked into this test: the
+    // refresh may legitimately drop any given photo on the next run.
     expect(gallerySection).toContain(
-      'src="/compagniemedievale.ca/photos/epee-longue-neige.jpg"',
+      `src="/compagniemedievale.ca/photos/${homeGallery[0].file}"`,
     );
     expect(gallerySection).not.toContain('instagram.com');
     expect(gallerySection).not.toContain('cdninstagram');
@@ -90,7 +94,7 @@ describe('home page', () => {
 
     // Option D: intrinsic sizes + lazy loading, caption inside the card.
     expect(html).toContain('loading="lazy"');
-    expect(html).toContain('width="1080"');
+    expect(html).toContain(`width="${homeGallery[0].width}"`);
     expect(html).toMatch(/<p class="gallery-caption">/);
 
     // Accessibility: every gallery image carries a French alt text.

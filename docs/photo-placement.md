@@ -13,9 +13,11 @@ Le traitement de carte est implémenté dans `app/globals.css`
 ## Implémenté — accueil
 
 - **Galerie « La vie du club »** sous le contenu édité (section
-  `app/page.tsx`), dix photos en `lib/photos.ts`. Une colonne sur mobile,
-  deux colonnes dès 40rem. Chaque carte : photo (dimensions intrinsèques,
-  `loading="lazy"`), légende dessous.
+  `app/page.tsx`), les photos de `public/photos/manifest.json` servies par
+  `lib/photos.ts`, douze au plus. Une colonne sur mobile, deux colonnes dès
+  40rem. Chaque carte : photo (dimensions intrinsèques, `loading="lazy"`),
+  légende dessous. La galerie se rafraîchit depuis le compte Instagram du club
+  (voir [`docs/photos.md`](photos.md)).
 
 ## Implémenté — pages migrées
 
