@@ -1,4 +1,4 @@
-:HL["/compagniemedievale.ca/_next/static/chunks/0q04rch9hrwhk.css","style"]
+:HL["/compagniemedievale.ca/_next/static/chunks/07iu9l3-yeboe.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"VPApH6Cr-QzR8XZWSmKKo","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"hicdm0RhnY7lXknd8zG9Y","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
