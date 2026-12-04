@@ -29,7 +29,7 @@ describe('calendar config', () => {
     expect(isCalendarConfigured(config)).toBe(true);
   });
 
-  it('builds a French agenda-mode embed URL', () => {
+  it('builds a French month-mode embed URL', () => {
     const config: CalendarConfig = {
       id: 'club@group.calendar.google.com',
       timezone: 'America/Montreal',
@@ -39,7 +39,7 @@ describe('calendar config', () => {
     expect(url.pathname).toBe('/calendar/embed');
     expect(url.searchParams.get('src')).toBe('club@group.calendar.google.com');
     expect(url.searchParams.get('ctz')).toBe('America/Montreal');
-    expect(url.searchParams.get('mode')).toBe('AGENDA');
+    expect(url.searchParams.get('mode')).toBe('MONTH');
     expect(url.searchParams.get('hl')).toBe('fr');
   });
 

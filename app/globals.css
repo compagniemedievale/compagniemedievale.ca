@@ -694,6 +694,9 @@ hr {
   color: var(--muted);
 }
 
+/* La grille du mois occupe plus de hauteur que la liste d'agenda : il
+ * faut de la place pour une ligne d'événement par jour sans étirer le
+ * module sur tout un écran. */
 .calendar-frame {
   position: relative;
   width: 100%;
@@ -702,6 +705,30 @@ hr {
   border-radius: 0.5rem;
   overflow: hidden;
   background: var(--card);
+}
+
+/* Les sept colonnes du mois demandent environ 300 px : sous 384 px de
+ * fenêtre, le carton s'étend d'un bord à l'autre plutôt que de rogner le
+ * samedi ou de faire glisser la page latéralement. Le titre, l'intro et
+ * le lien gardent la marge de page. */
+@media (max-width: 24rem) {
+  .home-main > .calendar {
+    margin-inline: 0;
+    padding: 1rem 0 1.25rem;
+    border-inline: 0;
+    border-radius: 0;
+  }
+
+  .calendar > h2,
+  .calendar-intro,
+  .calendar-link {
+    padding-inline: var(--gutter);
+  }
+
+  .calendar-frame {
+    border-inline: 0;
+    border-radius: 0;
+  }
 }
 
 .calendar-frame iframe {
@@ -953,6 +980,10 @@ video {
 
   .calendar-frame {
     height: 32rem;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 2fr 1fr;
   }
 
   .footer-nav > ul {

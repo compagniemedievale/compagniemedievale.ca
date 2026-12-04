@@ -102,7 +102,7 @@ describe('home page', () => {
     }
   });
 
-  it('renders the agenda embed and the open/subscribe link near the top when a calendar id is configured', async () => {
+  it('renders the month embed and the open/subscribe link near the top when a calendar id is configured', async () => {
     mockedIsCalendarConfigured.mockReturnValue(true);
 
     const html = renderToStaticMarkup(await HomePage());
@@ -111,7 +111,7 @@ describe('home page', () => {
     expect(html).toContain('src="https://calendar.google.com/calendar/embed?');
     expect(html).toContain('src=club%40group.calendar.google.com');
     expect(html).toContain('ctz=America%2FMontreal');
-    expect(html).toContain('mode=AGENDA');
+    expect(html).toContain('mode=MONTH');
     expect(html).toContain('hl=fr');
     expect(html).toContain('loading="lazy"');
     expect(html).toContain(

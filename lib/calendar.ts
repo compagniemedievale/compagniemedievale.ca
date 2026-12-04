@@ -25,7 +25,10 @@ export function buildCalendarEmbedUrl(config: CalendarConfig): string {
   const params = new URLSearchParams({
     src: config.id,
     ctz: config.timezone,
-    mode: 'AGENDA',
+    // Le mois est la vue par défaut : c'est la question que se pose un
+    // visiteur (« qu'est-ce qui s'en vient ? »), et la grille montre
+    // d'un coup d'œil les jours occupés.
+    mode: 'MONTH',
     hl: 'fr',
   });
 
