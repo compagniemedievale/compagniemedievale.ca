@@ -1,0 +1,3 @@
+:HL["/compagniemedievale.ca/pr-preview/pr-4/_next/static/chunks/0fvarur-18xb2.css","style"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"dUDcd8cwK6R-ZnRzettIE","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
