@@ -32,24 +32,24 @@ const basePath = '/compagniemedievale.ca';
 describe('photo cards', () => {
   it('turns a Markdown photo into a white card, caption under the image', () => {
     const html = render(
-      '![Escrimeurs au gymnase](/photos/epee-longue-garde-gymnase.jpg "La garde longue, au gymnase.")',
+      '![Escrimeurs au gymnase](/photos/entrainement-halle-bois.jpg "Entraînement à l\u2019épée longue, automne 2019.")',
     );
 
     expect(html).toContain('<figure class="gallery-card">');
-    expect(html).toContain(`<img src="${basePath}/photos/epee-longue-garde-gymnase.jpg"`);
+    expect(html).toContain(`<img src="${basePath}/photos/entrainement-halle-bois.jpg"`);
     expect(html).toContain('alt="Escrimeurs au gymnase"');
     expect(html).toContain(
-      '<figcaption class="gallery-caption">La garde longue, au gymnase.</figcaption>',
+      '<figcaption class="gallery-caption">Entraînement à l\u2019épée longue, automne 2019.</figcaption>',
     );
     // The caption is in the card, never an attribute of the image.
-    expect(html).not.toContain('title="La garde longue');
+    expect(html).not.toContain('title="Entraînement');
   });
 
   it('reserves the space with the intrinsic dimensions of the file', () => {
-    const html = render('![Vue](/photos/epee-longue-garde-gymnase.jpg)');
+    const html = render('![Vue](/photos/entrainement-halle-bois.jpg)');
 
-    expect(html).toContain('width="1364"');
-    expect(html).toContain('height="908"');
+    expect(html).toContain('width="1080"');
+    expect(html).toContain('height="720"');
     expect(html).toContain('loading="lazy"');
   });
 

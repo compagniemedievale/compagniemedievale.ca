@@ -15,7 +15,7 @@ const photosPrefix = '/photos/';
 // sizes are kept in step with docs/photo-placement.md by a test that checks
 // every image referenced in content/fr.
 const photoSizes: Record<string, { width: number; height: number }> = {
-  '/photos/epee-longue-garde-gymnase.jpg': { width: 1364, height: 908 },
+  '/photos/entrainement-halle-bois.jpg': { width: 1080, height: 720 },
   '/photos/rapiere-affrontement.jpg': { width: 1367, height: 1367 },
   '/photos/epee-bocle-drapeau.jpg': { width: 1093, height: 1367 },
   '/photos/equipement-collectif.jpg': { width: 1318, height: 1400 },

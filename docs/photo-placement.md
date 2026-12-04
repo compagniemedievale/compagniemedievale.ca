@@ -25,7 +25,7 @@ Les pages de contenu sont du Markdown géré par Pages CMS. Les photos y sont
 appelées en Markdown, sur leur propre ligne :
 
 ```markdown
-![texte alternatif](/photos/epee-longue-garde-gymnase.jpg 'légende de la carte')
+![texte alternatif](/photos/entrainement-halle-bois.jpg 'légende de la carte')
 ```
 
 `lib/page-photos.ts` rend cette image en carte `.gallery-card` (le même
@@ -45,18 +45,31 @@ fait que chaque image appelée depuis `content/fr/` ait sa taille), et
 
 Fait : une carte photo en tête de page, après le titre, avant le texte.
 
-| Page        | Photo (`public/photos/`)      | Légende publiée                                    |
-| ----------- | ----------------------------- | -------------------------------------------------- |
-| épée longue | epee-longue-garde-gymnase.jpg | « La garde longue, en entraînement au gymnase. »   |
-| rapière     | rapiere-affrontement.jpg      | « Affrontement à la rapière, atelier d'été 2025. » |
-| épée bocle  | epee-bocle-drapeau.jpg        | « Épée et bocle en démonstration publique. »       |
+| Page        | Photo (`public/photos/`)    | Légende publiée                                    |
+| ----------- | --------------------------- | -------------------------------------------------- |
+| épée longue | entrainement-halle-bois.jpg | « Entraînement à l'épée longue, automne 2019. »    |
+| rapière     | rapiere-affrontement.jpg    | « Affrontement à la rapière, atelier d'été 2025. » |
+| épée bocle  | epee-bocle-drapeau.jpg      | « Épée et bocle en démonstration publique. »       |
 
-La légende de l'épée longue a été raccourcie : le plan proposait « au gymnase
-du Collège Rosemont. », mais le site du club ne nomme aucun lieu de pratique
-qui s'appelle Rosemont (ses salles publiées sont le gymnase St-Brendan, le
-Centre du plateau, Cartier et le parc du Père-Marquette). Une légende ne doit
-pas affirmer un lieu que rien ne confirme ; si le club confirme que la photo a
-bien été prise là, on remet le nom.
+La légende de l'épée longue ne nomme pas de lieu : le plan proposait « au
+gymnase du Collège Rosemont. », mais le site du club ne nomme aucun lieu de
+pratique qui s'appelle Rosemont (ses salles publiées sont le gymnase
+St-Brendan, le Centre du plateau, Cartier et le parc du Père-Marquette). Une
+légende ne doit pas affirmer un lieu que rien ne confirme.
+
+**Correction du 2026-12-04 — la photo d'épée longue était une rapière.** La
+carte de tête de `/epee-longue/` portait `epee-longue-garde-gymnase.jpg` : à
+l'examen, l'arme est une rapière (coquille et lame fine, à une main), pas une
+épée longue. Le fichier a été écarté. C'était le même cliché que
+`2024-06-18-c8x-x7gs9y2-1.jpg` de la galerie d'accueil, tiré de la publication
+Instagram du 2024-06-18 qui annonce la session d'été : la photo n'a rien d'une
+épée longue et son nom l'affirmait à tort. Le catalogue de photos établi par
+l'art direction portait la même erreur (« masked fencer in black kit holding
+longsword in gym »), donc un nom de fichier ou une catégorie ne suffit pas :
+l'arme se vérifie à l'œil. Remplacée par `entrainement-halle-bois.jpg`, une
+rangée d'élèves en garde à l'épée longue (deux mains sur la poignée, longue
+garde droite), déjà dans `public/photos/`. La règle vaut pour toute la banque :
+ne placer une photo sous une discipline qu'après avoir regardé l'arme.
 
 ### Équipe des instructeurs — `/equipe-dinstructeurs/`
 
