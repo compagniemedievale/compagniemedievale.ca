@@ -61,6 +61,58 @@ h1 {
   margin-block-start: 0.5rem;
 }
 
+/*
+ * Option D · Atelier Moderne — galerie photo. Chaque photo vit dans une carte
+ * blanche posée sur la surface claire : jamais de texte sur l'image, la
+ * légende s'écrit sous la photo, dans la carte.
+ */
+.gallery {
+  margin-block-start: 3rem;
+}
+
+.gallery-intro {
+  margin-block: 0.25rem 1rem;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* Carte blanche : photographie dans son cadre, légende dessous. */
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 0.25rem;
+  padding: 0.5rem;
+  box-shadow: 0 1px 3px rgb(20 20 19 / 0.12);
+}
+
+.gallery-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.125rem;
+}
+
+.gallery-caption {
+  margin: 0.5rem 0.25rem 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #141413;
+}
+
+@media (min-width: 40rem) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 img,
 video {
   max-width: 100%;

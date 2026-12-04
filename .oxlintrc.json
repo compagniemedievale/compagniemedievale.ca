@@ -222,6 +222,17 @@
       "rules": {
         "react/iframe-missing-sandbox": "off"
       }
+    },
+    {
+      // The export is a static build with `images: { unoptimized: true }`
+      // (next.config.ts): next/image would add its client runtime and its
+      // base-path rewriting for zero benefit. The gallery serves plain
+      // <img> tags from public/photos/ with explicit width/height and
+      // loading="lazy", so no layout shift and no runtime cost.
+      "files": ["app/page.tsx", "lib/photos.ts"],
+      "rules": {
+        "nextjs/no-img-element": "off"
+      }
     }
   ]
 }

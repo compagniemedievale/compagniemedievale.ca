@@ -8,6 +8,7 @@ export default defineConfig({
       include: [
         'lib/content.ts',
         'lib/calendar.ts',
+        'lib/photos.ts',
         'app/page.tsx',
         'app/[slug]/page.tsx',
       ],

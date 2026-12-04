@@ -59,6 +59,34 @@ describe('home page', () => {
     expect(html).not.toContain('calendar.google.com');
   });
 
+  it('renders the club photo gallery in white cards with off-image captions', async () => {
+    const html = renderToStaticMarkup(await HomePage());
+
+    // The gallery sits after the CMS-managed content, as its own section.
+    expect(html).toContain('<section class="gallery"');
+    expect(html.indexOf('id="gallery-heading"')).toBeGreaterThan(html.indexOf('<h1>'));
+    expect(html).toContain('La vie du club');
+
+    // Photos are served from the build base path, never hotlinked.
+    expect(html).toContain('src="/compagniemedievale.ca/photos/epee-longue-neige.jpg"');
+    expect(html).not.toContain('instagram.com');
+    expect(html).not.toContain('cdninstagram');
+    expect(html).not.toContain('scontent');
+
+    // Option D: intrinsic sizes + lazy loading, caption inside the card.
+    expect(html).toContain('loading="lazy"');
+    expect(html).toContain('width="1080"');
+    expect(html).toMatch(/<p class="gallery-caption">/);
+
+    // Accessibility: every gallery image carries a French alt text.
+    const gallery = html.slice(html.indexOf('<section class="gallery"'));
+    const images = gallery.match(/<img[^>]+>/g) ?? [];
+    expect(images.length).toBeGreaterThanOrEqual(10);
+    for (const img of images) {
+      expect(img).toMatch(/alt="[^"]{10,}"/);
+    }
+  });
+
   it('renders the agenda embed and the open/subscribe link near the top when a calendar id is configured', async () => {
     mockedIsCalendarConfigured.mockReturnValue(true);
 

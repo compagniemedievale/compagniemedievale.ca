@@ -6,6 +6,7 @@ import {
   isCalendarConfigured,
 } from '../lib/calendar.ts';
 import { readHomeContent } from '../lib/content.ts';
+import { homeGallery, photoSrc } from '../lib/photos.ts';
 
 export const dynamic = 'force-static';
 
@@ -42,6 +43,27 @@ export default async function HomePage() {
       )}
       <h1>{title}</h1>
       <Markdown skipHtml>{body}</Markdown>
+      <section className="gallery" aria-labelledby="gallery-heading">
+        <h2 id="gallery-heading">La vie du club</h2>
+        <p className="gallery-intro">
+          Photographies publiées par le club sur son compte Instagram, montrant les
+          pratiques et les démonstrations — pas que des planches de traités.
+        </p>
+        <ul className="gallery-grid">
+          {homeGallery.map((photo) => (
+            <li key={photo.file} className="gallery-card">
+              <img
+                src={photoSrc(photo.file)}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                loading="lazy"
+              />
+              <p className="gallery-caption">{photo.caption}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }
