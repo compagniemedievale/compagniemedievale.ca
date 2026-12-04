@@ -1,0 +1,70 @@
+name: Instagram endpoint probe (temporary)
+
+# SONDAGE TEMPORAIRE — supprimé dès que le résultat est connu.
+#
+# Le rafraîchissement aboutit depuis un poste résidentiel, mais GitHub sert à
+# ses runners une page de connexion : la récolte anonyme y échoue. Ce sondage
+# demande, depuis un runner, à plusieurs points d'entrée anonymes lequel répond
+# encore — pour choisir une parade au lieu de la deviner.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Probe anonymous endpoints from a runner
+        run: |
+          UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+          SHORTCODE='DZlrKjpkTup'
+
+          probe() {
+            label="$1"; shift
+            code=$(curl -s -o /tmp/body -w '%{http_code}' --max-time 25 -A "$UA" "$@" || echo 'curl-failed')
+            size=$(wc -c < /tmp/body | tr -d ' ')
+            login='no'; grep -qi 'accounts/login' /tmp/body && login='yes'
+            data='no';  grep -qE 'display_url|shortcode|edge_media' /tmp/body && data='yes'
+            printf '%-30s http=%-12s bytes=%-9s login=%-4s post_data=%s\n' \
+              "$label" "$code" "$size" "$login" "$data"
+          }
+
+          probe "profile html" "https://www.instagram.com/lacompagniemedievale/"
+          probe "profile __a=1" "https://www.instagram.com/lacompagniemedievale/?__a=1&__d=dis"
+          probe "web_profile_info" -H 'X-IG-App-ID: 936619743392459' \
+            "https://www.instagram.com/api/v1/users/web_profile_info/?username=lacompagniemedievale"
+          probe "i.instagram wpi" -H 'X-IG-App-ID: 936619743392459' \
+            "https://i.instagram.com/api/v1/users/web_profile_info/?username=lacompagniemedievale"
+          probe "post embed" "https://www.instagram.com/p/${SHORTCODE}/embed/captioned/"
+          probe "post page" "https://www.instagram.com/p/${SHORTCODE}/"
+
+          echo "--- pinned versions ---"
+          pip install --quiet instaloader==4.16.1 pillow==13.0.0 && echo "pip OK"
+
+          echo "--- instaloader anonymous, default UA ---"
+          python3 - <<'PY' || true
+          import instaloader
+          L = instaloader.Instaloader(quiet=True, download_pictures=False, download_videos=False)
+          try:
+              profile = instaloader.Profile.from_username(L.context, "lacompagniemedievale")
+              print("instaloader default-UA OK:", profile.mediacount)
+          except Exception as error:
+              print("instaloader default-UA FAILED:", type(error).__name__, error)
+          PY
+
+          echo "--- instaloader anonymous, browser UA ---"
+          UA="$UA" python3 - <<'PY' || true
+          import os
+          import instaloader
+          L = instaloader.Instaloader(quiet=True, download_pictures=False, download_videos=False)
+          L.context.user_agent = os.environ["UA"]
+          try:
+              profile = instaloader.Profile.from_username(L.context, "lacompagniemedievale")
+              print("instaloader browser-UA OK:", profile.mediacount)
+          except Exception as error:
+              print("instaloader browser-UA FAILED:", type(error).__name__, error)
+          PY
