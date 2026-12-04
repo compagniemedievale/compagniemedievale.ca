@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildCalendarEmbedUrl,
+  buildCalendarIcsUrl,
   buildCalendarOpenUrl,
   calendarConfig,
   isCalendarConfigured,
@@ -52,5 +53,16 @@ describe('calendar config', () => {
     expect(url.origin).toBe('https://calendar.google.com');
     expect(url.pathname).toBe('/calendar/render');
     expect(url.searchParams.get('cid')).toBe('club@group.calendar.google.com');
+  });
+
+  it('builds the anonymous ICS feed URL the daily sync reads', () => {
+    const config: CalendarConfig = {
+      id: 'club@group.calendar.google.com',
+      timezone: 'America/Montreal',
+    };
+
+    expect(buildCalendarIcsUrl(config)).toBe(
+      'https://calendar.google.com/calendar/ical/club%40group.calendar.google.com/public/basic.ics',
+    );
   });
 });

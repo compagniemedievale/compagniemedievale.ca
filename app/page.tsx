@@ -9,6 +9,7 @@ import { readHomeContent, readPageSlugs } from '../lib/content.ts';
 import { engravingSrc } from '../lib/engravings.ts';
 import { coverageProblems, navSlugs, pageHref } from '../lib/navigation.ts';
 import { homeGallery, photoSrc } from '../lib/photos.ts';
+import { EventsSummary } from './components/events-summary.tsx';
 import { HomeShell } from './components/page-shell.tsx';
 
 export const dynamic = 'force-static';
@@ -52,30 +53,33 @@ export default async function HomePage() {
         }
       >
         {calendarEnabled && (
-          <section className="calendar" aria-labelledby="calendar-heading">
-            <h2 id="calendar-heading">Calendrier des activités</h2>
-            <p className="calendar-intro">
-              Les pratiques et événements à venir, servis par le calendrier public du
-              club.
-            </p>
-            <div className="calendar-frame">
-              <iframe
-                src={buildCalendarEmbedUrl(calendarConfig)}
-                title="Calendrier public des activités de la Compagnie médiévale"
-                loading="lazy"
-                sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-              />
-            </div>
-            <p className="calendar-link">
-              <a
-                href={buildCalendarOpenUrl(calendarConfig)}
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                Ouvrir ou s&apos;abonner dans Google&nbsp;Calendar
-              </a>
-            </p>
-          </section>
+          <div className="home-calendar-column">
+            <EventsSummary />
+            <section className="calendar" aria-labelledby="calendar-heading">
+              <h2 id="calendar-heading">Calendrier des activités</h2>
+              <p className="calendar-intro">
+                Les pratiques et événements à venir, servis par le calendrier public du
+                club.
+              </p>
+              <div className="calendar-frame">
+                <iframe
+                  src={buildCalendarEmbedUrl(calendarConfig)}
+                  title="Calendrier public des activités de la Compagnie médiévale"
+                  loading="lazy"
+                  sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                />
+              </div>
+              <p className="calendar-link">
+                <a
+                  href={buildCalendarOpenUrl(calendarConfig)}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  Ouvrir ou s&apos;abonner dans Google&nbsp;Calendar
+                </a>
+              </p>
+            </section>
+          </div>
         )}
         <div className="home-overview-aside">
           <section className="home-about surface-card">

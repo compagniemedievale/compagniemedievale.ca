@@ -40,3 +40,14 @@ export function buildCalendarOpenUrl(config: CalendarConfig): string {
 
   return `https://calendar.google.com/calendar/render?${params}`;
 }
+
+/**
+ * L'adresse du flux ICS public du calendrier : c'est elle que
+ * tools/events-sync.ts lit chaque jour pour la liste des prochaines
+ * activités. Anonyme comme l'embed — aucune clé.
+ */
+export function buildCalendarIcsUrl(config: CalendarConfig): string {
+  const id = encodeURIComponent(config.id);
+
+  return `https://calendar.google.com/calendar/ical/${id}/public/basic.ics`;
+}

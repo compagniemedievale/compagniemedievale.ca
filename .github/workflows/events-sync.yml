@@ -1,0 +1,88 @@
+name: Sync the upcoming events
+
+# Rafraîchit la liste « Prochaines activités » de l'accueil depuis le flux
+# ICS public du calendrier Google du club — anonyme, sans clé. Le manifeste
+# public/events.json garde les prochaines occurrences, récurrences
+# hebdomadaires dépliées (lib/ics.ts) ; le site lit ce manifeste au build.
+#
+# Une récolte qui échoue (calendrier injoignable, réponse qui n'est pas un
+# ICS) n'échoue pas : le manifeste précédent reste en place et l'accueil le
+# sert — jusqu'à sa garde de fraîcheur de 7 jours (lib/events.ts), qui
+# bascule alors sur le repli du club. Le site ne dépend donc jamais d'un
+# accès réussi.
+
+on:
+  schedule:
+    # Tous les jours à 08:37 UTC (04:37 à Montréal), décalé de la récolte
+    # Instagram (08:17) pour ne jamais se marcher dessus. Une heure ronde
+    # déclencherait le pic de charge de GitHub.
+    - cron: '37 8 * * *'
+  # Sert aussi à lancer une récolte à la main pour la vérifier.
+  workflow_dispatch:
+
+permissions:
+  # Pousse le commit du rafraîchissement sur main.
+  contents: write
+  # actions: write est nécessaire pour relancer ci.yml (gh workflow run) : un
+  # commit poussé avec le GITHUB_TOKEN du job ne déclenche aucun workflow, donc
+  # sans ce déclenchement explicite le site ne serait jamais reconstruit.
+  actions: write
+
+# Deux récoltes en parallèle se marcheraient dessus : la seconde attend.
+concurrency:
+  group: events-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Pull the club calendar into the events manifest
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: SBoudrias/fast-setup-node@95d68654de46bf028db39ab4106675eb11017e98 # v1, same as cocktails
+
+      - name: Refresh the events manifest from the club calendar
+        id: sync
+        run: node tools/events-sync.ts
+
+      # Le manifeste change, ou seulement son jeton de fraîcheur : les deux
+      # poussent, pour que la garde de fraîcheur tienne sans événement neuf.
+      # Le push peut perdre une course avec un autre commit sur main ; on
+      # retente sur une base fraîche.
+      - name: Commit and push the refreshed manifest
+        id: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git add -- public/events.json
+          if git diff --cached --quiet; then
+            echo "Rien de neuf : le manifeste est déjà à jour."
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --message 'Refresh the upcoming events from the club calendar'
+          attempts=0
+          until git push origin HEAD:main; do
+            attempts=$((attempts + 1))
+            if [ "$attempts" -ge 3 ]; then
+              echo "Push impossible après trois essais." >&2
+              exit 1
+            fi
+            echo "Push refusé (main a bougé) : nouvel essai sur une base fraîche."
+            git fetch --quiet origin main
+            git rebase origin/main
+          done
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+
+      # Reconstruit et publie le site avec le manifeste rafraîchi. Nécessaire
+      # parce que le push ci-dessus porte le GITHUB_TOKEN du job, et GitHub ne
+      # déclenche aucun workflow pour un commit poussé ainsi.
+      - name: Rebuild and publish the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --ref main
