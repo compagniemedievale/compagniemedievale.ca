@@ -24,7 +24,7 @@
   },
   "devDependencies": {
     "@types/node": "26.6.10",
-    "@types/react": "19.3.2",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitest/coverage-v8": "5.1.2",
     "jscpd": "5.4.3",
