@@ -4,4 +4,4 @@
 :HL["/compagniemedievale.ca/engravings/thibault-circle.webp","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"epee-bocle","s":["components","fonts"]},"h":64,"c":"$Q2"}]]
-0:{"b":"_sQaaer-6gR5o379EQZkH","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"Ld1f56U38f35Ep8b5kON3","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
