@@ -84,8 +84,11 @@ otherwise unchanged.
   paragraphs. It is now one page with the site name as the `title`; the same words are
   the body. The old WordPress panel widgets (which showed a tile per section on the home
   page) are not reproduced: they were a theme widget, not content.
-- `/calendrier/` lists `150$` for both a 12-week session and a 3-month summer session;
-  the wording was kept as published. Someone should confirm which is right.
+- `/calendrier/` keeps the two price blocks as published. `150$` appears for both the
+  regular 12-week session and the 3-month summer session — the same duration by two
+  names, so the two figures agree. Drop-in is the one real difference: `20$` for a
+  visitor during the regular session, `10$` in the summer. That reads as deliberate
+  (outdoor summer sessions cost the club less), so it was left alone.
 
 ## Still open
 
