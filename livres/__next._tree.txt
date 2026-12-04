@@ -1,4 +1,4 @@
 :HL["/compagniemedievale.ca/_next/static/chunks/0fvarur-18xb2.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"livres","s":[]},"h":96,"c":"$Q2"}]]
-0:{"b":"qJDF2wfNeszLfootM8rPk","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"NyUjXflzdDZG8KfszrTiO","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
