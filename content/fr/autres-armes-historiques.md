@@ -1,6 +1,8 @@
 ---
 title: Autres armes historiques
 ---
+![Le traité de Joachim Meyer (1570) posé près d'un dussack](/photos/sources-meyer-dussack.jpg "Le Meyer de 1570 et le dussack : la source et l'arme qu'elle décrit.")
+
 Les traditions martiales européennes sont très riches, et elles se sont succédées en se documentant depuis la rédaction du premier traité d'escrime connu au XIVe siècle jusqu'à l'aube de l'escrime olympique contemporaine. Ces manuels d'escrime donnent accès à de nombreuses pratiques et armes, trouvant leur utilité dans des contextes et temps très différents : les haches d'armes, les piques, les boucliers hérissés de pointes, les poignards, les épées de cour, les sabres d'officiers, les bayonettes…
 
 À la Compagnie Médiévale, nous encourageons nos élèves à explorer les armes qui les intéresse et nous efforçons de les guider dans leurs efforts. À l'occasion, nous offrons des cours et ateliers ponctuels dans certaines de ces armes afin d'en faire découvrir les bases. Par exemple, nous avons par le passé proposé des activités de combat en demi-épée, dague, rapière selon Meyer, sabre militaire britannique, double rapière.

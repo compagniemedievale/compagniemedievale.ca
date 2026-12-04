@@ -17,43 +17,67 @@ Le traitement de carte est implémenté dans `app/globals.css`
   deux colonnes dès 40rem. Chaque carte : photo (dimensions intrinsèques,
   `loading="lazy"`), légende dessous.
 
-## À implémenter avec la reprise du style (tâche séparée)
+## Implémenté — pages migrées
 
-Le reste suppose la reprise typographique Option D (Fraunces + Inter,
-palette). Les photos peuvent néanmoins être posées avant elle : les cartes
-blanches fonctionnent déjà sur la surface actuelle.
+Les pages de contenu sont du Markdown géré par Pages CMS. Les photos y sont
+appelées en Markdown, sur leur propre ligne :
+
+```markdown
+![texte alternatif](/photos/epee-longue-garde-gymnase.jpg 'légende de la carte')
+```
+
+`lib/page-photos.ts` rend cette image en carte `.gallery-card` (le même
+traitement que la galerie de l'accueil), ajoute le base path du build au
+chemin, et pose les dimensions intrinsèques du fichier pour que la page ne
+saute pas pendant le chargement. Le texte entre guillemets devient la légende ;
+sans lui, la carte n'a pas de légende (les portraits, déjà nommés par leur
+titre de section). L'éditeur peut donc déplacer ou retirer une photo sans
+toucher au code, et ne renseigne que le chemin et la légende.
+
+Une photo doit exister dans `public/photos/` et figurer dans la table des
+dimensions de `lib/page-photos.ts` : deux tests le vérifient (le rendu, et le
+fait que chaque image appelée depuis `content/fr/` ait sa taille), et
+`tools/verify-export.ts` refuse un build dont la photo n'est pas publiée.
 
 ### Pages de discipline — `/epee-longue/`, `/rapiere/`, `/epee-bocle/`
 
-Une carte photo en tête de page, après le titre, avant le texte : la photo
-réelle remplace la planche de traité comme accroche visuelle. La planche
-(Talhoffer, Destreza, I.33) reste en contrepoint plus bas dans la page si le
-style la garde.
+Fait : une carte photo en tête de page, après le titre, avant le texte.
 
-| Page        | Photo (`public/photos/`)      | Légende proposée                                     |
-| ----------- | ----------------------------- | ---------------------------------------------------- |
-| épée longue | epee-longue-garde-gymnase.jpg | « La garde longue, au gymnase du Collège Rosemont. » |
-| rapière     | rapiere-affrontement.jpg      | « Affrontement à la rapière, atelier d'été 2025. »   |
-| épée bocle  | epee-bocle-drapeau.jpg        | « Épée et bocle en démonstration publique. »         |
+| Page        | Photo (`public/photos/`)      | Légende publiée                                    |
+| ----------- | ----------------------------- | -------------------------------------------------- |
+| épée longue | epee-longue-garde-gymnase.jpg | « La garde longue, en entraînement au gymnase. »   |
+| rapière     | rapiere-affrontement.jpg      | « Affrontement à la rapière, atelier d'été 2025. » |
+| épée bocle  | epee-bocle-drapeau.jpg        | « Épée et bocle en démonstration publique. »       |
+
+La légende de l'épée longue a été raccourcie : le plan proposait « au gymnase
+du Collège Rosemont. », mais le site du club ne nomme aucun lieu de pratique
+qui s'appelle Rosemont (ses salles publiées sont le gymnase St-Brendan, le
+Centre du plateau, Cartier et le parc du Père-Marquette). Une légende ne doit
+pas affirmer un lieu que rien ne confirme ; si le club confirme que la photo a
+bien été prise là, on remet le nom.
 
 ### Équipe des instructeurs — `/equipe-dinstructeurs/`
 
-Sept portraits existent déjà côté WordPress (crédit Sophie
-Baillargeon-Laporte pour cinq d'entre eux) — ils sont dans l'inventaire de la
-migration, pas encore dans `public/photos/`. À télécharger depuis les URLs
-WordPress et à poser en cartes blanches à côté de chaque bio, une par
-instructeur. Les portraits sont nominaux par nature (c'est leur rôle), la
-règle « pas de visage identifiable » ne s'applique pas à cette page.
+Fait : les sept portraits sont dans `public/photos/` et posés en cartes
+blanches au-dessus de chaque bio, une par instructeur. Ils venaient du site
+WordPress, pas d'Instagram ; crédits et sources dans
+[`docs/photos.md`](photos.md). Une photo sans légende ne reçoit pas de
+`figcaption` : les portraits sont nommés par leur titre de section, et le
+crédit figure dans la légende de la carte.
 
 ### Conseils d'équipement — `/conseils-dequipement/`
 
-`equipement-collectif.jpg` en tête : le club réel, arme et bocles posés au
-sol, plutôt qu'une vignette de produit seul.
+Fait : `equipement-collectif.jpg` en tête.
 
 ### Autres armes / sources — `/autres-armes-historiques/`
 
-`sources-meyer-dussack.jpg` : le Meyer relié et le dussack font le pont entre
-la source et la pratique — exactement le sujet de la page.
+Fait : `sources-meyer-dussack.jpg` en tête.
+
+## Reste à faire — avec la reprise du style (tâche séparée)
+
+La reprise typographique Option D (Fraunces + Inter, palette) reste à faire.
+Les cartes blanches fonctionnent déjà sur la surface actuelle, donc les photos
+posées ici n'attendent rien d'autre.
 
 ### Ce qu'on ne fait pas
 

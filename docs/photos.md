@@ -59,6 +59,29 @@ Dix photos, servies par `photoSrc()` avec le base path du build.
 | sources-meyer-dussack.jpg     | 2024-08-22 | https://www.instagram.com/p/C-848kHTGfo/ | sources / autres armes (Meyer, dussack) |
 | equipement-collectif.jpg      | 2022-07-10 | https://www.instagram.com/p/Cf2ExB3OPcb/ | conseils d'équipement                   |
 
+## Portraits des instructeurs — `public/photos/`
+
+Ces sept-là ne viennent pas d'Instagram mais du site WordPress du club (voir
+l'inventaire de la migration de contenu). Téléchargés depuis `wp-content/uploads`
+et repassés par la même chaîne que le reste : 1400 px de côté maximal,
+recompressés, **EXIF supprimés**. Cinq portaient un crédit photo dans leurs
+métadonnées, conservé ci-dessous et affiché sous la photo sur la page.
+
+| Fichier                                   | Source WordPress (`wp-content/uploads/`)                            | Crédit                        |
+| ----------------------------------------- | ------------------------------------------------------------------- | ----------------------------- |
+| portrait-philippe-mandeville-gauthier.jpg | 2022/02/50234363_10161531133645413_8677441213466411008_n-edited.jpg | —                             |
+| portrait-jerome-vigeant.jpg               | 2024/11/cm-45.jpg                                                   | Sophie Baillargeon-Laporte    |
+| portrait-jordi-creus-arnau.jpg            | 2024/11/cm-46.jpg                                                   | Sophie Baillargeon-Laporte    |
+| portrait-jeremi-cyr.jpg                   | 2024/11/cm-41.jpg                                                   | Sophie Baillargeon-Laporte    |
+| portrait-david-mene.jpg                   | 2025/07/c19c7bad-6832-443f-be96-77b331300311.jpg                    | BG Photographie / Amici Armis |
+| portrait-manuel-mineau.jpg                | 2024/11/cm-47.jpg                                                   | Sophie Baillargeon-Laporte    |
+| portrait-katelyn-pringarbe.jpg            | 2024/11/cm-37.jpg                                                   | Sophie Baillargeon-Laporte    |
+
+La règle « pas de visage identifiable » de la section suivante ne s'applique pas
+à cette page : les portraits sont nominaux par nature, c'est leur rôle.
+`portrait-david-mene.jpg` n'existe qu'en 512 × 640 dans les sources WordPress ;
+il est conservé à cette taille plutôt qu'agrandi.
+
 ## Crédits et suivi
 
 Les photos sont publiées par le club sur son propre compte ; aucune mention

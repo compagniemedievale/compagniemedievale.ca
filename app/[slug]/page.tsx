@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Markdown from 'react-markdown';
 import { readPageContent, readPageSlugs } from '../../lib/content.ts';
+import { markdownComponents } from '../../lib/page-photos.ts';
 
 export const dynamic = 'force-static';
 
@@ -28,7 +29,9 @@ export default async function ContentPage({ params }: PageProps) {
   return (
     <main>
       <h1>{title}</h1>
-      <Markdown skipHtml>{body}</Markdown>
+      <Markdown skipHtml components={markdownComponents}>
+        {body}
+      </Markdown>
     </main>
   );
 }

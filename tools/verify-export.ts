@@ -5,12 +5,24 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import Markdown from 'react-markdown';
 import { readHomeContent, readPageContent, readPageSlugs } from '../lib/content.ts';
+import { markdownComponents } from '../lib/page-photos.ts';
 
 // Keep in sync with next.config.ts: the PR-preview workflow builds with
 // NEXT_PUBLIC_BASE_PATH=/pr-preview/pr-N, and this check must verify the
 // export under whichever base path it was built with.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '/compagniemedievale.ca';
 const assetPattern = new RegExp(`(?:src|href)="(${basePath}/_next/[^"?#]+)`, 'g');
+// A club photo written as /photos/<file>.jpg in the Markdown, served under the
+// build base path. The file must exist in public/photos/.
+const photoPattern = new RegExp(`src="(${basePath}/photos/([^"?#]+))"`, 'g');
+
+// The renderers the pages actually use, so this compares like with like: the
+// photo card treatment turns a Markdown image into a <figure>, not an <img>.
+function renderMarkdown(body: string): string {
+  return renderToStaticMarkup(
+    createElement(Markdown, { skipHtml: true, components: markdownComponents }, body),
+  );
+}
 
 const html = await readFile('out/index.html', 'utf8');
 const { title, body } = await readHomeContent();
@@ -21,7 +33,7 @@ assert.ok(
   'The exported title must come from content/fr/home.md.',
 );
 assert.ok(
-  html.includes(renderToStaticMarkup(createElement(Markdown, { skipHtml: true }, body))),
+  html.includes(renderMarkdown(body)),
   'The exported body must render the Markdown managed by Pages CMS.',
 );
 
@@ -36,6 +48,8 @@ for (const [, url] of assets) {
 const slugs = await readPageSlugs();
 assert.ok(slugs.length > 0, 'The migration must export at least one page.');
 
+let photoCount = 0;
+
 for (const slug of slugs) {
   const page = await readPageContent(slug);
   const pageHtml = await readFile(resolve('out', slug, 'index.html'), 'utf8');
@@ -45,12 +59,19 @@ for (const slug of slugs) {
     `The exported /${slug}/ page must render its title from content/fr/${slug}.md.`,
   );
   assert.ok(
-    pageHtml.includes(
-      renderToStaticMarkup(createElement(Markdown, { skipHtml: true }, page.body)),
-    ),
+    pageHtml.includes(renderMarkdown(page.body)),
     `The exported /${slug}/ page must render the Markdown managed by Pages CMS.`,
   );
+
+  // A photo named on a page must be published: a wrong filename renders a
+  // broken card on the live site, which no other check would catch.
+  for (const [, url] of pageHtml.matchAll(photoPattern)) {
+    await access(resolve('out', url.replace(`${basePath}/`, '')));
+    photoCount += 1;
+  }
 }
+
+assert.ok(photoCount > 0, 'The migrated pages must place the club photos.');
 
 process.stdout.write(
   `Static export contains the CMS message, ${slugs.length} migrated pages and valid project assets.\n`,
