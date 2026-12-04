@@ -6,6 +6,7 @@ import {
   isCalendarConfigured,
 } from '../lib/calendar.ts';
 import { readHomeContent, readPageSlugs } from '../lib/content.ts';
+import { engravingSrc } from '../lib/engravings.ts';
 import { coverageProblems, navSlugs } from '../lib/navigation.ts';
 import { homeGallery, photoSrc } from '../lib/photos.ts';
 import { HomeShell } from './components/page-shell.tsx';
@@ -50,6 +51,11 @@ export default async function HomePage() {
           </p>
         </section>
       )}
+      <div
+        className="home-frieze"
+        aria-hidden="true"
+        style={{ backgroundImage: `url('${engravingSrc('frieze-meyer.webp')}')` }}
+      />
       <h1>{title}</h1>
       <Markdown skipHtml>{body}</Markdown>
       <section className="gallery" aria-labelledby="gallery-heading">

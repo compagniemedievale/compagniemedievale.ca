@@ -1,10 +1,12 @@
+import { engravingSrc } from '../../lib/engravings.ts';
 import { pageHref } from '../../lib/navigation.ts';
 import { ClubSeal } from './club-seal.tsx';
 import { NavMenu } from './nav-menu.tsx';
 
-// Le pied de page, même bandeau sombre que l'en-tête : frise gravée en
-// ouverture, sceau du club, plan du site par groupes, contact direct. La
-// page courante y est aussi marquée (aria-current), comme dans l'en-tête.
+// Le pied de page, même bandeau sombre que l'en-tête : frise du cercle de
+// Thibault (1628) en ouverture, sceau du club, plan du site par groupes,
+// contact direct. La page courante y est aussi marquée (aria-current),
+// comme dans l'en-tête.
 
 /** Les moyens de rejoindre le club, servis par content/fr/contact.md. */
 const contactLinks = [
@@ -21,7 +23,13 @@ const contactLinks = [
 export function SiteFooter({ current }: { current: string }) {
   return (
     <footer className="site-footer">
-      <div className="frieze" aria-hidden="true" />
+      <div
+        className="frieze"
+        aria-hidden="true"
+        style={{
+          backgroundImage: `url('${engravingSrc('frieze-thibault.webp')}')`,
+        }}
+      />
       <div className="footer-inner">
         <div className="footer-brand">
           <ClubSeal className="footer-seal" />
@@ -53,6 +61,10 @@ export function SiteFooter({ current }: { current: string }) {
       <p className="footer-note">
         © Compagnie Médiévale · Les sources anciennes citées appartiennent à leurs auteurs
         d&apos;origine.
+      </p>
+      <p className="footer-plate-credit">
+        Gravures : Joachim Meyer, <i>Gründtliche Beschreibung der Kunst des Fechtens</i>{' '}
+        (1570) ; Gérard Thibault, <i>Académie de l&apos;épée</i> (1628), domaine public.
       </p>
     </footer>
   );

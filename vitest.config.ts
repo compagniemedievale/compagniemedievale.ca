@@ -11,6 +11,7 @@ export default defineConfig({
         'lib/photos.ts',
         'lib/page-photos.ts',
         'lib/navigation.ts',
+        'lib/engravings.ts',
         'app/page.tsx',
         'app/[slug]/page.tsx',
       ],

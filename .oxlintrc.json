@@ -228,8 +228,15 @@
       // (next.config.ts): next/image would add its client runtime and its
       // base-path rewriting for zero benefit. The gallery serves plain
       // <img> tags from public/photos/ with explicit width/height and
-      // loading="lazy", so no layout shift and no runtime cost.
-      "files": ["app/page.tsx", "lib/photos.ts"],
+      // loading="lazy", so no layout shift and no runtime cost. The
+      // treatise plates (hero, weapon headers) follow the same rule from
+      // public/engravings/.
+      "files": [
+        "app/page.tsx",
+        "app/components/page-shell.tsx",
+        "app/\\[slug\\]/page.tsx",
+        "lib/photos.ts"
+      ],
       "rules": {
         "nextjs/no-img-element": "off"
       }

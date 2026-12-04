@@ -56,7 +56,8 @@ describe('photo cards', () => {
   it('leaves a photo without a legend uncaptioned, as the portraits are', () => {
     const html = render('![Philippe](/photos/portrait-philippe-mandeville-gauthier.jpg)');
 
-    expect(html).toContain('<figure class="gallery-card">');
+    // Portrait compact : la même carte, au format d'un visage.
+    expect(html).toContain('<figure class="gallery-card gallery-portrait">');
     expect(html).not.toContain('figcaption');
   });
 

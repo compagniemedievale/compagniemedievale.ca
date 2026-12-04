@@ -47,7 +47,8 @@ function resolvePhotoSrc(src: string): string {
  * the caption in the card below it, never text over the photo. The treatment
  * is .gallery-card / .gallery-caption in app/globals.css, shared with the home
  * page gallery. The Markdown title carries the caption; a photo without one
- * (an instructor portrait, named by its own heading) gets no caption line.
+ * (an instructor portrait, named by its own heading) is a .gallery-portrait:
+ * the same card, sized for a face rather than a scene.
  */
 function MarkdownPhoto({ src, alt = '', title }: ComponentProps<'img'> & ExtraProps) {
   // React types an image source as string | Blob; a Markdown image is always a
@@ -57,7 +58,7 @@ function MarkdownPhoto({ src, alt = '', title }: ComponentProps<'img'> & ExtraPr
 
   return createElement(
     'figure',
-    { className: 'gallery-card' },
+    { className: title ? 'gallery-card' : 'gallery-card gallery-portrait' },
     createElement('img', {
       // An absent source omits the attribute rather than emitting src="",
       // which would make the browser re-request the page.

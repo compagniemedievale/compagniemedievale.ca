@@ -25,14 +25,16 @@
   --muted: #575550; /* Texte secondaire sur la pierre */
   --line: #dddad1; /* Filets sur la pierre */
   --line-card: #e0ddd5; /* Filets des cartes */
-  --terra: #b83a2d; /* Terracotta sur fond clair */
-  --terra-bright: #d44b3c; /* Terracotta sur fond sombre */
-  --terra-dark: #8f2c21; /* Terracotta survolé, sur fond clair */
+  --terra: #b83a2d; /* Terracotta sur fond clair (AA sur pierre et blanc) */
+  --terra-hover: #9e2f23; /* Terracotta survolé, boutons sur fond clair */
+  --terra-dark: #8f2c21; /* Terracotta survolé, liens sur fond clair */
+  --terra-on-dark: #e56b5d; /* Terracotta texte/bordure sur l'encre (AA) */
 
   --font-display: var(--font-fraunces), Georgia, 'Times New Roman', serif;
   --font-text: var(--font-inter), system-ui, sans-serif;
 
   --measure: 44rem; /* Colonne de lecture maximale */
+  --nav-width: 44rem; /* En-tête/pied de page ; 64rem à l'écran large */
   --gutter: 1.25rem; /* Marge latérale mobile */
   --radius: 0.75rem;
 
@@ -88,7 +90,7 @@ body {
 
 .site-header :focus-visible,
 .site-footer :focus-visible {
-  outline-color: var(--terra-bright);
+  outline-color: var(--terra-on-dark);
 }
 
 /* ---------- En-tête sombre ---------- */
@@ -96,13 +98,19 @@ body {
 .site-header {
   background: var(--ink);
   color: var(--stone);
-  border-block-end: 2px solid var(--terra-bright);
+  border-block-end: 2px solid var(--terra-on-dark);
 }
 
 .site-nav {
-  max-width: var(--measure);
+  max-width: var(--nav-width);
   margin-inline: auto;
-  padding: 0.875rem var(--gutter) 1rem;
+  padding: 0.75rem var(--gutter) 0.875rem;
+  /* Une seule rangée sur mobile : sceau à gauche, menu à droite. */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .site-brand {
@@ -139,9 +147,10 @@ body {
   margin-block-start: 0.125rem;
 }
 
-/* Menu déroulant natif — la page n'embarque aucun JavaScript. */
+/* Menu déroulant natif — la page n'embarque aucun JavaScript. Posé à
+ * droite du sceau sur mobile, une seule rangée d'en-tête. */
 .nav-menu {
-  margin-block-start: 0.875rem;
+  margin: 0;
 }
 
 .nav-menu summary {
@@ -229,7 +238,7 @@ body {
 }
 
 .nav-group a[aria-current='page'] {
-  color: var(--terra-bright);
+  color: var(--terra-on-dark);
   font-weight: 600;
 }
 
@@ -263,20 +272,34 @@ body {
   margin-inline: 0;
 }
 
-/* Le hero d'accueil : bandeau sombre d'ouverture, sans texte sur image. */
+/* Le hero d'accueil : planche de Meyer en gravure blanche sur encre, le
+ * texte du club dans un carton opaque — jamais posé sur la gravure. */
 .home-hero {
-  margin: 1.5rem var(--gutter) 0;
-  padding: 1.75rem 1.375rem 1.875rem;
+  position: relative;
+  margin: 0;
   background: var(--ink);
-  color: var(--stone);
-  border-radius: var(--radius);
+  overflow: hidden;
 }
 
-.home-hero-seal {
-  width: 3.25rem;
-  height: 3.25rem;
-  /* Blanc franc sur l'encre, la gravure sans son fond carré. */
-  color: #ffffff;
+.home-hero-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  opacity: 0.5;
+}
+
+.home-hero-card {
+  position: relative;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: 1.75rem 1.375rem 1.5rem;
+  background: var(--ink);
+  border: 1px solid #3d3b37;
+  border-block-start: 0;
+  border-inline-start: 3px solid var(--terra-on-dark);
 }
 
 .home-hero-lead {
@@ -284,8 +307,9 @@ body {
   font-size: 1.375rem;
   line-height: 1.25;
   font-weight: 500;
-  margin: 1rem 0 1.25rem;
+  margin: 0 0 1.25rem;
   max-width: 34ch;
+  color: var(--stone);
 }
 
 .home-hero-actions {
@@ -293,6 +317,36 @@ body {
   flex-wrap: wrap;
   gap: 0.75rem;
   margin: 0;
+}
+
+.home-hero-chips {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 1.375rem 1.5rem;
+  list-style: none;
+}
+
+.home-hero-chips li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line-card);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0;
+}
+
+.home-hero-chips b {
+  color: var(--terra);
+  font-weight: 600;
 }
 
 .cta-primary,
@@ -308,12 +362,12 @@ body {
 }
 
 .cta-primary {
-  background: var(--terra-bright);
+  background: var(--terra);
   color: #ffffff;
 }
 
 .cta-primary:hover {
-  background: #e25848;
+  background: var(--terra-hover);
 }
 
 .cta-ghost {
@@ -322,8 +376,42 @@ body {
 }
 
 .cta-ghost:hover {
-  border-color: var(--terra-bright);
-  color: var(--terra-bright);
+  border-color: var(--terra-on-dark);
+  color: var(--terra-on-dark);
+}
+
+/* L'ouverture d'une page d'arme : la planche du traité source en gravure
+ * blanche sur encre, pleine largeur ; le titre vit dans un carton opaque,
+ * jamais posé sur la gravure. */
+.page-header-plate {
+  position: relative;
+  margin: 0 0 2rem;
+  padding: clamp(4rem, 12vw, 7rem) var(--gutter) clamp(1.75rem, 6vw, 3rem);
+  background: var(--ink);
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.page-header-plate img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  opacity: 0.5;
+}
+
+.page-header-plate h1 {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  background: var(--stone);
+  color: var(--ink);
+  border-inline-start: 3px solid var(--terra);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  max-width: 100%;
 }
 
 /* ---------- Typographie de lecture ---------- */
@@ -466,9 +554,32 @@ hr {
   color: var(--ink);
 }
 
+/* Portraits des instructeurs : la même carte blanche, au format d'un
+ * visage — carrée, compacte — plutôt qu'une photo pleine colonne. */
+.gallery-portrait {
+  max-width: 14rem;
+}
+
+.gallery-portrait img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+
+/* Les photos de discipline restent dans leur cadre, sans dépasser
+ * deux écrans de haut sur mobile. */
+.gallery-card img {
+  max-height: 26rem;
+  object-fit: cover;
+}
+
 /* Le calendrier public, près du sommet de l'accueil. */
 .calendar {
   margin-block: 1.75rem;
+  padding: 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line-card);
+  border-radius: var(--radius);
 }
 
 .calendar-intro {
@@ -513,18 +624,27 @@ video {
 }
 
 /*
- * La frise gravée : un motif de lignes blanches sur l'encre, dans la langue
- * des planches de Meyer et Thibault — filets, losanges, hachures. SVG inline
- * encodé en data URI : aucune requête réseau, et le carrelage couvre toute
- * largeur sans déformation. La transition est purement décorative : aucun
- * texte ne s'y pose.
+ * La frise du pied de page : le cercle de Gérard Thibault (Académie de
+ * l'épée, 1628), traité en gravure blanche sur l'encre — public/engravings/
+ * frieze-thibault.webp, prétraité (aucun filtre CSS au chargement). Le fond
+ * est posé par le composant en style inline : l'URL porte le base path du
+ * build, que le CSS statique ne peut pas connaître (aperçus de PR).
+ * Purement décorative : aucun texte ne s'y pose.
  */
 .frieze {
-  height: 72px;
+  height: 88px;
   background-color: var(--ink);
-  background-image: url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22240%22%20height=%2272%22%20viewBox=%220%200%20240%2072%22%3E%3Cpath%20d=%22M0%207h240M0%2065h240%22%20stroke=%22%23f5f4f0%22%20stroke-opacity=%22.9%22%20stroke-width=%221.2%22%20fill=%22none%22/%3E%3Cpath%20d=%22M0%2065%2030%207%2060%2065%2090%207%20120%2065%20150%207%20180%2065%20210%207%20240%2065%22%20stroke=%22%23f5f4f0%22%20stroke-opacity=%22.45%22%20stroke-width=%221.5%22%20fill=%22none%22/%3E%3Cpath%20d=%22M30%200l5.5%207-5.5%207-5.5-7zM90%200l5.5%207-5.5%207-5.5-7zM150%200l5.5%207-5.5%207-5.5-7zM210%200l5.5%207-5.5%207-5.5-7z%22%20fill=%22%23f5f4f0%22%20fill-opacity=%22.85%22/%3E%3Cpath%20d=%22M60%2058l5%207-5%207-5-7zM120%2058l5%207-5%207-5-7zM180%2058l5%207-5%207-5-7zM0%2058l5%207-5%207-5-7z%22%20fill=%22%23f5f4f0%22%20fill-opacity=%22.85%22/%3E%3C/svg%3E');
-  background-size: 240px 72px;
-  background-repeat: repeat-x;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* La frise de l'accueil : Meyer 1570 entre le calendrier et la présentation. */
+.home-frieze {
+  height: 96px;
+  margin-block: 2.5rem;
+  background-color: var(--ink);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
 }
 
 .footer-inner {
@@ -561,6 +681,9 @@ video {
   margin: 0;
   padding: 0;
   list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 1.5rem;
 }
 
 .footer-nav > ul > li {
@@ -587,12 +710,12 @@ video {
 }
 
 .footer-nav .nav-group a:hover {
-  color: var(--terra-bright);
+  color: var(--terra-on-dark);
   text-decoration: underline;
 }
 
 .footer-nav [aria-current='page'] {
-  color: var(--terra-bright) !important;
+  color: var(--terra-on-dark) !important;
   font-weight: 600;
 }
 
@@ -616,7 +739,7 @@ video {
 }
 
 .footer-contact a:hover {
-  color: var(--terra-bright);
+  color: var(--terra-on-dark);
   text-decoration: underline;
 }
 
@@ -634,10 +757,24 @@ video {
 @media (min-width: 40rem) {
   :root {
     --gutter: 2rem;
+    --nav-width: 64rem;
   }
 
   .gallery-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-grid .gallery-card img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 50% 22%;
+  }
+
+  /* Portraits en marge du texte sur écran large : la carte flotte à
+   * gauche de la biographie plutôt qu'au-dessus. */
+  .gallery-portrait {
+    float: inline-start;
+    margin: 0.5rem 1.25rem 1rem 0;
   }
 
   .calendar-frame {
@@ -647,6 +784,10 @@ video {
 
   .footer-inner {
     grid-template-columns: 1fr 2fr 1fr;
+  }
+
+  .footer-nav > ul {
+    grid-template-columns: repeat(4, 1fr);
   }
 
   /* Le menu déroulant laisse place à la barre étendue. */
@@ -677,7 +818,7 @@ video {
   }
 
   .nav-links a[aria-current='page'] {
-    color: var(--terra-bright);
+    color: var(--terra-on-dark);
     font-weight: 600;
   }
 }
@@ -693,5 +834,25 @@ video {
 
   .nav-links {
     margin: 0;
+  }
+}
+
+/* ---------- Pilastres de marge (très grand écran) ---------- */
+
+/* Meyer 1570 en miroir dans les gouttières extérieures, discret (alpha
+ * intégrée aux images) : la gravure n'apparaît qu'au-delà de 1120 px,
+ * jamais sous le contenu. Les URLs sont posées en style inline par la
+ * coquille (base path du build). */
+@media (min-width: 1120px) {
+  .page-shell {
+    background-image: var(--pilaster-left), var(--pilaster-right);
+    background-repeat: no-repeat, no-repeat;
+    background-position:
+      0 0,
+      100% 0;
+    background-size:
+      150px 100%,
+      150px 100%;
+    background-attachment: fixed, fixed;
   }
 }
