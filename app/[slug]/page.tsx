@@ -13,6 +13,7 @@ import {
 } from '../../lib/markdown-sections.ts';
 import { pageHref } from '../../lib/navigation.ts';
 import { markdownComponents } from '../../lib/page-photos.ts';
+import { pageMarkdown, socialsCards } from '../../lib/section-markdown.ts';
 import { socialChannels } from '../../lib/socials.ts';
 import { PageShell } from '../components/page-shell.tsx';
 import { SocialLinks } from '../components/social-links.tsx';
@@ -38,13 +39,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ContentPage({ params }: PageProps) {
   const { slug } = await params;
-  const { title, body } = await readPageContent(slug);
+  const content = await readPageContent(slug);
+  const { title } = content;
   const plate = plateForSlug(slug);
   const frieze = friezeForSlug(slug);
-  const { intro, sections } = splitMarkdownSections(body);
-  const isSplit = sections.length === 1 && intro.length > 0;
+
+  // Les cartes décrites en front matter sont recomposées en Markdown et
+  // rejoignent l'introduction : le rendu garde donc ses mises en page (deux
+  // colonnes, grille, appel « En apprendre plus ») sans changement. La carte
+  // des réseaux sociaux est à part — le routeur y dessine le widget du club au
+  // lieu de la liste figée dans content/fr.
+  const socials = socialsCards(content);
+  const { intro, sections } = splitMarkdownSections(pageMarkdown(content));
+  const isSplit = sections.length === 1 && socials.length === 0 && intro.length > 0;
   const gridClass =
-    sections.length === 3 && slug !== 'contact'
+    sections.length === 3 && socials.length === 0 && slug !== 'contact'
       ? 'sections-grid sections-grid-3'
       : 'sections-grid';
 
@@ -86,9 +95,12 @@ export default async function ContentPage({ params }: PageProps) {
               </Markdown>
             </div>
           )}
-          {sections.length > 0 && (
+          {(sections.length > 0 || socials.length > 0) && (
             <div className={gridClass}>
               {sections.map((section) => {
+                // Contact : le corps Markdown d'origine porte encore la liste
+                // des réseaux, que le routeur remplace par le widget du club —
+                // une seule liste sert alors le pied de page et la page.
                 if (slug === 'contact' && section.startsWith('## Nous suivre')) {
                   return (
                     <article key={section} className="section-card section-card-wide">
@@ -122,6 +134,16 @@ export default async function ContentPage({ params }: PageProps) {
                   </article>
                 );
               })}
+              {socials.map((card) => (
+                <article key={card.heading} className="section-card section-card-wide">
+                  <h2>{card.heading}</h2>
+                  <SocialLinks
+                    links={socialChannels}
+                    variant="list"
+                    label="Réseaux sociaux du club"
+                  />
+                </article>
+              ))}
             </div>
           )}
           {slug === 'activites-proposees' && (

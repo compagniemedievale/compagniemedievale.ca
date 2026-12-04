@@ -70,14 +70,14 @@ describe('photo cards', () => {
   });
 
   it('keeps a photo out of its wrapping paragraph, which would be invalid HTML', () => {
-    const html = render('![Vue](/photos/rapiere-affrontement.jpg)');
+    const html = render('![Vue](/photos/rapiere-liaison.jpg)');
 
     expect(html).not.toContain('<p>');
     expect(html.startsWith('<figure')).toBe(true);
   });
 
   it('keeps an ordinary paragraph a paragraph', () => {
-    const html = render('Un texte avec ![Vue](/photos/rapiere-affrontement.jpg) dedans.');
+    const html = render('Un texte avec ![Vue](/photos/rapiere-liaison.jpg) dedans.');
 
     expect(html).toContain('<p>Un texte avec');
     expect(html).toContain('dedans.</p>');
@@ -127,7 +127,7 @@ describe('photo cards', () => {
 });
 
 describe('photo placement', () => {
-  it('places every photo the migrated pages reference, with its dimensions', async () => {
+  it('places every photo the pages reference, with its dimensions', async () => {
     const contentDir = resolve(process.cwd(), 'content/fr');
     const files = (await readdir(contentDir)).filter((name) => name.endsWith('.md'));
 
@@ -136,8 +136,17 @@ describe('photo placement', () => {
     for (const file of files) {
       const source = await readFile(resolve(contentDir, file), 'utf8');
 
-      // Only the destination, not the optional Markdown title that follows it.
-      for (const [, photoPath] of source.matchAll(/\]\((\/photos\/[^ )]+)/g)) {
+      // Les photos vivent dans le corps Markdown, et les portraits en front
+      // matter depuis que l'équipe est structurée : les deux formes comptent.
+      const references = [
+        // Only the destination, not the optional Markdown title that follows it.
+        ...[...source.matchAll(/\]\((\/photos\/[^ )]+)/g)].map(([, path]) => path),
+        ...[...source.matchAll(/^\s*portrait:\s*(\S+)\s*$/gm)].map(([, path]) =>
+          path.replaceAll(/^['"]|['"]$/g, ''),
+        ),
+      ];
+
+      for (const photoPath of references) {
         const html = render(`![Vue](${photoPath})`);
 
         // A size missing here means the page would shift while it loads.

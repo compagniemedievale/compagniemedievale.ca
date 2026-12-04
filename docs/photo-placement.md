@@ -48,8 +48,16 @@ Fait : une carte photo en tête de page, après le titre, avant le texte.
 | Page        | Photo (`public/photos/`)    | Légende publiée                                    |
 | ----------- | --------------------------- | -------------------------------------------------- |
 | épée longue | entrainement-halle-bois.jpg | « Entraînement à l'épée longue, automne 2019. »    |
-| rapière     | rapiere-affrontement.jpg    | « Affrontement à la rapière, atelier d'été 2025. » |
+| rapière     | rapiere-liaison.jpg         | « Liaison à la rapière, en salle d'entraînement. » |
 | épée bocle  | epee-bocle-drapeau.jpg      | « Épée et bocle en démonstration publique. »       |
+
+**Correction du 2026-12-04 — la photo de rapière.** Le club a demandé de
+remplacer la carte de tête de `/rapière/` par `rapiere-liaison.jpg` (deux
+escrimeurs qui croisent le fer, un troisième qui observe). Le fichier était
+déjà publié et conforme à la chaîne (1367 × 1367, progressif, EXIF supprimés),
+donc aucune retouche n'a été nécessaire. `rapiere-affrontement.jpg`, qui
+occupait la place, reste publié sous `public/photos/` : c'est une photo du club,
+et la banque ne supprime que les fichiers rafraîchis depuis Instagram.
 
 La légende de l'épée longue ne nomme pas de lieu : le plan proposait « au
 gymnase du Collège Rosemont. », mais le site du club ne nomme aucun lieu de

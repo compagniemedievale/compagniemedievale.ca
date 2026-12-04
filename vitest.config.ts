@@ -7,6 +7,8 @@ export default defineConfig({
       provider: 'v8',
       include: [
         'lib/content.ts',
+        'lib/section-markdown.ts',
+        'lib/markdown-links.ts',
         'lib/calendar.ts',
         'lib/photos.ts',
         'lib/page-photos.ts',

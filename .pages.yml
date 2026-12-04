@@ -1,7 +1,15 @@
 # The club edits its French content here. French is the source language; the
 # optional English translations (content/en/<slug>.md) are not exposed yet.
-# Entries are a plain title and a Markdown body: the club's art direction is
-# decided separately, so the CMS never carries layout or styling.
+#
+# A page has a Markdown `body` for its introduction and prose, plus optional
+# structured lists the editor fills field by field instead of retyping a whole
+# bullet line: `sections` (the cards under the introduction) and `instructors`
+# (the team page). A card is either `text` (Markdown kept as written) or
+# `blocks` (structured links). The site refuses a page whose structure is
+# malformed, so a save that breaks it does not publish.
+#
+# The reusable field groups live under `components:` and are pulled in with
+# `component:` instead of `type:`.
 content:
   - name: contenu-fr
     label: Contenu (français)
@@ -54,6 +62,150 @@ content:
           - name: body
             label: Contenu
             type: rich-text
-            required: true
+            # Pas obligatoire : une page peut n'avoir aucune introduction et
+            # vivre entièrement dans ses cartes, comme l'équipe dans ses
+            # portraits ou les accessoires dans une seule carte.
             options:
               media: false
+          - name: sections
+            component: page-section
+            label: Cartes
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {heading}'
+          - name: instructors
+            component: page-instructor
+            label: Instructeurs
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {name}'
+
+components:
+  # Une carte sous l'introduction : un intertitre et son contenu. `href` fait
+  # de l'intertitre un lien vers une autre page et ajoute « En apprendre plus ».
+  page-section:
+    type: object
+    fields:
+      - name: heading
+        label: Intertitre
+        type: string
+        required: true
+      - name: href
+        label: Lien de l'intertitre
+        type: string
+        description: 'Un chemin du site (../politiques/) ou une adresse https.'
+      - name: socials
+        label: Afficher les réseaux sociaux
+        type: boolean
+        description: Remplace le contenu de la carte par la liste du club.
+      - name: layout
+        label: Présentation
+        type: select
+        default: bullet
+        options:
+          values: [bullet, paragraph]
+      - name: text
+        label: Texte
+        type: rich-text
+        description: Le Markdown de la carte ; laissez vide pour une liste de liens.
+        options:
+          media: false
+      - name: blocks
+        component: page-block
+        label: Blocs
+        list: true
+
+  # Un bloc de carte : soit un paragraphe d'introduction, soit une liste.
+  page-block:
+    type: object
+    fields:
+      - name: text
+        label: Paragraphe
+        type: rich-text
+        options:
+          media: false
+      - name: items
+        component: page-item
+        label: Liens
+        list: true
+
+  # Une entrée d'une liste : un libellé avec sa destination, une précision
+  # entre parenthèses (note) ou après deux-points (description). `text` garde
+  # une ligne dont les liens sont dans la phrase, si les autres champs ne la
+  # décriraient pas sans la déformer.
+  page-item:
+    type: object
+    fields:
+      - name: title
+        label: Titre en gras
+        type: string
+        description: Sur sa ligne, au-dessus du lien.
+      - name: prefix
+        label: Texte avant le lien
+        type: string
+      - name: label
+        label: Libellé
+        type: string
+      - name: url
+        label: Destination
+        type: string
+      - name: links
+        label: Liens groupés
+        type: object
+        list: true
+        description: Pour plusieurs liens sans libellé commun, ex. « ([UE](…) / [Canada](…)) ».
+        fields:
+          - name: label
+            type: string
+            required: true
+          - name: url
+            type: string
+            required: true
+      - name: separator
+        label: Séparateur des liens groupés
+        type: string
+        description: « / » par défaut ; « , » ou « ou » selon la phrase.
+      - name: grouped
+        label: Entre parenthèses
+        type: boolean
+      - name: note
+        label: Précision entre parenthèses
+        type: string
+      - name: description
+        label: Précision après deux-points
+        type: text
+      - name: text
+        label: Ligne entière (Markdown)
+        type: rich-text
+        options:
+          media: false
+
+  # Un membre de l'équipe : son portrait et sa biographie.
+  page-instructor:
+    type: object
+    fields:
+      - name: name
+        label: Nom
+        type: string
+        required: true
+      - name: portrait
+        label: Portrait
+        type: string
+        required: true
+        description: Un fichier publié sous /photos/ (ex. /photos/portrait-nom.jpg).
+      - name: alt
+        label: Description du portrait
+        type: string
+        required: true
+        description: Lue par les lecteurs d'écran, et affichée si l'image manque.
+      - name: credit
+        label: Crédit photo
+        type: string
+      - name: bio
+        label: Biographie
+        type: rich-text
+        required: true
+        options:
+          media: false

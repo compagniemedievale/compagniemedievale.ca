@@ -29,6 +29,8 @@ const mockedIsCalendarConfigured = vi.mocked(isCalendarConfigured);
 
 beforeEach(() => {
   vi.mocked(readHomeContent).mockResolvedValue({
+    sections: [],
+    instructors: [],
     title: 'Compagnie médiévale',
     body: 'Bienvenue au club.',
   });
@@ -41,6 +43,8 @@ beforeEach(() => {
 describe('home page', () => {
   it('renders the CMS title and Markdown without exposing raw HTML', async () => {
     vi.mocked(readHomeContent).mockResolvedValue({
+      sections: [],
+      instructors: [],
       title: 'Message du club',
       body: 'Un message **éditable**.\n\n<script>alert("no")</script>',
     });
@@ -53,6 +57,8 @@ describe('home page', () => {
 
   it('does not turn unsafe Markdown links into JavaScript URLs', async () => {
     vi.mocked(readHomeContent).mockResolvedValue({
+      sections: [],
+      instructors: [],
       title: 'Liens',
       body: '[Lien](javascript:alert%281%29)',
     });

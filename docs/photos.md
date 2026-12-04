@@ -223,7 +223,7 @@ pages) ne sont jamais touchés.
 | Fichier                     | Date       | Publication d'origine                    | Usage prévu                             |
 | --------------------------- | ---------- | ---------------------------------------- | --------------------------------------- |
 | entrainement-halle-bois.jpg | 2019-09-15 | https://www.instagram.com/p/B2csapOA9t9/ | épée longue                             |
-| rapiere-affrontement.jpg    | 2025-08-03 | https://www.instagram.com/p/DM3_o-esdno/ | rapière                                 |
+| rapiere-liaison.jpg         | 2025-08-03 | https://www.instagram.com/p/DM3_o-esdno/ | rapière                                 |
 | epee-bocle-drapeau.jpg      | 2025-07-28 | https://www.instagram.com/p/DMorHViMT50/ | épée bocle                              |
 | sources-meyer-dussack.jpg   | 2024-08-22 | https://www.instagram.com/p/C-848kHTGfo/ | sources / autres armes (Meyer, dussack) |
 | equipement-collectif.jpg    | 2022-07-10 | https://www.instagram.com/p/Cf2ExB3OPcb/ | conseils d'équipement                   |

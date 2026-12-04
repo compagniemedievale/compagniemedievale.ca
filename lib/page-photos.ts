@@ -1,6 +1,7 @@
 import { createElement, Fragment } from 'react';
 import type { ComponentProps } from 'react';
 import type { Components, ExtraProps } from 'react-markdown';
+import { MarkdownLink } from './markdown-links.ts';
 import { photoSrc } from './photos.ts';
 
 // Photos referenced from the migrated Markdown. Content addresses them as
@@ -16,7 +17,7 @@ const photosPrefix = '/photos/';
 // every image referenced in content/fr.
 const photoSizes: Record<string, { width: number; height: number }> = {
   '/photos/entrainement-halle-bois.jpg': { width: 1080, height: 720 },
-  '/photos/rapiere-affrontement.jpg': { width: 1367, height: 1367 },
+  '/photos/rapiere-liaison.jpg': { width: 1367, height: 1367 },
   '/photos/epee-bocle-drapeau.jpg': { width: 1093, height: 1367 },
   '/photos/equipement-collectif.jpg': { width: 1318, height: 1400 },
   '/photos/sources-meyer-dussack.jpg': { width: 1297, height: 1400 },
@@ -94,8 +95,10 @@ function MarkdownParagraph({ node, children }: ComponentProps<'p'> & ExtraProps)
 /**
  * Renderers for the migrated pages' Markdown. Raw HTML stays skipped
  * (`skipHtml`); the images here come from Markdown syntax, which is safe.
+ * The links keep the club's habit of opening an outside site in a new tab.
  */
 export const markdownComponents: Components = {
   img: MarkdownPhoto,
   p: MarkdownParagraph,
+  a: MarkdownLink,
 };

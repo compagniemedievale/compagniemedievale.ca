@@ -8,6 +8,7 @@ import {
 import { readHomeContent, readPageSlugs } from '../lib/content.ts';
 import { engravingSrc } from '../lib/engravings.ts';
 import { coverageProblems, navSlugs, pageHref } from '../lib/navigation.ts';
+import { markdownComponents } from '../lib/page-photos.ts';
 import { homeGallery, photoSrc } from '../lib/photos.ts';
 import { EventsSummary } from './components/events-summary.tsx';
 import { HomeShell } from './components/page-shell.tsx';
@@ -84,7 +85,9 @@ export default async function HomePage() {
         <div className="home-overview-aside">
           <section className="home-about surface-card">
             <h1>{title}</h1>
-            <Markdown skipHtml>{body}</Markdown>
+            <Markdown skipHtml components={markdownComponents}>
+              {body}
+            </Markdown>
           </section>
           <nav className="home-disciplines" aria-label="Disciplines principales">
             <h2 className="home-disciplines-heading">Trois disciplines enseignées</h2>

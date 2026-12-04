@@ -23,6 +23,8 @@ describe('home content', () => {
     await expect(readHomeContent()).resolves.toEqual({
       title: 'Bonjour le club',
       body: 'Un message **éditable**.',
+      sections: [],
+      instructors: [],
     });
     expect(readFile).toHaveBeenLastCalledWith(
       expect.stringContaining('/content/fr/home.md'),
@@ -101,6 +103,8 @@ describe('migrated pages', () => {
     await expect(readPageContent('epee-longue')).resolves.toEqual({
       title: 'Bonjour le club',
       body: 'Un message **éditable**.',
+      sections: [],
+      instructors: [],
     });
     expect(readFile).toHaveBeenLastCalledWith(
       expect.stringContaining('/content/fr/epee-longue.md'),

@@ -1,6 +1,7 @@
 ---
 title: Livres
 ---
+
 Les sources en pdf, c'est excellent. Les livres, c'est plus joli et c'est concrètement de l'équipement. Voici quelques bons éditeurs ou distributeurs.
 
 - Lulu : site d'auto-édition. On y trouve de tout, et pas que du bon. Pour s'y retrouver, [Wiktenauer a fait une liste](https://wiktenauer.com/wiki/Lulu_booklist).
