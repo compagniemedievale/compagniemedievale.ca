@@ -7,11 +7,29 @@ import {
 } from '../lib/calendar.ts';
 import { readHomeContent, readPageSlugs } from '../lib/content.ts';
 import { engravingSrc } from '../lib/engravings.ts';
-import { coverageProblems, navSlugs } from '../lib/navigation.ts';
+import { coverageProblems, navSlugs, pageHref } from '../lib/navigation.ts';
 import { homeGallery, photoSrc } from '../lib/photos.ts';
 import { HomeShell } from './components/page-shell.tsx';
 
 export const dynamic = 'force-static';
+
+const homeDisciplines = [
+  {
+    slug: 'epee-longue',
+    title: 'Épée longue',
+    source: 'Tradition allemande · Liechtenauer & Meyer (1570)',
+  },
+  {
+    slug: 'rapiere',
+    title: 'Rapière',
+    source: 'Verdadera Destreza · Gérard Thibault (1628)',
+  },
+  {
+    slug: 'epee-bocle',
+    title: 'Épée & bocle',
+    source: 'Manuscrit I.33 & tradition italienne',
+  },
+] as const;
 
 export default async function HomePage() {
   // Le menu doit couvrir exactement les pages servies : une page migrée
@@ -26,38 +44,62 @@ export default async function HomePage() {
 
   return (
     <HomeShell>
-      {calendarEnabled && (
-        <section className="calendar" aria-labelledby="calendar-heading">
-          <h2 id="calendar-heading">Calendrier des activités</h2>
-          <p className="calendar-intro">
-            Les pratiques et événements à venir, servis par le calendrier public du club.
-          </p>
-          <div className="calendar-frame">
-            <iframe
-              src={buildCalendarEmbedUrl(calendarConfig)}
-              title="Calendrier public des activités de la Compagnie médiévale"
-              loading="lazy"
-              sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-            />
-          </div>
-          <p className="calendar-link">
-            <a
-              href={buildCalendarOpenUrl(calendarConfig)}
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              Ouvrir ou s&apos;abonner dans Google&nbsp;Calendar
-            </a>
-          </p>
-        </section>
-      )}
+      <div
+        className={
+          calendarEnabled ? 'home-overview' : 'home-overview home-overview-single'
+        }
+      >
+        {calendarEnabled && (
+          <section className="calendar" aria-labelledby="calendar-heading">
+            <h2 id="calendar-heading">Calendrier des activités</h2>
+            <p className="calendar-intro">
+              Les pratiques et événements à venir, servis par le calendrier public du
+              club.
+            </p>
+            <div className="calendar-frame">
+              <iframe
+                src={buildCalendarEmbedUrl(calendarConfig)}
+                title="Calendrier public des activités de la Compagnie médiévale"
+                loading="lazy"
+                sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+              />
+            </div>
+            <p className="calendar-link">
+              <a
+                href={buildCalendarOpenUrl(calendarConfig)}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                Ouvrir ou s&apos;abonner dans Google&nbsp;Calendar
+              </a>
+            </p>
+          </section>
+        )}
+        <div className="home-overview-aside">
+          <section className="home-about surface-card">
+            <h1>{title}</h1>
+            <Markdown skipHtml>{body}</Markdown>
+          </section>
+          <nav className="home-disciplines" aria-label="Disciplines principales">
+            <h2 className="home-disciplines-heading">Trois disciplines enseignées</h2>
+            <ul>
+              {homeDisciplines.map((item) => (
+                <li key={item.slug}>
+                  <a href={pageHref(item.slug)}>
+                    <strong>{item.title}</strong>
+                    <span>{item.source}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </div>
       <div
         className="home-frieze"
         aria-hidden="true"
         style={{ backgroundImage: `url('${engravingSrc('frieze-meyer.webp')}')` }}
       />
-      <h1>{title}</h1>
-      <Markdown skipHtml>{body}</Markdown>
       <section className="gallery" aria-labelledby="gallery-heading">
         <h2 id="gallery-heading">La vie du club</h2>
         <p className="gallery-intro">

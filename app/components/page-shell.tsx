@@ -47,45 +47,44 @@ export function PageShell({
 /** Le bandeau d'ouverture de l'accueil : planche Meyer, carton opaque, actions. */
 function HomeHero() {
   return (
-    <>
-      <section className="home-hero" aria-label="Présentation du club">
-        <img
-          className="home-hero-plate"
-          src={engravingSrc('meyer-155.webp')}
-          alt={plateAlt('meyer-155.webp')}
-          width={780}
-          height={438}
-          loading="eager"
-        />
-        <div className="home-hero-inner">
-          <div className="home-hero-card">
-            <p className="home-hero-lead">
-              Arts martiaux historiques européens — épée longue, rapière, épée-bocle —
-              enseignés à Montréal depuis 1995.
-            </p>
-            <p className="home-hero-actions">
-              <a className="cta-primary" href={pageHref('politiques')}>
-                Essayer un cours
-              </a>
-              <a className="cta-ghost" href={pageHref('calendrier')}>
-                Horaires &amp; tarifs
-              </a>
-            </p>
-          </div>
+    <section className="home-hero" aria-label="Présentation du club">
+      <img
+        className="home-hero-plate"
+        src={engravingSrc('meyer-155.webp')}
+        alt={plateAlt('meyer-155.webp')}
+        width={780}
+        height={438}
+        loading="eager"
+      />
+      <div className="home-hero-inner">
+        <div className="home-hero-card">
+          <p className="home-hero-kicker">Académie d&apos;escrime ancienne · Montréal</p>
+          <p className="home-hero-lead">
+            Arts martiaux historiques européens — épée longue, rapière, épée-bocle —
+            enseignés depuis 1995.
+          </p>
+          <p className="home-hero-actions">
+            <a className="cta-primary" href={pageHref('politiques')}>
+              Essayer un cours
+            </a>
+            <a className="cta-ghost" href={pageHref('calendrier')}>
+              Horaires &amp; tarifs
+            </a>
+          </p>
+          <ul className="home-hero-meta" aria-label="Horaires et tarifs en bref">
+            <li>
+              <b>Jeu</b> 20h00 · St-Brendan
+            </li>
+            <li>
+              <b>Sam</b> 16h15 · Plateau
+            </li>
+            <li>
+              <b>150 $</b> / 12 sem.
+            </li>
+          </ul>
         </div>
-      </section>
-      <ul className="home-hero-chips" aria-label="Horaires et tarifs en bref">
-        <li>
-          <b>Jeu</b> 20h00
-        </li>
-        <li>
-          <b>Sam</b> 16h15
-        </li>
-        <li>
-          <b>150 $</b> / 12 sem.
-        </li>
-      </ul>
-    </>
+      </div>
+    </section>
   );
 }
 

@@ -48,6 +48,43 @@ describe('content page', () => {
     expect(html).not.toContain('javascript:');
   });
 
+  it('renders a two-column split layout when a page has intro plus one section', async () => {
+    vi.mocked(readPageContent).mockResolvedValue({
+      title: 'Épée longue',
+      body: 'Présentation de la discipline.\n\n## Sources\n\nJoachim Meyer.',
+    });
+
+    const html = renderToStaticMarkup(
+      await ContentPage({ params: Promise.resolve({ slug: 'epee-longue' }) }),
+    );
+
+    expect(html).toContain('class="page-split"');
+    expect(html).toContain('class="section-card page-split-aside"');
+    expect(html).toContain('<h2>Sources</h2>');
+  });
+
+  it('renders multi-section pages as a responsive card grid (2-col and 3-col)', async () => {
+    vi.mocked(readPageContent).mockResolvedValue({
+      title: 'Contact',
+      body: '## Lieu\n\nMontréal.\n\n## Courriel\n\ninfo@example.org\n\n## Réseaux\n\nInstagram.',
+    });
+
+    const threeCol = renderToStaticMarkup(
+      await ContentPage({ params: Promise.resolve({ slug: 'contact' }) }),
+    );
+    expect(threeCol).toContain('class="sections-grid sections-grid-3"');
+
+    vi.mocked(readPageContent).mockResolvedValue({
+      title: 'Horaires',
+      body: 'Intro.\n\n## Régulier\n\nJeudi.\n\n## Été\n\nParc.',
+    });
+    const twoCol = renderToStaticMarkup(
+      await ContentPage({ params: Promise.resolve({ slug: 'calendrier' }) }),
+    );
+    expect(twoCol).toContain('class="page-intro"');
+    expect(twoCol).toContain('class="sections-grid"');
+  });
+
   it('exports one static route per content file', async () => {
     vi.mocked(readPageSlugs).mockResolvedValue(['contact', 'epee-longue']);
 

@@ -5,6 +5,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import Markdown from 'react-markdown';
 import { readHomeContent, readPageContent, readPageSlugs } from '../lib/content.ts';
+import { splitMarkdownSections } from '../lib/markdown-sections.ts';
 import { markdownComponents } from '../lib/page-photos.ts';
 
 // Keep in sync with next.config.ts: the PR-preview workflow builds with
@@ -58,10 +59,15 @@ for (const slug of slugs) {
     pageHtml.includes(renderToStaticMarkup(createElement('h1', null, page.title))),
     `The exported /${slug}/ page must render its title from content/fr/${slug}.md.`,
   );
-  assert.ok(
-    pageHtml.includes(renderMarkdown(page.body)),
-    `The exported /${slug}/ page must render the Markdown managed by Pages CMS.`,
-  );
+  const { intro, sections } = splitMarkdownSections(page.body);
+  const blocks = intro ? [intro, ...sections] : sections;
+
+  for (const block of blocks) {
+    assert.ok(
+      pageHtml.includes(renderMarkdown(block)),
+      `The exported /${slug}/ page must render the Markdown managed by Pages CMS.`,
+    );
+  }
 
   // A photo named on a page must be published: a wrong filename renders a
   // broken card on the live site, which no other check would catch.
