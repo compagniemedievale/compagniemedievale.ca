@@ -61,6 +61,8 @@ describe('content page', () => {
     expect(html).toContain('class="page-split"');
     expect(html).toContain('class="section-card page-split-aside"');
     expect(html).toContain('<h2>Sources</h2>');
+    expect(html).toContain('class="course-frieze"');
+    expect(html).toContain('frieze-epee-longue.webp');
   });
 
   it('renders multi-section pages as a responsive card grid (contact 2+1 and 3-col)', async () => {

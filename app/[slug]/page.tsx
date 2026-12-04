@@ -1,7 +1,12 @@
 import type { Metadata } from 'next';
 import Markdown from 'react-markdown';
 import { readPageContent, readPageSlugs } from '../../lib/content.ts';
-import { engravingSrc, plateAlt, plateForSlug } from '../../lib/engravings.ts';
+import {
+  engravingSrc,
+  friezeForSlug,
+  plateAlt,
+  plateForSlug,
+} from '../../lib/engravings.ts';
 import {
   sectionHeadingLink,
   splitMarkdownSections,
@@ -35,6 +40,7 @@ export default async function ContentPage({ params }: PageProps) {
   const { slug } = await params;
   const { title, body } = await readPageContent(slug);
   const plate = plateForSlug(slug);
+  const frieze = friezeForSlug(slug);
   const { intro, sections } = splitMarkdownSections(body);
   const isSplit = sections.length === 1 && intro.length > 0;
   const gridClass =
@@ -138,6 +144,13 @@ export default async function ContentPage({ params }: PageProps) {
             </aside>
           )}
         </>
+      )}
+      {frieze && (
+        <div
+          className="course-frieze"
+          aria-hidden="true"
+          style={{ backgroundImage: `url('${engravingSrc(frieze)}')` }}
+        />
       )}
     </PageShell>
   );

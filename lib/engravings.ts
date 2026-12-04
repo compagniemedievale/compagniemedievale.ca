@@ -27,9 +27,25 @@ const weaponPlates: Record<string, string> = {
   'autres-armes-historiques': 'talhoffer-132.webp',
 };
 
+/**
+ * La frise basse d'une page d'arme, distincte de la planche d'ouverture
+ * (autre feuillet ou autre planche du traité correspondant à la discipline).
+ */
+const weaponFriezes: Record<string, string> = {
+  'epee-longue': 'frieze-epee-longue.webp',
+  rapiere: 'frieze-rapiere.webp',
+  'epee-bocle': 'frieze-epee-bocle.webp',
+  'autres-armes-historiques': 'frieze-autres-armes.webp',
+};
+
 /** La planche du traité qui ouvre la page, s'il y en a une. */
 export function plateForSlug(slug: string): string | undefined {
   return weaponPlates[slug];
+}
+
+/** La frise basse propre à la discipline, s'il y en a une. */
+export function friezeForSlug(slug: string): string | undefined {
+  return weaponFriezes[slug];
 }
 
 /**

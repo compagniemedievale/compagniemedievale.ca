@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { engravingSrc, plateAlt, plateForSlug } from './engravings.ts';
+import { engravingSrc, friezeForSlug, plateAlt, plateForSlug } from './engravings.ts';
 
 describe('engraving source URLs', () => {
   it('prefixes the production Pages base path', () => {
@@ -21,17 +21,24 @@ describe('engraving source URLs', () => {
 });
 
 describe('weapon page plates', () => {
-  it('gives each weapon page a distinct treatise plate', () => {
+  it('gives each weapon page a distinct treatise plate and lower frieze', () => {
     expect(plateForSlug('epee-longue')).toBe('talhoffer-025.webp');
     expect(plateForSlug('rapiere')).toBe('thibault-bolswert.webp');
     expect(plateForSlug('epee-bocle')).toBe('i33-28v.webp');
     expect(plateForSlug('autres-armes-historiques')).toBe('talhoffer-132.webp');
+
+    expect(friezeForSlug('epee-longue')).toBe('frieze-epee-longue.webp');
+    expect(friezeForSlug('rapiere')).toBe('frieze-rapiere.webp');
+    expect(friezeForSlug('epee-bocle')).toBe('frieze-epee-bocle.webp');
+    expect(friezeForSlug('autres-armes-historiques')).toBe('frieze-autres-armes.webp');
   });
 
-  it('gives no plate to pages that are not weapon pages', () => {
+  it('gives no plate or frieze to pages that are not weapon pages', () => {
     expect(plateForSlug('contact')).toBeUndefined();
     expect(plateForSlug('equipe-dinstructeurs')).toBeUndefined();
     expect(plateForSlug('')).toBeUndefined();
+    expect(friezeForSlug('contact')).toBeUndefined();
+    expect(friezeForSlug('')).toBeUndefined();
   });
 
   it('names the source treatise in every decorative alt', () => {

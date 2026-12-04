@@ -1005,6 +1005,19 @@ hr {
   background-repeat: no-repeat;
 }
 
+/* Frise basse propre à chaque page d'arme (sous le texte) : légèrement plus
+ * haute que la frise d'accueil pour laisser lire les attitudes du traité. */
+.course-frieze {
+  height: clamp(145px, 24vw, 270px);
+  margin-top: 2.25rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-card);
+  background-color: var(--stone);
+  background-size: cover;
+  background-position: center 22%;
+  background-repeat: no-repeat;
+}
+
 @media (max-width: 72rem) {
   .home-frieze {
     margin-inline: var(--gutter) !important;
