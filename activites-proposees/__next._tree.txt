@@ -1,6 +1,6 @@
-:HL["/compagniemedievale.ca/_next/static/chunks/25ac5om9eog_1.css","style"]
+:HL["/compagniemedievale.ca/_next/static/chunks/0q04rch9hrwhk.css","style"]
 :HL["/compagniemedievale.ca/_next/static/media/fraunces_latin-s.p.0ggqn9ig56u4s.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/compagniemedievale.ca/_next/static/media/inter_latin-s.p.2bn3s6zvc0dyp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"activites-proposees","s":["components","fonts"]},"h":64,"c":"$Q2"}]]
-0:{"b":"3BdMKZwLizw8FFh3ufW-P","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"pP0_l3NlnPGgUKPZrdpCL","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
