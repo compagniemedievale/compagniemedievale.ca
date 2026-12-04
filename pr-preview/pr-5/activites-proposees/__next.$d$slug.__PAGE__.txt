@@ -1,0 +1,33 @@
+1:"$Sreact.fragment"
+2:"/compagniemedievale.ca/pr-preview/pr-5/_next/static/chunks/3qfy96eoyh-ek.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+13:"ViewportBoundary"
+14:I[97367,["$2"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+17:"$Sreact.suspense"
+:HL["/compagniemedievale.ca/pr-preview/pr-5/_next/static/chunks/0fvarur-18xb2.css","style"]
+6:X
+9:X
+9:C
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"children":[["$","h1",null,{"children":"Cours & Sources"}],[["$","p","p-0",{"children":"Nous proposons sur une base régulière des cours pour tous niveaux dans les trois disciplines historiques suivantes : épée longue, rapière et épée bocle."}],"\n",["$","p","p-1",{"children":"Notre activité historique se base sur des documents vieux de plusieurs siècles qui sont rendus accessibles aujourd'hui grâce au travail acharné de nombreux passionnés tout autour du Globe. Les pages ci-dessous vous redirigeront vers les sources que nous utilisons pour chaque arme."}],"\n",["$","h2","h2-0",{"children":["$","a","a-0",{"href":"../epee-longue/","children":"Épée longue"}]}],"\n",["$","p","p-2",{"children":"La pratique de l'épée longue se concentre sur la tradition allemande de combat à l'épée sans armure des XVe et XVIe siècles, pratiquée entre autres, lors de combats judiciaires. L'enseignement s'oriente autour de deux pôles, les maîtres dans la lignée directe de Johannes Liechtenauer, et le système plus tardif de Joachim Meyer. Des ateliers ponctuels sont organisés pour des techniques utilisant l'épée pour le combat en armure ou la lutte."}],"\n",["$","h2","h2-1",{"children":["$","a","a-0",{"href":"../rapiere/","children":"Rapière"}]}],"\n",["$","p","p-3",{"children":"La tradition enseignée est celle de la Verdadera Destreza, la rapière espagnole, un système reposant sur des fondations théoriques et géométriques complexes. Les activités s'orientent principalement vers la rapière seule avec cependant une part de rapière et main gauche, en particulier dague. C'est un système principalement civil, axé sur la défense personnelle."}],"\n",["$","h2","h2-2",{"children":["$","a","a-0",{"href":"../epee-bocle/","children":"Épée bocle"}]}],"\n",["$","p","p-4",{"children":"L'enseignement d'épée bocle s'articule autour de deux traditions distantes de 200 ans : la tradition allemande du XIVe siècle telle que décrite dans le MS I.33, le plus vieux manuscrit d'escrime connu à ce jour, et la tradition italienne du XVIe siècle utilisant une épée de côté plus longue que l'épée médiévale."}],"\n",["$","h2","h2-3",{"children":["$","a","a-0",{"href":"../autres-armes-historiques/","children":"Autres armes"}]}],"\n","$Lb","\n","$Lc","\n","$Ld","\n","$Le","\n","$Lf","\n","$L10"]]}],null,"$L11"]}],"p":"$@12","v":null,"s":"$6"}}]]
+7:[["children",{"s":{"n":"slug","t":"d","k":"activites-proposees","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/compagniemedievale.ca/pr-preview/pr-5/_next/static/chunks/0fvarur-18xb2.css","precedence":"next"}],["$","script","script-0",{"src":"/compagniemedievale.ca/pr-preview/pr-5/_next/static/chunks/3qfy96eoyh-ek.js","async":true}]],["$","html",null,{"lang":"fr","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Cours & Sources"}],["$","meta","1",{"name":"description","content":"Test de publication de Pages CMS vers un site Next.js statique."}],["$","meta","2",{"name":"build-revision","content":"28f9f64467c52f7fa2d747d6b70cb278f2003e68"}]]}]}],null]}],null]}],"p":"$@18","v":null,"s":"$6"}},"a":"$@19","u":"$@1a","b":"XVpNc7Q6M-0CnGROIJuSk"}
+1b:I[97367,["$2"],"OutletBoundary"]
+b:["$","p","p-5",{"children":"Nos membres pratiquent aussi d'autres armes historiques variées, telles que la dague, le sabre militaire, la hache d'armes et bien d'autres, pour lesquelles nous pouvons ponctuellement offrir des cours ou des séances d'initiation."}]
+c:["$","h2","h2-4",{"children":"Déroulement des cours"}]
+d:["$","p","p-6",{"children":"Les cours débutants s'axent sur la pratique de nos trois disciplines historiques en alternance."}]
+e:["$","p","p-7",{"children":"Les élèves intermédiaires et avancés ont le choix des cours qu'ils veulent suivre suivant leurs préférences."}]
+f:["$","p","p-8",{"children":"Les cours sont organisés en session de trois mois démarrant au début des mois de Septembre (session d'automne), Janvier (session d'hiver) et Avril (session de printemps). Les nouveaux venus peuvent se joindre aux cours pendant les deux premières semaines de chaque session afin de couvrir les bases."}]
+10:["$","p","p-9",{"children":"La Compagnie Médiévale assure aussi des cours pendant l'été (Juillet / Août) et réserve le mois de décembre pour des ateliers spécifiques."}]
+11:["$","$L1b",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@1c"}]}]
+6:300
+1c:null
+1a:true
+6:C
+19:0
+8:"$undefined"
+5:"$undefined"
+18:"$undefined"
+12:"$undefined"
