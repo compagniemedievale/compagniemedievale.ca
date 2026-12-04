@@ -1,6 +1,6 @@
-:HL["/compagniemedievale.ca/_next/static/chunks/0wn2n3cjxs86r.css","style"]
+:HL["/compagniemedievale.ca/_next/static/chunks/3jatja6n5rvea.css","style"]
 :HL["/compagniemedievale.ca/_next/static/media/fraunces_latin-s.p.0ggqn9ig56u4s.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/compagniemedievale.ca/_next/static/media/inter_latin-s.p.2bn3s6zvc0dyp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"livres","s":["components","fonts"]},"h":64,"c":"$Q2"}]]
-0:{"b":"5Fqu7ceKpdLioDxriE8AJ","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"w9r7_LomwNJZiNKMMuc6W","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
