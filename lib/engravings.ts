@@ -22,7 +22,7 @@ export function engravingSrc(file: string): string {
 /** La planche d'ouverture d'une page d'arme, keyed par slug. */
 const weaponPlates: Record<string, string> = {
   'epee-longue': 'talhoffer-025.webp',
-  rapiere: 'ettenhard-destreza.webp',
+  rapiere: 'thibault-bolswert.webp',
   'epee-bocle': 'marozzo-bocle.webp',
   'autres-armes-historiques': 'talhoffer-132.webp',
 };
@@ -62,7 +62,7 @@ export function plateAlt(file: string): string {
   if (file.includes('marozzo') || file.includes('bocle')) {
     return 'Gravure d\u2019Opera Nova d\u2019Achille Marozzo, édition de 1568';
   }
-  if (file.includes('ettenhard')) {
+  if (file.includes('ettenhard') || file.includes('frieze-rapiere')) {
     return 'Gravure du Compendio de la verdadera destreza de Francisco Antonio de Ettenhard, 1675';
   }
 
