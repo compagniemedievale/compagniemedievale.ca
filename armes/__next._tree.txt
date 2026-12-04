@@ -1,4 +1,4 @@
 :HL["/compagniemedievale.ca/_next/static/chunks/2gv6_icw5c1ht.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"armes","s":[]},"h":96,"c":"$Q2"}]]
-0:{"b":"7D1GdgKSAQMyHHdsf0H0V","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"UfVzmiySNKYarVSXf0bwQ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
