@@ -1,22 +1,59 @@
+# The club edits its French content here. French is the source language; the
+# optional English translations (content/en/<slug>.md) are not exposed yet.
+# Entries are a plain title and a Markdown body: the club's art direction is
+# decided separately, so the CMS never carries layout or styling.
 content:
-  - name: home-fr
-    label: Accueil (français)
-    type: collection
-    path: content/fr
-    format: yaml-frontmatter
-    subfolders: false
-    operations:
-      create: false
-      rename: false
-      delete: false
-    fields:
-      - name: title
-        label: Titre
-        type: string
-        required: true
-      - name: body
-        label: Message
-        type: rich-text
-        required: true
-        options:
-          media: false
+  - name: contenu-fr
+    label: Contenu (français)
+    type: group
+    items:
+      # The home page is the entry rendered at the site root. Editors change
+      # its text but never create or delete the file.
+      - name: home-fr
+        label: Accueil (français)
+        type: file
+        path: content/fr/home.md
+        format: yaml-frontmatter
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Message
+            type: rich-text
+            required: true
+            options:
+              media: false
+      # Every other file in content/fr is one page; its filename is its URL
+      # (/<slug>/), so this collection stays conservative like Accueil:
+      # editors revise existing pages, they do not add or rename routes.
+      - name: pages-fr
+        label: Pages
+        type: collection
+        path: content/fr
+        format: yaml-frontmatter
+        subfolders: false
+        exclude: [home.md]
+        operations:
+          create: false
+          rename: false
+          delete: false
+        view:
+          fields: [title]
+          primary: title
+          sort: [title]
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Contenu
+            type: rich-text
+            required: true
+            options:
+              media: false

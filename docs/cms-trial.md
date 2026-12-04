@@ -2,7 +2,9 @@
 
 ## What is ready
 
-The test site reads `content/fr/home.md` during the Next.js build. `.pages.yml` exposes its `title` and `body` in a French home collection. Editors can change the existing file, but the trial does not let them create, rename or delete entries. There is no media library, migrated club content, custom domain, calendar or finished design.
+The site reads the Markdown in `content/fr/` during the Next.js build. `.pages.yml` exposes it in two French entries: **Accueil** for `content/fr/home.md`, rendered at the site root, and **Pages** for the rest of the folder, each file becoming its own `/<slug>/` route. Editors can change an existing page, but the trial does not let them create, rename or delete entries: in the Pages collection the filename is the URL, so adding or moving a route stays a developer change. There is no media library, custom domain or finished design.
+
+The club's public WordPress pages were migrated as unstyled, editable Markdown: about, practices and their weapon pages, schedule and fees, on-request activities, team, registration policies, equipment advice and its subpages, useful links and contact. Images are not part of the migration; the art direction is decided separately. Pages that only held a Jetpack contact form or a MailChimp signup keep the underlying details (email, phone, social links) as plain text, since a static export cannot run those forms.
 
 Saving an edit to `main` in Pages CMS creates a commit. GitHub Actions then checks types, lint, source-code formatting, unused code, tests and the static export before deploying to GitHub Pages. CMS Markdown is excluded from source-code formatting, so editors do not need to run a formatter. Content still needs a valid, non-empty title and body. If a check fails, GitHub Pages keeps the last successful deployment; the failed run is visible in Actions.
 
@@ -10,20 +12,21 @@ Saving an edit to `main` in Pages CMS creates a commit. GitHub Actions then chec
 
 1. Open <https://app.pagescms.org/> and sign in with your `SBoudrias` GitHub account. Complete the sign-in and authorization prompts yourself.
 2. Install the Pages CMS GitHub App at <https://github.com/apps/pages-cms/installations/new>. Select the **compagniemedievale organization**, not the personal `SBoudrias` account, and choose **Only select repositories → compagniemedievale.ca**. Review the permissions before accepting. A personal-account installation does not grant access to the transferred organization repository. Manage the organization installation at <https://github.com/organizations/compagniemedievale/settings/installations>. The app needs to write content commits; the public site itself needs no credentials.
-3. Return to <https://app.pagescms.org/>, search for `compagniemedievale/compagniemedievale.ca`, open it and select the **main** branch. Confirm that **Accueil (français)** lists `home.md` with the **Titre** and **Message** fields. The configuration is already committed; do not generate a replacement configuration.
+3. Return to <https://app.pagescms.org/>, search for `compagniemedievale/compagniemedievale.ca`, open it and select the **main** branch. Confirm that **Contenu (français)** shows **Accueil** with the **Titre** and **Message** fields, and **Pages** with the migrated pages, each opening on a **Titre** and a **Contenu**. The configuration is already committed; do not generate a replacement configuration.
 4. Open **Collaborators → Invite collaborator** inside that project. Invite yourself at a second email address first, then invite the club editors after the test succeeds. Email-only editors do not need GitHub accounts. The invitation must be sent by the owner; do not add these editors as GitHub repository collaborators just for this test. The official instructions are at <https://pagescms.org/docs/guides/collaborators/>.
 
 GitHub App installation, sign-in, authorization and editor invitations have not been performed by the bootstrap agent. Keep the app restricted to this repository when possible. The hosted service controls email delivery, collaboration limits and pricing; review its current terms before broader adoption.
 
 ## First edit-to-publish test
 
-1. As the owner, open **Accueil (français) → home.md** in Pages CMS on `main`.
+1. As the owner, open **Contenu (français) → Accueil** in Pages CMS on `main`.
 2. Add a recognizable short sentence to **Message**, for example `Test de publication du club réussi.`, then choose **Save**. Keep both the title and message non-empty.
 3. Confirm the content commit appears at <https://github.com/compagniemedievale/compagniemedievale.ca/commits/main/>.
 4. Open <https://github.com/compagniemedievale/compagniemedievale.ca/actions> and wait for **CI and Pages** on that commit to pass, including **Deploy and verify GitHub Pages**. A save does not publish instantly; the checks and build run first.
 5. Open <https://compagniemedievale.github.io/compagniemedievale.ca/> and confirm that the sentence appears. Reload if an older page is cached.
-6. Accept the test invitation with the exact email address that received it, and repeat a small edit as the email-only collaborator. Confirm that the editor can change the message without a GitHub account.
-7. Remove the test sentence through Pages CMS when finished, so the removal also exercises the same workflow.
+6. Open **Pages → Contact** (or any migrated page), make a small edit and save. Confirm the page appears under `/<slug>/`, for example <https://compagniemedievale.github.io/compagniemedievale.ca/contact/>.
+7. Accept the test invitation with the exact email address that received it, and repeat a small edit as the email-only collaborator. Confirm that the editor can change the message without a GitHub account.
+8. Remove the test sentence through Pages CMS when finished, so the removal also exercises the same workflow.
 
 The two-line flow is:
 

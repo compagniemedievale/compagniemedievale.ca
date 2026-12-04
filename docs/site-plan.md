@@ -44,16 +44,18 @@ Editor → hosted Pages CMS → GitHub App → commit on main
 
 The initial code stays in one package because a monorepo would add overhead without separating any useful responsibilities yet.
 
-| Path                       | Purpose                                                                                                                              |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `.pages.yml`               | A restricted French home collection; editors can edit the existing entry but cannot create, rename or delete entries in this trial.  |
-| `content/fr/home.md`       | YAML `title` and Markdown body for the hello-world page.                                                                             |
-| `lib/content.ts`           | Loads and validates the Markdown during the build. A missing or empty title/body fails the build instead of publishing a blank page. |
-| `app/page.tsx`             | Renders the validated title and Markdown. Raw HTML is skipped and unsafe link protocols are filtered by `react-markdown`.            |
-| `app/globals.css`          | Readable system type, a narrow reading column and small-screen wrapping; no design system or brand treatment.                        |
-| `next.config.ts`           | Static export, trailing slashes and `/compagniemedievale.ca` as the project Pages base path.                                         |
-| `.github/workflows/ci.yml` | Quality checks, export verification, artifact deployment and live smoke test.                                                        |
-| `docs/cms-trial.md`        | Owner setup and the editor acceptance test.                                                                                          |
+| Path                       | Purpose                                                                                                                                                                                |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.pages.yml`               | The migrated French content: an **Accueil** file entry and a restricted **Pages** collection; editors change existing pages but cannot create, rename or delete entries in this trial. |
+| `content/fr/<slug>.md`     | One page per file, YAML `title` and Markdown body. `home.md` is the site root; every other file is served at `/<slug>/`.                                                               |
+| `public/documents/`        | Public club documents the migrated pages link to, such as the participant contract.                                                                                                    |
+| `lib/content.ts`           | Loads, lists and validates the Markdown during the build. A missing or empty title/body fails the build instead of publishing a blank page.                                            |
+| `app/page.tsx`             | Renders the validated home title and Markdown. Raw HTML is skipped and unsafe link protocols are filtered by `react-markdown`.                                                         |
+| `app/[slug]/page.tsx`      | Renders and statically exports every other migrated page from its own Markdown file.                                                                                                   |
+| `app/globals.css`          | Readable system type, a narrow reading column and small-screen wrapping; no design system or brand treatment.                                                                          |
+| `next.config.ts`           | Static export, trailing slashes and `/compagniemedievale.ca` as the project Pages base path.                                                                                           |
+| `.github/workflows/ci.yml` | Quality checks, export verification, artifact deployment and live smoke test.                                                                                                          |
+| `docs/cms-trial.md`        | Owner setup and the editor acceptance test.                                                                                                                                            |
 
 The app does not call any model provider. If we add model-assisted tooling later, all model access must go through the Datadog AI gateway.
 

@@ -1,10 +1,21 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { describe, expect, it, vi } from 'vitest';
-import { parseHomeContent, readHomeContent } from './content.ts';
+import {
+  parseHomeContent,
+  parsePageContent,
+  readHomeContent,
+  readPageContent,
+  readPageSlugs,
+} from './content.ts';
 
-vi.mock('node:fs/promises', () => ({ readFile: vi.fn() }));
+vi.mock('node:fs/promises', () => ({ readFile: vi.fn(), readdir: vi.fn() }));
 
-const validContent = '---\ntitle: Bonjour le club\n---\n\nUn message **éditable**.\n';
+const validContent = `---
+title: Bonjour le club
+---
+
+Un message **éditable**.
+`;
 
 describe('home content', () => {
   it('reads the same Markdown file that Pages CMS exposes', async () => {
@@ -21,24 +32,114 @@ describe('home content', () => {
 
   it.each([
     ['missing front matter', 'Un message sans titre.'],
-    ['missing title', '---\nother: value\n---\nUn message.'],
-    ['empty title', '---\ntitle: ""\n---\nUn message.'],
-    ['blank title', '---\ntitle: "   "\n---\nUn message.'],
-    ['numeric title', '---\ntitle: 42\n---\nUn message.'],
-    ['null front matter', '---\nnull\n---\nUn message.'],
-    ['scalar front matter', '---\n42\n---\nUn message.'],
+    [
+      'missing title',
+      `---
+other: value
+---
+Un message.`,
+    ],
+    [
+      'empty title',
+      `---
+title: ""
+---
+Un message.`,
+    ],
+    [
+      'blank title',
+      `---
+title: "   "
+---
+Un message.`,
+    ],
+    [
+      'numeric title',
+      `---
+title: 42
+---
+Un message.`,
+    ],
+    [
+      'null front matter',
+      `---
+null
+---
+Un message.`,
+    ],
+    [
+      'scalar front matter',
+      `---
+42
+---
+Un message.`,
+    ],
   ])('rejects %s before publication', (_name, source) => {
     expect(() => parseHomeContent(source)).toThrow(/non-empty title/);
   });
 
   it('rejects an empty Markdown body', () => {
-    expect(() => parseHomeContent('---\ntitle: Bonjour\n---\n\n')).toThrow(
-      /non-empty Markdown body/,
-    );
+    expect(() =>
+      parseHomeContent(`---
+title: Bonjour
+---
+
+`),
+    ).toThrow(/non-empty Markdown body/);
   });
 
   it('does not hide a missing content file', async () => {
     vi.mocked(readFile).mockRejectedValue(new Error('ENOENT'));
     await expect(readHomeContent()).rejects.toThrow('ENOENT');
+  });
+});
+
+describe('migrated pages', () => {
+  it('reads one page by its slug, from the French content folder', async () => {
+    vi.mocked(readFile).mockResolvedValue(validContent);
+
+    await expect(readPageContent('epee-longue')).resolves.toEqual({
+      title: 'Bonjour le club',
+      body: 'Un message **éditable**.',
+    });
+    expect(readFile).toHaveBeenLastCalledWith(
+      expect.stringContaining('/content/fr/epee-longue.md'),
+      'utf8',
+    );
+  });
+
+  it.each(['epee longue', '../home', '', 'Épée-longue', 'Home'])(
+    'refuses the unsupported slug %j',
+    async (slug) => {
+      await expect(readPageContent(slug)).rejects.toThrow(/Unsupported content slug/);
+      expect(readFile).not.toHaveBeenCalled();
+    },
+  );
+
+  it('names the offending file when a migrated page is invalid', () => {
+    expect(() => parsePageContent('Pas de titre.', 'calendrier')).toThrow(
+      /content\/fr\/calendrier.md must have a non-empty title/,
+    );
+    expect(() =>
+      parsePageContent(
+        `---
+title: Calendrier
+---
+`,
+        'calendrier',
+      ),
+    ).toThrow(/content\/fr\/calendrier.md must have a non-empty Markdown body/);
+  });
+
+  it('lists every routed page, sorted, without the home entry', async () => {
+    vi.mocked(readdir).mockResolvedValue([
+      'rapiere.md',
+      'home.md',
+      'epee-longue.md',
+      'notes.txt',
+    ] as unknown as Awaited<ReturnType<typeof readdir>>);
+
+    await expect(readPageSlugs()).resolves.toEqual(['epee-longue', 'rapiere']);
+    expect(readdir).toHaveBeenLastCalledWith(expect.stringContaining('/content/fr'));
   });
 });
