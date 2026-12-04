@@ -34,7 +34,9 @@ export default async function ContentPage({ params }: PageProps) {
   const { intro, sections } = splitMarkdownSections(body);
   const isSplit = sections.length === 1 && intro.length > 0;
   const gridClass =
-    sections.length === 3 ? 'sections-grid sections-grid-3' : 'sections-grid';
+    sections.length === 3 && slug !== 'contact'
+      ? 'sections-grid sections-grid-3'
+      : 'sections-grid';
 
   return (
     <PageShell current={slug}>
@@ -78,7 +80,7 @@ export default async function ContentPage({ params }: PageProps) {
             <div className={gridClass}>
               {sections.map((section) =>
                 slug === 'contact' && section.startsWith('## Nous suivre') ? (
-                  <article key={section} className="section-card">
+                  <article key={section} className="section-card section-card-wide">
                     <h2>Nous suivre</h2>
                     <SocialLinks
                       links={socialChannels}

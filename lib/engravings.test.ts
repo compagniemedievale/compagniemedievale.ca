@@ -11,8 +11,8 @@ describe('engraving source URLs', () => {
   it('prefixes the PR-preview base path when the build overrides it', () => {
     process.env.NEXT_PUBLIC_BASE_PATH = '/compagniemedievale.ca/pr-preview/pr-12';
     try {
-      expect(engravingSrc('frieze-meyer.webp')).toBe(
-        '/compagniemedievale.ca/pr-preview/pr-12/engravings/frieze-meyer.webp',
+      expect(engravingSrc('frieze-talhoffer.webp')).toBe(
+        '/compagniemedievale.ca/pr-preview/pr-12/engravings/frieze-talhoffer.webp',
       );
     } finally {
       delete process.env.NEXT_PUBLIC_BASE_PATH;
@@ -21,10 +21,11 @@ describe('engraving source URLs', () => {
 });
 
 describe('weapon page plates', () => {
-  it('gives each weapon page a treatise plate', () => {
-    expect(plateForSlug('epee-longue')).toBe('meyer-155.webp');
+  it('gives each weapon page a distinct treatise plate', () => {
+    expect(plateForSlug('epee-longue')).toBe('talhoffer-025.webp');
     expect(plateForSlug('rapiere')).toBe('thibault-bolswert.webp');
-    expect(plateForSlug('epee-bocle')).toBe('thibault-circle.webp');
+    expect(plateForSlug('epee-bocle')).toBe('i33-28v.webp');
+    expect(plateForSlug('autres-armes-historiques')).toBe('talhoffer-132.webp');
   });
 
   it('gives no plate to pages that are not weapon pages', () => {
@@ -35,7 +36,10 @@ describe('weapon page plates', () => {
 
   it('names the source treatise in every decorative alt', () => {
     expect(plateAlt('meyer-155.webp')).toContain('Meyer');
-    expect(plateAlt('frieze-meyer.webp')).toContain('Meyer');
+    expect(plateAlt('frieze-talhoffer.webp')).toContain('Talhoffer');
+    expect(plateAlt('talhoffer-025.webp')).toContain('Talhoffer');
+    expect(plateAlt('talhoffer-132.webp')).toContain('Talhoffer');
+    expect(plateAlt('i33-28v.webp')).toContain('I.33');
     expect(plateAlt('thibault-bolswert.webp')).toContain('Thibault');
     expect(plateAlt('frieze-thibault.webp')).toContain('Thibault');
   });

@@ -99,8 +99,9 @@ export function SiteFooter({ current }: { current: string }) {
           auteurs d&apos;origine.
         </p>
         <p className="footer-plate-credit">
-          Gravures : Joachim Meyer, <i>Gründtliche Beschreibung der Kunst des Fechtens</i>{' '}
-          (1570) ; Gérard Thibault, <i>Académie de l&apos;épée</i> (1628), domaine public.
+          Planches (domaine public) : Ms. I.33 (v. 1320) ; Hans Talhoffer,{' '}
+          <i>Fechtbuch</i> (1467) ; Joachim Meyer (1570) ; Gérard Thibault,{' '}
+          <i>Académie de l&apos;épée</i> (1628).
         </p>
       </div>
     </footer>

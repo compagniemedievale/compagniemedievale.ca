@@ -63,20 +63,30 @@ describe('content page', () => {
     expect(html).toContain('<h2>Sources</h2>');
   });
 
-  it('renders multi-section pages as a responsive card grid (2-col and 3-col)', async () => {
+  it('renders multi-section pages as a responsive card grid (contact 2+1 and 3-col)', async () => {
     vi.mocked(readPageContent).mockResolvedValue({
       title: 'Contact',
       body: '## Lieu\n\nMontréal.\n\n## Courriel\n\ninfo@example.org\n\n## Nous suivre\n\nInstagram.',
     });
 
-    const threeCol = renderToStaticMarkup(
+    const contact = renderToStaticMarkup(
       await ContentPage({ params: Promise.resolve({ slug: 'contact' }) }),
     );
+    expect(contact).toContain('class="sections-grid"');
+    expect(contact).toContain('class="section-card section-card-wide"');
+    expect(contact).toContain('class="social-list"');
+    expect(contact).toContain('Facebook – Page principale');
+    expect(contact).toContain('Facebook – Groupe de discussion');
+    expect(contact).toContain('https://discord.com/invite/xwrMmtBe');
+
+    vi.mocked(readPageContent).mockResolvedValue({
+      title: 'Liens',
+      body: '## Sources\n\nA.\n\n## YouTube\n\nB.\n\n## Blogs\n\nC.',
+    });
+    const threeCol = renderToStaticMarkup(
+      await ContentPage({ params: Promise.resolve({ slug: 'liens-utiles' }) }),
+    );
     expect(threeCol).toContain('class="sections-grid sections-grid-3"');
-    expect(threeCol).toContain('class="social-list"');
-    expect(threeCol).toContain('Facebook – Page principale');
-    expect(threeCol).toContain('Facebook – Groupe de discussion');
-    expect(threeCol).toContain('https://discord.com/invite/xwrMmtBe');
 
     vi.mocked(readPageContent).mockResolvedValue({
       title: 'Horaires',

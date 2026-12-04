@@ -98,7 +98,7 @@ export default async function HomePage() {
       <div
         className="home-frieze"
         aria-hidden="true"
-        style={{ backgroundImage: `url('${engravingSrc('frieze-meyer.webp')}')` }}
+        style={{ backgroundImage: `url('${engravingSrc('frieze-talhoffer.webp')}')` }}
       />
       <section className="gallery" aria-labelledby="gallery-heading">
         <h2 id="gallery-heading">La vie du club</h2>

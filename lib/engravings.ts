@@ -1,8 +1,8 @@
-// Les planches de traités (Meyer 1570, Thibault 1628) traitées en gravures
-// blanches sur encre — voir public/engravings/ et la direction artistique
-// Option D. Elles servent les ouvertures des pages d'armes et les frises de
-// séparation ; le texte ne s'y pose jamais directement, seulement dans des
-// cartons opaques.
+// Les planches de traités historiques (Ms. I.33 v. 1320, Talhoffer 1467,
+// Meyer 1570, Thibault 1628) en couleurs d'origine, recadrées sur les
+// escrimeurs — voir public/engravings/ et la direction Option D. Chaque
+// emplacement du site porte une planche distincte ; le texte ne se pose
+// jamais directement sur une gravure, seulement dans un carton opaque.
 
 // Base path des GitHub Pages, en phase avec next.config.ts, lib/photos.ts et
 // lib/navigation.ts. Lue à l'appel pour que les builds d'aperçu de PR voient
@@ -21,9 +21,10 @@ export function engravingSrc(file: string): string {
 
 /** La planche d'ouverture d'une page d'arme, keyed par slug. */
 const weaponPlates: Record<string, string> = {
-  'epee-longue': 'meyer-155.webp',
+  'epee-longue': 'talhoffer-025.webp',
   rapiere: 'thibault-bolswert.webp',
-  'epee-bocle': 'thibault-circle.webp',
+  'epee-bocle': 'i33-28v.webp',
+  'autres-armes-historiques': 'talhoffer-132.webp',
 };
 
 /** La planche du traité qui ouvre la page, s'il y en a une. */
@@ -39,6 +40,12 @@ export function plateAlt(file: string): string {
   if (file.includes('meyer')) {
     return 'Gravure du traité d\u2019escrime de Joachim Meyer, 1570';
   }
+  if (file.includes('talhoffer')) {
+    return 'Planche du Fechtbuch de Hans Talhoffer, 1467';
+  }
+  if (file.includes('i33')) {
+    return 'Enluminure du manuscrit d\u2019épée et bocle Ms. I.33, vers 1320';
+  }
 
-  return 'Gravure du cercle de Gérard Thibault, Académie de l\u2019épée, 1628';
+  return 'Gravure de l\u2019Académie de l\u2019épée de Gérard Thibault, 1628';
 }

@@ -586,7 +586,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 35%;
+  object-position: 50% 18%;
 }
 
 .page-header-plate h1 {
@@ -916,18 +916,18 @@ hr {
   font-size: 0.9375rem;
 }
 
-/* La frise de l'accueil : Meyer 1570 en couleurs d'origine, recadrée sur les
- * escrimeurs — pleine largeur du conteneur desktop, proportions intactes. */
+/* La frise de l'accueil : Hans Talhoffer (1467, fol. 23) en couleurs
+ * d'origine, recadrée sur la liaison des lames — proportions intactes. */
 .home-frieze {
-  height: clamp(96px, 16vw, 160px);
+  height: clamp(115px, 18vw, 195px);
   margin-block: 2rem;
   padding-inline: 0 !important;
   max-width: calc(var(--content-width) - 2 * var(--gutter)) !important;
   border-radius: var(--radius);
   border: 1px solid var(--line-card);
-  background-color: var(--ink);
+  background-color: var(--stone);
   background-size: cover;
-  background-position: center;
+  background-position: center 35%;
   background-repeat: no-repeat;
 }
 
@@ -966,15 +966,14 @@ video {
   text-underline-offset: 0.2em;
 }
 
-/* Frise de pied de page : Thibault 1628 en couleurs d'origine, proportions
- * intactes et hauteur contenue. */
+/* Frise de pied de page : Thibault 1628 (Tabula XX) en couleurs d'origine,
+ * recadrée sur les duellistes et le Circulus — sans filet rouge au-dessus. */
 .frieze {
-  height: clamp(84px, 11vw, 136px);
+  height: clamp(145px, 19vw, 240px);
   background-color: var(--ink);
   background-size: cover;
-  background-position: center 14%;
+  background-position: center 15%;
   background-repeat: no-repeat;
-  border-block-start: 2px solid var(--terra);
   border-block-end: 1px solid #2a2926;
 }
 
@@ -1267,6 +1266,12 @@ video {
     --gutter: 2rem;
   }
 
+  .section-card-wide .social-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+
   .site-brand {
     gap: 0.6875rem;
   }
@@ -1313,10 +1318,13 @@ video {
     gap: 1.25rem;
   }
 
-  /* Sur les pages à exactement 5 sections (ex. Cours & Sources : 4 armes +
-   * Déroulement des cours), la 5e carte s'étale proprement sur 2 colonnes. */
+  .section-card-wide,
   .sections-grid:has(> :nth-child(5):last-child) > :last-child {
     grid-column: 1 / -1;
+  }
+
+  .section-card-wide .social-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
