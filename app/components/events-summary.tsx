@@ -1,5 +1,5 @@
 import { upcomingEvents } from '../../lib/events.ts';
-import { readLayoutMetadata } from '../../lib/layout-metadata.ts';
+import { readHomeTexts } from '../../lib/home-content.ts';
 import { fallbackLinks } from '../../lib/ui-links.ts';
 import { uiStrings } from '../../lib/ui-strings.ts';
 import { InlineMarkdown } from './markdown-body.tsx';
@@ -77,7 +77,7 @@ function FallbackRow() {
  * ou le repli du club quand il n'y a rien à montrer. */
 export function EventsSummary() {
   const upcoming = upcomingEvents();
-  const { sections } = readLayoutMetadata().home;
+  const { sections } = readHomeTexts();
 
   return (
     <section className="upcoming" aria-labelledby="upcoming-heading">

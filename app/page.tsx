@@ -8,6 +8,7 @@ import {
 import { readHomeContent, readPageSlugs } from '../lib/content.ts';
 import { homeDisciplines } from '../lib/disciplines.ts';
 import { engravingSrc } from '../lib/engravings.ts';
+import { readHomeTexts } from '../lib/home-content.ts';
 import { layoutLinkProblems, readLayoutMetadata } from '../lib/layout-metadata.ts';
 import { coverageProblems, navSlugs, pageHref } from '../lib/navigation.ts';
 import { markdownComponents } from '../lib/page-photos.ts';
@@ -35,7 +36,7 @@ export default async function HomePage() {
   }
 
   const { title, body } = await readHomeContent();
-  const { sections } = readLayoutMetadata().home;
+  const { sections } = readHomeTexts();
   const calendarEnabled = isCalendarConfigured(calendarConfig);
 
   return (

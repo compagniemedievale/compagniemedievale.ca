@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { practiceSummaries } from '../../lib/club-schedule.ts';
 import { engravingSrc, plateAlt } from '../../lib/engravings.ts';
-import { readLayoutMetadata } from '../../lib/layout-metadata.ts';
+import { readHomeTexts } from '../../lib/home-content.ts';
 import { pageHref } from '../../lib/navigation.ts';
 import { venueMapsTitle } from '../../lib/ui-links.ts';
 import { uiStrings } from '../../lib/ui-strings.ts';
@@ -51,7 +51,7 @@ export function PageShell({
 // viennent de content/layout.yml (home.hero), les horaires de club.yml.
 /** Le bandeau d'ouverture de l'accueil : planche Meyer, carton opaque, actions. */
 function HomeHero() {
-  const { hero } = readLayoutMetadata().home;
+  const { hero } = readHomeTexts();
 
   return (
     <section className="home-hero" aria-label={uiStrings.homeHero}>

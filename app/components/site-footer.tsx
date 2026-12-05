@@ -116,24 +116,7 @@ export function SiteFooter({ current }: { current: string }) {
       </div>
       <div className="footer-bottom">
         <p className="footer-note">{footer.note}</p>
-        <p className="footer-plate-credit">
-          {footer.platePrefix}{' '}
-          {footer.plates.map((plate, index) => (
-            <span key={plate.author}>
-              {index > 0 && ' ; '}
-              {plate.author}
-              {plate.work !== undefined && (
-                <>
-                  {', '}
-                  <i>{plate.work}</i>
-                </>
-              )}
-              {' ('}
-              {plate.year})
-            </span>
-          ))}
-          .
-        </p>
+        <p className="footer-plate-credit">{footer.plateCredit}</p>
       </div>
     </footer>
   );

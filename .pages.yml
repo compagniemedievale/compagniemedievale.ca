@@ -83,6 +83,12 @@ content:
             required: true
             options:
               media: false
+          - name: home
+            component: layout-home
+            label: Carton et sections
+            description: >-
+              Les textes propres à l'accueil : le carton d'ouverture et les
+              intertitres de ses sections.
 
       # L'horaire des sessions du club — dates, créneaux et lieux — qui
       # nourrissent le pied de page, l'accueil, la page Contact et la page
@@ -143,9 +149,6 @@ content:
           - name: footer
             component: layout-footer
             label: Pied de page
-          - name: home
-            component: layout-home
-            label: Accueil
 
   # ── 2. Cours & disciplines ─────────────────────────────────────────────────
   # Miroir du premier groupe du menu (lib/navigation.ts) : vue d'ensemble des
@@ -1061,31 +1064,11 @@ components:
         description: Droits et sources anciennes, ex. « © Compagnie Médiévale · … ».
         options:
           media: false
-      - name: platePrefix
-        label: Ce qui précède les planches
+      - name: plateCredit
+        label: Crédit des planches
         type: string
         required: true
-        description: 'Ex. « Planches (domaine public) : ».'
-      - name: plates
-        component: layout-plate
-        label: Planches gravées
-        list: true
-
-  # Une planche gravée du bas de page : son auteur, son œuvre (en italique,
-  # facultative — Meyer n'en cite pas), son année.
-  layout-plate:
-    type: object
-    fields:
-      - name: author
-        label: Auteur
-        type: string
-        required: true
-      - name: work
-        label: Œuvre
-        type: string
-        description: En italique ; laissez vide si l'auteur n'en cite pas.
-      - name: year
-        label: Année
-        type: string
-        required: true
-        description: 'Ex. : 1467, ou « 1536 / 1568 » pour les éditions combinées.'
+        description: >-
+          Une seule ligne — ex. « Planches gravées issues de traités d'escrime
+          anciens, domaine public ». Les sources de chaque planche restent
+          documentées dans le code du site.

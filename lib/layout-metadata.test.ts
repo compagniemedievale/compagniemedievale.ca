@@ -14,35 +14,6 @@ function aLink(slug = './contact', label = 'Contact'): LayoutLink {
   return { slug, label };
 }
 
-function aPlate(overrides: Record<string, string> = {}): Record<string, string> {
-  return { author: 'Hans Talhoffer', work: 'Fechtbuch', year: '1467', ...overrides };
-}
-
-/** Le carton de l'accueil, avec ses deux actions fermées. */
-function aHero(overrides: Record<string, unknown> = {}): Record<string, unknown> {
-  return {
-    kicker: 'Académie d’escrime ancienne · Montréal',
-    lead: 'Arts martiaux historiques européens.',
-    feeAmount: '150 $',
-    feeUnit: '/ 12 sem.',
-    essai: { action: 'essai-cours', label: 'Essayer un cours' },
-    tarifs: { action: 'horaires-tarifs', label: 'Horaires & tarifs' },
-    ...overrides,
-  };
-}
-
-/** Les intertitres et textes d'accompagnement de l'accueil. */
-function aHomeSections(overrides: Record<string, unknown> = {}): Record<string, unknown> {
-  return {
-    upcomingTitle: 'Prochaines activités',
-    disciplinesTitle: 'Trois disciplines enseignées',
-    calendarIntro: 'Les pratiques à venir.',
-    galleryTitle: 'La vie du club',
-    galleryIntro: 'Photographies publiées sur [son compte Instagram].',
-    ...overrides,
-  };
-}
-
 function aLayout(overrides: Record<string, unknown> = {}): Record<string, unknown> {
   return {
     header: {
@@ -54,12 +25,7 @@ function aLayout(overrides: Record<string, unknown> = {}): Record<string, unknow
       identity: 'Montréal · Depuis 1995',
       tagline: 'Une phrase de présentation.',
       note: '© Compagnie Médiévale.',
-      platePrefix: 'Planches (domaine public) :',
-      plates: [aPlate()],
-    },
-    home: {
-      hero: aHero(),
-      sections: aHomeSections(),
+      plateCredit: 'Planches gravées issues de traités d’escrime anciens, domaine public',
     },
     ...overrides,
   };
@@ -77,77 +43,10 @@ describe('parseLayoutMetadata', () => {
       { slug: 'contact', label: 'Contact' },
       { slug: 'calendrier', label: 'Horaires' },
     ]);
-    // L'adresse stockée ressemble à une adresse ; le rendu reçoit le segment.
-    expect(layout.header.links[0]?.slug).toBe('contact');
     expect(layout.footer.identity).toBe('Montréal · Depuis 1995');
-    expect(layout.footer.plates[0]).toEqual({
-      author: 'Hans Talhoffer',
-      work: 'Fechtbuch',
-      year: '1467',
-    });
-  });
-
-  it('reads the home hero and its sections, resolving the closed actions', () => {
-    const layout = parseLayoutMetadata(validSource());
-
-    expect(layout.home.hero).toEqual({
-      kicker: 'Académie d’escrime ancienne · Montréal',
-      lead: 'Arts martiaux historiques européens.',
-      feeAmount: '150 $',
-      feeUnit: '/ 12 sem.',
-      primary: { slug: 'politiques', label: 'Essayer un cours' },
-      secondary: { slug: 'calendrier', label: 'Horaires & tarifs' },
-    });
-    expect(layout.home.sections.disciplinesTitle).toBe('Trois disciplines enseignées');
-    expect(layout.home.sections.upcomingTitle).toBe('Prochaines activités');
-  });
-
-  it('rejects a hero action outside the closed choices', () => {
-    const layout = aLayout();
-    (layout.home as { hero: Record<string, unknown> }).hero = aHero({
-      essai: { action: 'nous-joindre', label: 'Écrire' },
-    });
-
-    expect(() => parseLayoutMetadata(sourceOf(layout))).toThrow(
-      'needs home.hero.essai-cours.action to be one of: essai-cours, horaires-tarifs.',
+    expect(layout.footer.plateCredit).toBe(
+      'Planches gravées issues de traités d’escrime anciens, domaine public',
     );
-  });
-
-  it('rejects an empty home text and a missing home block', () => {
-    const quiet = aLayout();
-    (quiet.home as { sections: Record<string, unknown> }).sections = aHomeSections({
-      galleryTitle: '  ',
-    });
-    expect(() => parseLayoutMetadata(sourceOf(quiet))).toThrow(
-      'needs a non-empty home.sections.galleryTitle.',
-    );
-
-    const missing = aLayout();
-    delete missing.home;
-    expect(() => parseLayoutMetadata(sourceOf(missing))).toThrow(
-      'must describe home as named fields (a mapping).',
-    );
-  });
-
-  it('accepts a plate without a work title, as the club prints Meyer', () => {
-    const layout = parseLayoutMetadata(
-      sourceOf(
-        aLayout({
-          footer: {
-            identity: 'Montréal · Depuis 1995',
-            tagline: 'Une phrase.',
-            note: '©.',
-            platePrefix: 'Planches :',
-            plates: [aPlate({ work: '' }), aPlate({ author: 'Joachim Meyer', work: '' })],
-          },
-        }),
-      ),
-    );
-
-    expect(layout.footer.plates.map((plate) => plate.work)).toEqual([
-      undefined,
-      undefined,
-    ]);
   });
 
   it('rejects a source that is not a mapping', () => {
@@ -166,7 +65,7 @@ describe('parseLayoutMetadata', () => {
     ).toThrow('must describe footer as named fields (a mapping).');
   });
 
-  it('rejects empty texts and links and plates', () => {
+  it('rejects empty texts, links and the plate credit', () => {
     const noName = aLayout();
     (noName.header as Record<string, unknown>).name = '';
     expect(() => parseLayoutMetadata(sourceOf(noName))).toThrow(
@@ -179,10 +78,10 @@ describe('parseLayoutMetadata', () => {
       'needs at least one link in header.links.',
     );
 
-    const noPlates = aLayout();
-    (noPlates.footer as Record<string, unknown>).plates = [];
-    expect(() => parseLayoutMetadata(sourceOf(noPlates))).toThrow(
-      'needs at least one plate in footer.plates.',
+    const noCredit = aLayout();
+    (noCredit.footer as Record<string, unknown>).plateCredit = '  ';
+    expect(() => parseLayoutMetadata(sourceOf(noCredit))).toThrow(
+      'needs a non-empty footer.plateCredit.',
     );
 
     const emptyTagline = aLayout();
@@ -229,31 +128,19 @@ describe('parseLayoutMetadata', () => {
     expect(parseLayoutMetadata(sourceOf(layout)).header.links[0]?.slug).toBe('');
   });
 
-  it('rejects a link, a plate or a footer entry that is not a mapping', () => {
+  it('rejects a link or a footer entry that is not a mapping', () => {
     const layout = aLayout();
     (layout.header as { links: unknown[] }).links = ['un texte'];
     expect(() => parseLayoutMetadata(sourceOf(layout))).toThrow(
       'must describe header.links[0] as named fields (a mapping).',
     );
-
-    const plates = aLayout();
-    (plates.footer as { plates: unknown[] }).plates = ['just a string'];
-    expect(() => parseLayoutMetadata(sourceOf(plates))).toThrow(
-      'must describe footer.plates[0] as named fields (a mapping).',
-    );
   });
 
-  it('rejects links or plates that are not lists', () => {
+  it('rejects links that are not a list', () => {
     const links = aLayout();
     (links.header as Record<string, unknown>).links = 'un texte';
     expect(() => parseLayoutMetadata(sourceOf(links))).toThrow(
       'must describe header.links as a list of entries.',
-    );
-
-    const plates = aLayout();
-    (plates.footer as Record<string, unknown>).plates = { talhoffer: aPlate() };
-    expect(() => parseLayoutMetadata(sourceOf(plates))).toThrow(
-      'must describe footer.plates as a list of entries.',
     );
   });
 
@@ -261,9 +148,7 @@ describe('parseLayoutMetadata', () => {
     const layout = readLayoutMetadata();
 
     expect(layout.header.name).toBe('La Compagnie Médiévale');
-    expect(layout.footer.plates.map((plate) => plate.author)).toContain(
-      'Francisco Antonio de Ettenhard',
-    );
+    expect(layout.footer.plateCredit).toContain('domaine public');
     expect(readLayoutMetadata()).toBe(layout);
   });
 });
