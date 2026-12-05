@@ -219,6 +219,18 @@ instructors:
 });
 
 describe('a page with no structure', () => {
+  it('describes a portrait without an alt by the instructor name', () => {
+    const page = parse(`title: Équipe
+instructors:
+  - name: Philippe
+    portrait: /photos/portrait-philippe-mandeville-gauthier.jpg
+    bio: Il enseigne l'épée longue.`);
+
+    // Le champ n'est plus demandé à l'éditeur : le nom du membre décrit
+    // l'image, plutôt qu'un alt vide que liraient les lecteurs d'écran.
+    expect(page.instructors[0]?.alt).toBe('Philippe');
+  });
+
   it('keeps a Markdown body only when it has one', () => {
     expect(parse('title: Accueil', 'Bonjour.').body).toBe('Bonjour.');
     expect(parse('title: Accueil').sections).toEqual([]);

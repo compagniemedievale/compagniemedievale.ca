@@ -36,10 +36,14 @@ sans lui, la carte n'a pas de légende (les portraits, déjà nommés par leur
 titre de section). L'éditeur peut donc déplacer ou retirer une photo sans
 toucher au code, et ne renseigne que le chemin et la légende.
 
-Une photo doit exister dans `public/photos/` et figurer dans la table des
-dimensions de `lib/page-photos.ts` : deux tests le vérifient (le rendu, et le
-fait que chaque image appelée depuis `content/fr/` ait sa taille), et
+Une photo doit exister dans `public/photos/` : un test le vérifie (chaque image
+appelée depuis `content/fr/` ou par un portrait a son fichier), et
 `tools/verify-export.ts` refuse un build dont la photo n'est pas publiée.
+
+Les dimensions intrinsèques ne sont plus une table écrite à la main : elles sont
+lues dans l'en-tête du fichier (`lib/photo-size.ts`) au moment du rendu. Une
+photo téléversée depuis Pages CMS arrive donc avec sa place réservée, sans que
+personne ait touché au code.
 
 ### Pages de discipline — `/epee-longue/`, `/rapiere/`, `/epee-bocle/`
 

@@ -87,7 +87,11 @@ filtered by `react-markdown`.
 `.pages.yml` exposes the content as **Accueil (français)** (the single `home.md`) and a
 **Pages** collection over the rest of `content/fr`. Both are conservative: editors
 revise existing pages, they cannot create, rename or delete files, so the CMS never adds
-a route by accident. No media library.
+a route by accident. It also configures a **media library** over `public/photos/`: an
+instructor's `portrait` is an `image` field, so an editor uploads the file from the form
+and the public path is written into the front matter. Uploads land in
+`public/photos/portraits/`, and `tools/photo-normalize.ts` brings them into the club's
+photo pipeline (≤ 1400 px, no EXIF, progressive) during the build.
 
 `content/**` is excluded from oxfmt, so a CMS save cannot fail CI because of its line
 wrapping or front matter style. Content still passes validation and the export check.

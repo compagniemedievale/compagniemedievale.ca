@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build --turbopack && node tools/verify-export.ts",
+    "build": "next build --turbopack && node tools/photo-normalize.ts && node tools/verify-export.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "yarn typecheck && oxlint . --type-aware && oxfmt . --check",
     "format": "oxfmt .",
@@ -35,6 +35,7 @@
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
+    "sharp": "^0.35.5",
     "typescript": "7.0.2",
     "vite": "8.4.0",
     "vitest": "5.1.2"

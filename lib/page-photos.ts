@@ -2,33 +2,13 @@ import { createElement, Fragment } from 'react';
 import type { ComponentProps } from 'react';
 import type { Components, ExtraProps } from 'react-markdown';
 import { MarkdownLink } from './markdown-links.ts';
+import { publishedPhotoSize } from './photo-size.ts';
 import { photoSrc } from './photos.ts';
 
 // Photos referenced from the migrated Markdown. Content addresses them as
 // /photos/<file>.jpg — the same line works on the production site and on a PR
 // preview, because the served URL carries the build base path (photoSrc).
 const photosPrefix = '/photos/';
-
-// Intrinsic dimensions of the photos the pages use, keyed by the path written
-// in the Markdown. The club's files are at most 1400 px and the CSS scales them
-// to the reading column, but the attributes let the browser reserve the space
-// before the image loads: the page does not jump as it paints. Placement and
-// sizes are kept in step with docs/photo-placement.md by a test that checks
-// every image referenced in content/fr.
-const photoSizes: Record<string, { width: number; height: number }> = {
-  '/photos/entrainement-halle-bois.jpg': { width: 1080, height: 720 },
-  '/photos/rapiere-liaison.jpg': { width: 1367, height: 1367 },
-  '/photos/epee-bocle-drapeau.jpg': { width: 1093, height: 1367 },
-  '/photos/equipement-collectif.jpg': { width: 1318, height: 1400 },
-  '/photos/sources-meyer-dussack.jpg': { width: 1297, height: 1400 },
-  '/photos/portrait-philippe-mandeville-gauthier.jpg': { width: 1399, height: 1400 },
-  '/photos/portrait-jerome-vigeant.jpg': { width: 1400, height: 1400 },
-  '/photos/portrait-jordi-creus-arnau.jpg': { width: 1400, height: 1400 },
-  '/photos/portrait-jeremi-cyr.jpg': { width: 1400, height: 1400 },
-  '/photos/portrait-david-mene.jpg': { width: 512, height: 640 },
-  '/photos/portrait-manuel-mineau.jpg': { width: 1400, height: 1400 },
-  '/photos/portrait-katelyn-pringarbe.jpg': { width: 1400, height: 1400 },
-};
 
 /**
  * Served URL of an image written in a page's Markdown. A club photo gets the
@@ -50,15 +30,23 @@ function resolvePhotoSrc(src: string): string {
  * page gallery. The Markdown title carries the caption; a photo without one
  * (an instructor portrait, named by its own heading) is a .gallery-portrait:
  * the same card, sized for a face rather than a scene.
+ *
+ * A portrait is recognised by its address: the club's published portraits are
+ * /photos/portrait-<name>.jpg, and one uploaded through Pages CMS lands in the
+ * /photos/portraits/ folder. Both get the face-sized card; a photo the editor
+ * names otherwise reads as a scene, with no caption to explain it.
  */
-const portraitPrefix = '/photos/portrait-';
+const portraitPrefixes = ['/photos/portrait-', '/photos/portraits/'];
 
 function MarkdownPhoto({ src, alt = '', title }: ComponentProps<'img'> & ExtraProps) {
   // React types an image source as string | Blob; a Markdown image is always a
   // URL, so anything else is treated as absent rather than indexed.
   const source = typeof src === 'string' ? src : '';
-  const size = photoSizes[source];
-  const isPortrait = source.startsWith(portraitPrefix);
+  // Les dimensions sont lues dans le fichier publié : une photo téléversée
+  // depuis Pages CMS arrive sans que personne n'ait mis à jour de table, et la
+  // page doit réserver sa place quand même.
+  const size = publishedPhotoSize(source);
+  const isPortrait = portraitPrefixes.some((prefix) => source.startsWith(prefix));
 
   return createElement(
     'figure',

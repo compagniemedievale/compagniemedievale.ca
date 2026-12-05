@@ -10,6 +10,27 @@
 #
 # The reusable field groups live under `components:` and are pulled in with
 # `component:` instead of `type:`.
+#
+# `media:` est la bibliothèque d'images : elle donne aux champs `image` (et aux
+# images du texte riche) le bouton « Téléverser » et le sélecteur. Un envoi
+# atterrit dans `input`, un dossier du dépôt, et le chemin écrit dans le contenu
+# est `output`. La bibliothèque couvre les photos du club, donc l'éditeur voit
+# ce qui est publié et réutilise une photo existante ; les portraits neufs se
+# déposent dans public/photos/portraits/ (voir le champ `portrait`), un
+# sous-dossier que le rafraîchissement Instagram ne touche jamais — c'est ce qui
+# distingue un portrait téléversé des photos qu'il gère lui-même.
+media:
+  - name: photos
+    label: Photos du club
+    input: public/photos
+    output: /photos
+    # Le site ne sert que des JPEG, et tools/photo-normalize.ts les ramène à la
+    # chaîne du club (≤ 1400 px, EXIF retirés, progressif) pendant le build.
+    extensions: [jpg, jpeg]
+    # Un nom de fichier sûr : « Portrait Jérôme (2).JPG » arrive sous un nom
+    # URL-safe, ce que le site exige de ses adresses.
+    rename: safe
+
 content:
   - name: contenu-fr
     label: Contenu (français)
@@ -192,14 +213,14 @@ components:
         required: true
       - name: portrait
         label: Portrait
-        type: string
+        type: image
         required: true
-        description: Un fichier publié sous /photos/ (ex. /photos/portrait-nom.jpg).
-      - name: alt
-        label: Description du portrait
-        type: string
-        required: true
-        description: Lue par les lecteurs d'écran, et affichée si l'image manque.
+        options:
+          # Ouvre le dossier des portraits téléversés ; l'éditeur peut aussi y
+          # choisir un portrait déjà publié, et le bouton « Téléverser » dépose
+          # le nouveau dans public/photos/portraits/.
+          path: public/photos/portraits
+        description: Le bouton Téléverser envoie la photo ; les anciens portraits publiés restent dans la bibliothèque.
       - name: credit
         label: Crédit photo
         type: string

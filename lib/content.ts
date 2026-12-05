@@ -76,7 +76,11 @@ export type Instructor = {
   name: string;
   /** Chemin publié du portrait, sous /photos/. */
   portrait: string;
-  /** Texte de remplacement du portrait (accessibilité, image bloquée). */
+  /**
+   * Texte de remplacement du portrait (accessibilité, image bloquée). Il n'est
+   * pas demandé à l'éditeur : un portrait est nommé par l'intertitre au-dessus,
+   * donc le nom du membre sert de description tant qu'aucune n'est écrite.
+   */
   alt: string;
   /** Crédit photo affiché sous le portrait (facultatif). */
   credit?: string;
@@ -408,16 +412,23 @@ function parseInstructor(value: unknown, slug: string, index: number): Instructo
   const entry = asRecord(value, slug, where);
   const portrait = asText(entry.portrait, slug, `${where}.portrait`);
   const credit = optional(entry.credit, (v) => asInlineText(v, slug, `${where}.credit`));
+  const name = asLabel(entry.name, slug, `${where}.name`);
 
-  // The renderer reserves a portrait's space from its published path; another
-  // shape would give the image no size and the page would jump as it loads.
+  // The renderer reserves a portrait's space by reading the published file; a
+  // shape it cannot resolve would give the image no size and the page would jump
+  // as it loads.
   if (!portrait.startsWith('/photos/')) {
     invalid(slug, `must point ${where}.portrait at a club photo under /photos/.`);
   }
 
+  // `alt` n'est plus demandé à l'éditeur : un portrait est nommé par son
+  // intertitre, donc le nom du membre décrit l'image tant qu'aucune description
+  // n'est écrite. Les descriptions déjà rédigées sont gardées telles quelles.
+  const alt = optional(entry.alt, (v) => asInlineText(v, slug, `${where}.alt`)) ?? name;
+
   return {
-    name: asLabel(entry.name, slug, `${where}.name`),
-    alt: asInlineText(entry.alt, slug, `${where}.alt`),
+    name,
+    alt,
     portrait,
     bio: asCardMarkdown(entry.bio, slug, `${where}.bio`),
     ...(credit === undefined ? {} : { credit }),
