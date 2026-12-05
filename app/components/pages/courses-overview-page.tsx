@@ -1,5 +1,6 @@
 import type { PageContent } from '../../../lib/content.ts';
 import { pageHref } from '../../../lib/navigation.ts';
+import { uiStrings } from '../../../lib/ui-strings.ts';
 import { PageIntro, SectionCard } from '../markdown-body.tsx';
 
 type CoursesOverviewPageProps = {
@@ -22,30 +23,26 @@ export function CoursesOverviewPage({ content }: CoursesOverviewPageProps) {
           ))}
         </div>
       )}
-      <aside className="courses-cta" aria-label="Inscriptions aux cours">
+      <aside className="courses-cta" aria-label={uiStrings.coursesCta}>
         <div className="courses-cta-copy">
-          <h2>Prêt à essayer un cours ?</h2>
-          <p>
-            Le premier cours est gratuit et sans engagement. Consultez les modalités et
-            remplissez la fiche d&apos;inscription.
-          </p>
+          <h2>{uiStrings.coursesCtaTitle}</h2>
+          <p>{uiStrings.coursesCtaText}</p>
         </div>
         <p className="courses-cta-actions">
           <a className="cta-primary" href={pageHref('politiques')}>
-            Inscriptions <span aria-hidden="true">→</span>
+            {uiStrings.signup} <span aria-hidden="true">→</span>
           </a>
           <a className="cta-ghost" href={pageHref('calendrier')}>
-            Horaires &amp; tarifs
+            {uiStrings.schedule}
           </a>
         </p>
       </aside>
-      <aside className="courses-ondemand" aria-label="Activités sur demande">
+      <aside className="courses-ondemand" aria-label={uiStrings.coursesOndemand}>
         <p>
-          <strong>Activités sur demande :</strong> ateliers privés, initiations de groupe
-          et démonstrations pour événements.
+          <strong>{uiStrings.ondemandLead}</strong> {uiStrings.ondemandText}
         </p>
         <a href={pageHref('activites-sur-demande')}>
-          Voir les tarifs sur demande <span aria-hidden="true">→</span>
+          {uiStrings.ondemandLink} <span aria-hidden="true">→</span>
         </a>
       </aside>
     </>

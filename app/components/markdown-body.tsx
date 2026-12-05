@@ -2,6 +2,8 @@ import Markdown from 'react-markdown';
 import type { PageCard } from '../../lib/content.ts';
 import { MarkdownLink } from '../../lib/markdown-links.ts';
 import { markdownComponents } from '../../lib/page-photos.ts';
+import { inlineSegments } from '../../lib/ui-links.ts';
+import { uiStrings } from '../../lib/ui-strings.ts';
 
 type MarkdownBodyProps = {
   children: string;
@@ -17,6 +19,36 @@ export function MarkdownBody({ children }: MarkdownBodyProps) {
     <Markdown skipHtml components={markdownComponents}>
       {children}
     </Markdown>
+  );
+}
+
+type InlineMarkdownProps = {
+  /** Un texte portant des liens Markdown inline : « [libellé](adresse) ». */
+  children: string;
+};
+
+/**
+ * Rend les liens inline d'une phrase sans paragraphe autour : le composant
+ * d'appel garde son propre <p> (ou son <li>), et le texte éditable tisse
+ * ses liens dedans. Les liens externes s'ouvrent dans un nouvel onglet,
+ * comme partout ailleurs.
+ */
+export function InlineMarkdown({ children }: InlineMarkdownProps) {
+  return (
+    <>
+      {inlineSegments(children).map((segment) =>
+        'link' in segment ? (
+          <MarkdownLink
+            key={`${segment.link.label}-${segment.link.href}`}
+            href={segment.link.href}
+          >
+            {segment.link.label}
+          </MarkdownLink>
+        ) : (
+          segment.text
+        ),
+      )}
+    </>
   );
 }
 
@@ -69,8 +101,8 @@ export function SectionCard({
       {card.text && <MarkdownBody>{card.text}</MarkdownBody>}
       {card.href && (
         <p className="section-card-more">
-          <a href={card.href} aria-label={`En apprendre plus sur ${card.heading}`}>
-            En apprendre plus <span aria-hidden="true">→</span>
+          <a href={card.href} aria-label={`${uiStrings.readMoreAbout} ${card.heading}`}>
+            {uiStrings.readMore} <span aria-hidden="true">→</span>
           </a>
         </p>
       )}

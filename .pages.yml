@@ -118,10 +118,12 @@ content:
                 summary: '{index}. {key}'
 
       # La mise en page du site : le nom, le sous-titre et les liens du haut
-      # de l'en-tête, et les textes du pied de page — identité, présentation,
-      # bas de page, planches gravées. Les colonnes de liens du pied de page
-      # ne sont pas ici : elles listent toujours toutes les pages du club,
-      # et le build échoue sur un lien du haut vers une page inconnue.
+      # de l'en-tête, les textes du pied de page — identité, présentation,
+      # bas de page, planches gravées — et les textes de l'accueil : son
+      # carton d'ouverture et les intertitres de ses sections. Les colonnes
+      # de liens du pied de page ne sont pas ici : elles listent toujours
+      # toutes les pages du club, et le build échoue sur un lien du haut vers
+      # une page inconnue.
       - name: mise-en-page
         label: Mise en page
         type: file
@@ -141,6 +143,9 @@ content:
           - name: footer
             component: layout-footer
             label: Pied de page
+          - name: home
+            component: layout-home
+            label: Accueil
 
   # ── 2. Cours & disciplines ─────────────────────────────────────────────────
   # Miroir du premier groupe du menu (lib/navigation.ts) : vue d'ensemble des
@@ -893,6 +898,104 @@ components:
         label: Comment s'y rendre
         type: rich-text
         description: Transport, stationnement, entrée à prendre — affiché sur la page Contact.
+        options:
+          media: false
+
+  # L'accueil : le carton d'ouverture (surtitre, accroche, actions, tarif en
+  # bref) et les intertitres des sections de la page — prochaines activités,
+  # disciplines, calendrier public, galerie. Les horaires détaillés et le
+  # texte du club viennent d'ailleurs (club.yml, content/home.md).
+  layout-home:
+    type: object
+    fields:
+      - name: hero
+        component: layout-hero
+        label: Carton d'ouverture
+      - name: sections
+        component: layout-home-sections
+        label: Sections
+
+  # Le carton d'ouverture de l'accueil : la planche Meyer reste un fond, le
+  # carton opaque porte tous les textes.
+  layout-hero:
+    type: object
+    fields:
+      - name: kicker
+        label: Surtitre
+        type: string
+        required: true
+        description: La petite ligne au-dessus de l'accroche.
+      - name: lead
+        label: Accroche
+        type: string
+        required: true
+        description: La phrase de présentation du carton.
+      - name: essai
+        component: layout-hero-action
+        label: Bouton principal
+      - name: tarifs
+        component: layout-hero-action
+        label: Bouton secondaire
+      - name: feeAmount
+        label: Tarif en bref
+        type: string
+        required: true
+        description: 'Le montant, affiché en gras — ex. « 150 $ ».'
+      - name: feeUnit
+        label: Précision du tarif
+        type: string
+        required: true
+        description: 'Ce qui suit le montant — ex. « / 12 sem. ».'
+
+  # Un bouton du carton : son libellé et sa cible, bornée à une page du site.
+  layout-hero-action:
+    type: object
+    fields:
+      - name: label
+        label: Libellé
+        type: string
+        required: true
+      - name: action
+        label: Cible
+        type: select
+        required: true
+        default: essai-cours
+        options:
+          values: [essai-cours, horaires-tarifs]
+        description: >-
+          « essai-cours » mène à la page Inscriptions, « horaires-tarifs » à
+          la page Horaire des sessions.
+
+  # Les intertitres et textes d'accompagnement des sections de l'accueil.
+  layout-home-sections:
+    type: object
+    fields:
+      - name: upcomingTitle
+        label: Titre des prochaines activités
+        type: string
+        required: true
+      - name: disciplinesTitle
+        label: Titre des disciplines
+        type: string
+        required: true
+      - name: calendarIntro
+        label: Introduction du calendrier
+        type: rich-text
+        required: true
+        description: La phrase au-dessus de la grille du calendrier public.
+        options:
+          media: false
+      - name: galleryTitle
+        label: Titre de la galerie
+        type: string
+        required: true
+      - name: galleryIntro
+        label: Introduction de la galerie
+        type: rich-text
+        required: true
+        description: >-
+          La phrase au-dessus des photos ; écrivez [son compte Instagram] et
+          le lien vers le profil du club s'y tisse tout seul.
         options:
           media: false
 

@@ -56,3 +56,47 @@ footer:
     - author: Francisco Antonio de Ettenhard
       work: Compendio de la verdadera destreza
       year: '1675'
+
+# L'accueil : son carton d'ouverture et les intertitres et textes
+# d'accompagnement de ses sections. Les horaires et le tarif détaillé des
+# cours viennent de club.yml et de la page Horaire des sessions ; ce bloc
+# ne porte que les textes propres à l'accueil. Les actions du carton sont
+# fermées : « essayer un cours » mène aux inscriptions, « horaires &
+# tarifs » à l'horaire — l'éditeur change leur libellé, pas leur cible.
+home:
+  hero:
+    # La petite ligne au-dessus de la phrase d'accroche.
+    kicker: Académie d'escrime ancienne · Montréal
+    # La phrase d'accroche du carton.
+    lead: >-
+      Arts martiaux historiques européens — épée longue, rapière,
+      épée-bocle — enseignés depuis 1995.
+    # Le tarif en bref, dernière ligne de la liste des horaires : le
+    # montant en gras, puis la précision de la session.
+    feeAmount: '150 $'
+    feeUnit: / 12 sem.
+    # Le bouton principal : essayer un cours.
+    essai:
+      action: essai-cours
+      label: Essayer un cours
+    # Le bouton secondaire : l'horaire et les tarifs.
+    tarifs:
+      action: horaires-tarifs
+      label: Horaires & tarifs
+  sections:
+    # L'intertitre de la carte des prochaines activités, au-dessus de la
+    # grille du calendrier.
+    upcomingTitle: Prochaines activités
+    # L'intertitre de la liste des disciplines enseignées.
+    disciplinesTitle: Trois disciplines enseignées
+    # La phrase au-dessus de la grille du calendrier public.
+    calendarIntro: >-
+      Les pratiques et événements à venir, servis par le calendrier public
+      du club.
+    # L'intertitre de la galerie de photos.
+    galleryTitle: La vie du club
+    # La phrase au-dessus de la galerie — écrivez [son compte Instagram]
+    # et le lien vers le profil du club s'y tisse tout seul.
+    galleryIntro: >-
+      Photographies publiées par le club sur [son compte Instagram], montrant
+      les pratiques et les démonstrations — pas que des planches de traités.

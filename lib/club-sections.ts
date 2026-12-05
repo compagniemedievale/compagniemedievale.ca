@@ -5,6 +5,7 @@
 
 import { readClubMetadata, venueByKey, type ClubVenueData } from './club-metadata.ts';
 import type { PageCard, PageContent } from './content.ts';
+import { uiStrings } from './ui-strings.ts';
 
 /** Le contenu d'une page, ses cartes de session et de lieux résolues en cartes
  * ordinaires avant le rendu. */
@@ -77,7 +78,7 @@ function clubSessionCard(
   }
 
   const parts: string[] = [
-    'Tous niveaux :',
+    uiStrings.sessionAudience,
     session.slots
       .map((slot) => `- ${slot.day} : ${slot.startTime} – ${slot.endTime}`)
       .join('\n'),
@@ -88,7 +89,7 @@ function clubSessionCard(
   }
 
   parts.push(
-    '### Lieu',
+    `### ${uiStrings.sessionVenueHeading}`,
     session.slots
       .map((slot) => {
         const venue = venueByKey(club.venues, slot.venue);

@@ -1,4 +1,8 @@
 import { upcomingEvents } from '../../lib/events.ts';
+import { readLayoutMetadata } from '../../lib/layout-metadata.ts';
+import { fallbackLinks } from '../../lib/ui-links.ts';
+import { uiStrings } from '../../lib/ui-strings.ts';
+import { InlineMarkdown } from './markdown-body.tsx';
 
 // La carte « Prochaines activités » de l'accueil, au-dessus de la grille du
 // mois : elle résume le calendrier public du club — lu du manifeste
@@ -60,24 +64,9 @@ function EventRow({
 function FallbackRow() {
   return (
     <li className="upcoming-quiet">
-      <p>
-        Rien n&apos;est au calendrier pour les prochains jours — entre deux sessions, le
-        club programme ses prochaines activités un peu plus tard.
-      </p>
+      <p>{uiStrings.upcomingQuiet}</p>
       <p className="upcoming-quiet-hint">
-        Les dernières nouvelles passent d&apos;abord par la{' '}
-        <a
-          href="https://www.facebook.com/compagniemedievale.mtl"
-          target="_blank"
-          rel="noreferrer noopener"
-        >
-          page Facebook du club
-        </a>
-        ; pour une question, écrivez-nous à{' '}
-        <a href="mailto:lacompagniemedievale.mtl@gmail.com">
-          lacompagniemedievale.mtl@gmail.com
-        </a>
-        .
+        <InlineMarkdown>{fallbackLinks(uiStrings.upcomingQuietHint)}</InlineMarkdown>
       </p>
     </li>
   );
@@ -88,10 +77,11 @@ function FallbackRow() {
  * ou le repli du club quand il n'y a rien à montrer. */
 export function EventsSummary() {
   const upcoming = upcomingEvents();
+  const { sections } = readLayoutMetadata().home;
 
   return (
     <section className="upcoming" aria-labelledby="upcoming-heading">
-      <h2 id="upcoming-heading">Prochaines activités</h2>
+      <h2 id="upcoming-heading">{sections.upcomingTitle}</h2>
       <ul className="upcoming-list">
         {'fallback' in upcoming ? (
           <FallbackRow />

@@ -6,35 +6,19 @@ import {
   isCalendarConfigured,
 } from '../lib/calendar.ts';
 import { readHomeContent, readPageSlugs } from '../lib/content.ts';
+import { homeDisciplines } from '../lib/disciplines.ts';
 import { engravingSrc } from '../lib/engravings.ts';
 import { layoutLinkProblems, readLayoutMetadata } from '../lib/layout-metadata.ts';
 import { coverageProblems, navSlugs, pageHref } from '../lib/navigation.ts';
 import { markdownComponents } from '../lib/page-photos.ts';
 import { homeGallery, photoSrc } from '../lib/photos.ts';
+import { instagramLink } from '../lib/ui-links.ts';
+import { uiStrings } from '../lib/ui-strings.ts';
 import { EventsSummary } from './components/events-summary.tsx';
+import { InlineMarkdown } from './components/markdown-body.tsx';
 import { HomeShell } from './components/page-shell.tsx';
 
 export const dynamic = 'force-static';
-
-const instagramUrl = 'https://www.instagram.com/lacompagniemedievale/';
-
-const homeDisciplines = [
-  {
-    slug: 'epee-longue',
-    title: 'Épée longue',
-    source: 'Tradition allemande · Liechtenauer & Meyer (1570)',
-  },
-  {
-    slug: 'rapiere',
-    title: 'Rapière',
-    source: 'Verdadera Destreza · Ettenhard (1675) & Thibault',
-  },
-  {
-    slug: 'epee-bocle',
-    title: 'Épée & bocle',
-    source: 'Manuscrit I.33 & tradition italienne (Marozzo)',
-  },
-] as const;
 
 export default async function HomePage() {
   // Le menu doit couvrir exactement les pages servies : une page migrée
@@ -51,6 +35,7 @@ export default async function HomePage() {
   }
 
   const { title, body } = await readHomeContent();
+  const { sections } = readLayoutMetadata().home;
   const calendarEnabled = isCalendarConfigured(calendarConfig);
 
   return (
@@ -64,15 +49,14 @@ export default async function HomePage() {
           <div className="home-calendar-column">
             <EventsSummary />
             <section className="calendar" aria-labelledby="calendar-heading">
-              <h2 id="calendar-heading">Calendrier des activités</h2>
+              <h2 id="calendar-heading">{uiStrings.calendarTitle}</h2>
               <p className="calendar-intro">
-                Les pratiques et événements à venir, servis par le calendrier public du
-                club.
+                <InlineMarkdown>{sections.calendarIntro}</InlineMarkdown>
               </p>
               <div className="calendar-frame">
                 <iframe
                   src={buildCalendarEmbedUrl(calendarConfig)}
-                  title="Calendrier public des activités de la Compagnie médiévale"
+                  title={uiStrings.calendarFrame}
                   loading="lazy"
                   sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                 />
@@ -83,7 +67,7 @@ export default async function HomePage() {
                   target="_blank"
                   rel="noreferrer noopener"
                 >
-                  Ouvrir ou s&apos;abonner dans Google&nbsp;Calendar
+                  {uiStrings.calendarOpen}
                 </a>
               </p>
             </section>
@@ -96,17 +80,17 @@ export default async function HomePage() {
               {body}
             </Markdown>
           </section>
-          <nav className="home-disciplines" aria-label="Disciplines principales">
-            <h2 className="home-disciplines-heading">Trois disciplines enseignées</h2>
+          <nav className="home-disciplines" aria-label={uiStrings.homeDisciplines}>
+            <h2 className="home-disciplines-heading">{sections.disciplinesTitle}</h2>
             <ul>
               {homeDisciplines.map((item) => (
                 <li key={item.slug}>
                   <a
                     href={pageHref(item.slug)}
-                    aria-label={`${item.title} — ${item.source}`}
+                    aria-label={`${item.short} — ${item.source}`}
                   >
                     <span className="home-discipline-copy">
-                      <strong>{item.title}</strong>
+                      <strong>{item.short}</strong>
                       <span>{item.source}</span>
                     </span>
                     <svg
@@ -137,14 +121,9 @@ export default async function HomePage() {
         style={{ backgroundImage: `url('${engravingSrc('frieze-talhoffer.webp')}')` }}
       />
       <section className="gallery" aria-labelledby="gallery-heading">
-        <h2 id="gallery-heading">La vie du club</h2>
+        <h2 id="gallery-heading">{sections.galleryTitle}</h2>
         <p className="gallery-intro">
-          Photographies publiées par le club sur{' '}
-          <a href={instagramUrl} target="_blank" rel="noreferrer noopener">
-            son compte Instagram
-          </a>
-          , montrant les pratiques et les démonstrations — pas que des planches de
-          traités.
+          <InlineMarkdown>{instagramLink(sections.galleryIntro)}</InlineMarkdown>
         </p>
         <ul className="gallery-grid">
           {homeGallery.map((photo) => (

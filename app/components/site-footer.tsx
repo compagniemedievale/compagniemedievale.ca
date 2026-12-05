@@ -3,6 +3,8 @@ import { engravingSrc } from '../../lib/engravings.ts';
 import { readLayoutMetadata } from '../../lib/layout-metadata.ts';
 import { navGroups, pageHref, type NavGroup } from '../../lib/navigation.ts';
 import { clubSocials } from '../../lib/socials.ts';
+import { venueMapsTitle } from '../../lib/ui-links.ts';
+import { uiStrings } from '../../lib/ui-strings.ts';
 import { ClubSeal } from './club-seal.tsx';
 import { SocialLinks } from './social-links.tsx';
 
@@ -30,7 +32,7 @@ function footerColumns(): NavGroup[] {
     courses,
     gear,
     {
-      label: 'Le club & contact',
+      label: uiStrings.footerClubContact,
       pages: [...club.pages, ...resources.pages],
     },
   ];
@@ -76,7 +78,7 @@ export function SiteFooter({ current }: { current: string }) {
                   href={slot.venue.mapsUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  title={`Ouvrir ${slot.venue.address} dans Google Maps`}
+                  title={venueMapsTitle(slot.venue.address)}
                 >
                   {slot.venue.short}
                 </a>
@@ -87,10 +89,10 @@ export function SiteFooter({ current }: { current: string }) {
           <SocialLinks
             links={clubSocials}
             variant="icons"
-            label="Nous joindre et nous suivre"
+            label={uiStrings.footerSocials}
           />
         </div>
-        <nav className="footer-nav" aria-label="Plan du site">
+        <nav className="footer-nav" aria-label={uiStrings.footerSitemap}>
           <ul>
             {columns.map((group) => (
               <li key={group.label} className="footer-col">

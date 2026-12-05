@@ -27,6 +27,44 @@ type LayoutHeader = {
   links: LayoutLink[];
 };
 
+/** Le carton du hero de l'accueil : surtitre, phrase d'accroche, tarif en
+ * bref — et ses deux actions, chacune vers une page du site. */
+type LayoutHero = {
+  kicker: string;
+  lead: string;
+  /** Le montant du tarif en bref, en gras : « 150 $ ». */
+  feeAmount: string;
+  /** Ce qui suit le montant : « / 12 sem. ». */
+  feeUnit: string;
+  primary: LayoutAction;
+  secondary: LayoutAction;
+};
+
+/** Une action du carton : le libellé du bouton et la page visée. */
+type LayoutAction = {
+  /** Segment d'une page du site (vide pour l'accueil). */
+  slug: string;
+  /** Libellé du bouton. */
+  label: string;
+};
+
+/** Les intertitres et textes d'accompagnement des sections de l'accueil :
+ * le hero ci-dessus, les disciplines enseignées, le calendrier public et
+ * la galerie. Les textes des cartes d'activité (jours, heures, titres)
+ * viennent, eux, du manifeste public/events.json. */
+type LayoutHome = {
+  /** Titre de la carte des prochaines activités. */
+  upcomingTitle: string;
+  /** Titre de la carte des disciplines. */
+  disciplinesTitle: string;
+  /** Phrase au-dessus de la grille du calendrier public. */
+  calendarIntro: string;
+  /** Titre de la section galerie. */
+  galleryTitle: string;
+  /** Phrase au-dessus de la grille de photos. */
+  galleryIntro: string;
+};
+
 /** Une planche gravée du bas de page : son auteur, son œuvre, son année. */
 type LayoutPlate = {
   author: string;
@@ -53,6 +91,8 @@ type LayoutFooter = {
 export type LayoutMetadata = {
   header: LayoutHeader;
   footer: LayoutFooter;
+  /** Les textes de l'accueil : carton d'ouverture et sections. */
+  home: { hero: LayoutHero; sections: LayoutHome };
 };
 
 // Le fichier vit dans content/ comme les pages et les données du club ; il
@@ -136,6 +176,63 @@ function parseHeader(value: unknown): LayoutHeader {
   };
 }
 
+/** Un champ à liste d'options fermée, pour une action du hero. */
+const HERO_ACTIONS = ['essai-cours', 'horaires-tarifs'] as const;
+
+/** La page visée par chaque action du hero : un choix fermé, les mêmes pages
+ * pour toute édition du club — l'éditeur ne crée pas d'itinéraire ici. */
+const actionTargets: Record<(typeof HERO_ACTIONS)[number], string> = {
+  'essai-cours': 'politiques',
+  'horaires-tarifs': 'calendrier',
+};
+
+/** Une action du carton : son libellé et son action fermée, résolue en
+ * page au moment de la validation — le choix reste borné dans le CMS. */
+function parseHeroAction(
+  value: unknown,
+  action: (typeof HERO_ACTIONS)[number],
+): LayoutAction {
+  const entry = asRecord(value, `home.hero.${action}`);
+  const written = asText(entry.action, `home.hero.${action}.action`);
+  const choice = HERO_ACTIONS.find((candidate) => candidate === written);
+
+  if (choice === undefined) {
+    invalid(`needs home.hero.${action}.action to be one of: ${HERO_ACTIONS.join(', ')}.`);
+  }
+
+  return {
+    slug: actionTargets[choice],
+    label: asText(entry.label, `home.hero.${action}.label`),
+  };
+}
+
+/** Le hero de l'accueil : ses quatre textes et ses deux actions. */
+function parseHero(value: unknown): LayoutHero {
+  const hero = asRecord(value, 'home.hero');
+
+  return {
+    kicker: asText(hero.kicker, 'home.hero.kicker'),
+    lead: asText(hero.lead, 'home.hero.lead'),
+    feeAmount: asText(hero.feeAmount, 'home.hero.feeAmount'),
+    feeUnit: asText(hero.feeUnit, 'home.hero.feeUnit'),
+    primary: parseHeroAction(hero.essai, 'essai-cours'),
+    secondary: parseHeroAction(hero.tarifs, 'horaires-tarifs'),
+  };
+}
+
+/** Les sections de l'accueil : intertitres et textes d'accompagnement. */
+function parseHomeSections(value: unknown): LayoutHome {
+  const home = asRecord(value, 'home.sections');
+
+  return {
+    upcomingTitle: asText(home.upcomingTitle, 'home.sections.upcomingTitle'),
+    disciplinesTitle: asText(home.disciplinesTitle, 'home.sections.disciplinesTitle'),
+    calendarIntro: asText(home.calendarIntro, 'home.sections.calendarIntro'),
+    galleryTitle: asText(home.galleryTitle, 'home.sections.galleryTitle'),
+    galleryIntro: asText(home.galleryIntro, 'home.sections.galleryIntro'),
+  };
+}
+
 function parseFooter(value: unknown): LayoutFooter {
   const footer = asRecord(value, 'footer');
   const plates = asList(footer.plates, 'footer.plates');
@@ -165,6 +262,16 @@ function parseFooter(value: unknown): LayoutFooter {
   };
 }
 
+/** Le bloc `home` du fichier : le hero et les sections de l'accueil. */
+function parseHome(value: unknown): LayoutMetadata['home'] {
+  const home = asRecord(value, 'home');
+
+  return {
+    hero: parseHero(home.hero),
+    sections: parseHomeSections(home.sections),
+  };
+}
+
 /** Valide le fichier de mise en page avant publication, champ par champ. */
 export function parseLayoutMetadata(source: string): LayoutMetadata {
   const data: unknown = loadYaml(source);
@@ -178,6 +285,7 @@ export function parseLayoutMetadata(source: string): LayoutMetadata {
   return {
     header: parseHeader(record.header),
     footer: parseFooter(record.footer),
+    home: parseHome(record.home),
   };
 }
 

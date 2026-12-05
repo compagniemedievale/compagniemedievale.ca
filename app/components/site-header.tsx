@@ -1,5 +1,6 @@
 import { readLayoutMetadata } from '../../lib/layout-metadata.ts';
 import { pageHref } from '../../lib/navigation.ts';
+import { uiStrings } from '../../lib/ui-strings.ts';
 import { ClubSeal } from './club-seal.tsx';
 import { NavMenu } from './nav-menu.tsx';
 
@@ -46,9 +47,9 @@ export function SiteHeader({ current }: { current: string }) {
 
   return (
     <header className="site-header">
-      <nav className="site-nav" aria-label="Navigation principale">
+      <nav className="site-nav" aria-label={uiStrings.mainNav}>
         <Brand current={current} name={header.name} subtitle={header.subtitle} />
-        <ul className="nav-links" aria-label="Pages du club">
+        <ul className="nav-links" aria-label={uiStrings.headerPages}>
           {header.links.map((link) => (
             <li key={link.slug}>
               <a
@@ -61,8 +62,8 @@ export function SiteHeader({ current }: { current: string }) {
           ))}
         </ul>
         <details className="nav-menu">
-          <summary>Menu</summary>
-          <ul className="nav-groups" aria-label="Pages du club">
+          <summary>{uiStrings.menuToggle}</summary>
+          <ul className="nav-groups" aria-label={uiStrings.headerPages}>
             <NavMenu current={current} />
           </ul>
         </details>

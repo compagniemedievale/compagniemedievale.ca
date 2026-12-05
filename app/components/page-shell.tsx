@@ -1,7 +1,10 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { practiceSummaries } from '../../lib/club-schedule.ts';
 import { engravingSrc, plateAlt } from '../../lib/engravings.ts';
+import { readLayoutMetadata } from '../../lib/layout-metadata.ts';
 import { pageHref } from '../../lib/navigation.ts';
+import { venueMapsTitle } from '../../lib/ui-links.ts';
+import { uiStrings } from '../../lib/ui-strings.ts';
 import { SiteFooter } from './site-footer.tsx';
 import { SiteHeader } from './site-header.tsx';
 
@@ -44,11 +47,14 @@ export function PageShell({
 }
 
 // Le carton opaque du hero : le seul endroit où le texte s'y pose — la
-// planche de Meyer reste un fond, jamais une surface de lecture.
+// planche de Meyer reste un fond, jamais une surface de lecture. Ses textes
+// viennent de content/layout.yml (home.hero), les horaires de club.yml.
 /** Le bandeau d'ouverture de l'accueil : planche Meyer, carton opaque, actions. */
 function HomeHero() {
+  const { hero } = readLayoutMetadata().home;
+
   return (
-    <section className="home-hero" aria-label="Présentation du club">
+    <section className="home-hero" aria-label={uiStrings.homeHero}>
       <img
         className="home-hero-plate"
         src={engravingSrc('meyer-155.webp')}
@@ -59,20 +65,17 @@ function HomeHero() {
       />
       <div className="home-hero-inner">
         <div className="home-hero-card">
-          <p className="home-hero-kicker">Académie d&apos;escrime ancienne · Montréal</p>
-          <p className="home-hero-lead">
-            Arts martiaux historiques européens — épée longue, rapière, épée-bocle —
-            enseignés depuis 1995.
-          </p>
+          <p className="home-hero-kicker">{hero.kicker}</p>
+          <p className="home-hero-lead">{hero.lead}</p>
           <p className="home-hero-actions">
-            <a className="cta-primary" href={pageHref('politiques')}>
-              Essayer un cours
+            <a className="cta-primary" href={pageHref(hero.primary.slug)}>
+              {hero.primary.label}
             </a>
-            <a className="cta-ghost" href={pageHref('calendrier')}>
-              Horaires &amp; tarifs
+            <a className="cta-ghost" href={pageHref(hero.secondary.slug)}>
+              {hero.secondary.label}
             </a>
           </p>
-          <ul className="home-hero-meta" aria-label="Horaires et tarifs en bref">
+          <ul className="home-hero-meta" aria-label={uiStrings.homeHeroHours}>
             {practiceSummaries().map((slot) => (
               <li key={`${slot.day}-${slot.time}`}>
                 <b>{slot.day}</b> {slot.time} ·{' '}
@@ -80,14 +83,14 @@ function HomeHero() {
                   href={slot.venue.mapsUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  title={`Ouvrir ${slot.venue.address} dans Google Maps`}
+                  title={venueMapsTitle(slot.venue.address)}
                 >
                   {slot.venue.short}
                 </a>
               </li>
             ))}
             <li>
-              <b>150 $</b> / 12 sem.
+              <b>{hero.feeAmount}</b> {hero.feeUnit}
             </li>
           </ul>
         </div>

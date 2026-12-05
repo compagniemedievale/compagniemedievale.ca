@@ -18,6 +18,31 @@ function aPlate(overrides: Record<string, string> = {}): Record<string, string> 
   return { author: 'Hans Talhoffer', work: 'Fechtbuch', year: '1467', ...overrides };
 }
 
+/** Le carton de l'accueil, avec ses deux actions fermées. */
+function aHero(overrides: Record<string, unknown> = {}): Record<string, unknown> {
+  return {
+    kicker: 'Académie d’escrime ancienne · Montréal',
+    lead: 'Arts martiaux historiques européens.',
+    feeAmount: '150 $',
+    feeUnit: '/ 12 sem.',
+    essai: { action: 'essai-cours', label: 'Essayer un cours' },
+    tarifs: { action: 'horaires-tarifs', label: 'Horaires & tarifs' },
+    ...overrides,
+  };
+}
+
+/** Les intertitres et textes d'accompagnement de l'accueil. */
+function aHomeSections(overrides: Record<string, unknown> = {}): Record<string, unknown> {
+  return {
+    upcomingTitle: 'Prochaines activités',
+    disciplinesTitle: 'Trois disciplines enseignées',
+    calendarIntro: 'Les pratiques à venir.',
+    galleryTitle: 'La vie du club',
+    galleryIntro: 'Photographies publiées sur [son compte Instagram].',
+    ...overrides,
+  };
+}
+
 function aLayout(overrides: Record<string, unknown> = {}): Record<string, unknown> {
   return {
     header: {
@@ -31,6 +56,10 @@ function aLayout(overrides: Record<string, unknown> = {}): Record<string, unknow
       note: '© Compagnie Médiévale.',
       platePrefix: 'Planches (domaine public) :',
       plates: [aPlate()],
+    },
+    home: {
+      hero: aHero(),
+      sections: aHomeSections(),
     },
     ...overrides,
   };
@@ -56,6 +85,48 @@ describe('parseLayoutMetadata', () => {
       work: 'Fechtbuch',
       year: '1467',
     });
+  });
+
+  it('reads the home hero and its sections, resolving the closed actions', () => {
+    const layout = parseLayoutMetadata(validSource());
+
+    expect(layout.home.hero).toEqual({
+      kicker: 'Académie d’escrime ancienne · Montréal',
+      lead: 'Arts martiaux historiques européens.',
+      feeAmount: '150 $',
+      feeUnit: '/ 12 sem.',
+      primary: { slug: 'politiques', label: 'Essayer un cours' },
+      secondary: { slug: 'calendrier', label: 'Horaires & tarifs' },
+    });
+    expect(layout.home.sections.disciplinesTitle).toBe('Trois disciplines enseignées');
+    expect(layout.home.sections.upcomingTitle).toBe('Prochaines activités');
+  });
+
+  it('rejects a hero action outside the closed choices', () => {
+    const layout = aLayout();
+    (layout.home as { hero: Record<string, unknown> }).hero = aHero({
+      essai: { action: 'nous-joindre', label: 'Écrire' },
+    });
+
+    expect(() => parseLayoutMetadata(sourceOf(layout))).toThrow(
+      'needs home.hero.essai-cours.action to be one of: essai-cours, horaires-tarifs.',
+    );
+  });
+
+  it('rejects an empty home text and a missing home block', () => {
+    const quiet = aLayout();
+    (quiet.home as { sections: Record<string, unknown> }).sections = aHomeSections({
+      galleryTitle: '  ',
+    });
+    expect(() => parseLayoutMetadata(sourceOf(quiet))).toThrow(
+      'needs a non-empty home.sections.galleryTitle.',
+    );
+
+    const missing = aLayout();
+    delete missing.home;
+    expect(() => parseLayoutMetadata(sourceOf(missing))).toThrow(
+      'must describe home as named fields (a mapping).',
+    );
   });
 
   it('accepts a plate without a work title, as the club prints Meyer', () => {

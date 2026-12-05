@@ -4,6 +4,8 @@
 // emplacement du site porte une planche distincte ; le texte ne se pose
 // jamais directement sur une gravure, seulement dans un carton opaque.
 
+import { uiStrings } from './ui-strings.ts';
+
 // Base path des GitHub Pages, en phase avec next.config.ts, lib/photos.ts et
 // lib/navigation.ts. Lue à l'appel pour que les builds d'aperçu de PR voient
 // la valeur du moment.
@@ -50,21 +52,23 @@ export function friezeForSlug(slug: string): string | undefined {
 
 /**
  * Alt des planches décoratives : elles portent le nom du traité d'origine,
- * source du langage visuel — jamais une légende de photo du club.
+ * source du langage visuel — jamais une légende de photo du club. Les
+ * libellés vivent dans lib/ui-strings.ts, comme tout le reste de
+ * l'interface.
  */
 export function plateAlt(file: string): string {
   if (file.includes('meyer')) {
-    return 'Gravure du traité d\u2019escrime de Joachim Meyer, 1570';
+    return uiStrings.plateMeyer;
   }
   if (file.includes('talhoffer')) {
-    return 'Planche du Fechtbuch de Hans Talhoffer, 1467';
+    return uiStrings.plateTalhoffer;
   }
   if (file.includes('marozzo') || file.includes('bocle')) {
-    return 'Gravure d\u2019Opera Nova d\u2019Achille Marozzo, édition de 1568';
+    return uiStrings.plateMarozzo;
   }
   if (file.includes('ettenhard') || file.includes('frieze-rapiere')) {
-    return 'Gravure du Compendio de la verdadera destreza de Francisco Antonio de Ettenhard, 1675';
+    return uiStrings.plateEttenhard;
   }
 
-  return 'Gravure de l\u2019Académie de l\u2019épée de Gérard Thibault, 1628';
+  return uiStrings.plateThibault;
 }

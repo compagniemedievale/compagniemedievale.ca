@@ -1,5 +1,6 @@
 import type { PageContent } from '../../../lib/content.ts';
 import { socialChannels } from '../../../lib/socials.ts';
+import { uiStrings } from '../../../lib/ui-strings.ts';
 import { PageIntro, SectionCard } from '../markdown-body.tsx';
 import { SocialLinks } from '../social-links.tsx';
 
@@ -25,7 +26,7 @@ export function ContactPage({ content }: ContactPageProps) {
                 <SocialLinks
                   links={socialChannels}
                   variant="list"
-                  label="Réseaux sociaux du club"
+                  label={uiStrings.contactSocials}
                 />
               </article>
             ) : (
