@@ -11,20 +11,20 @@ header:
   name: La Compagnie Médiévale
   # La ligne sous le nom, dans l'en-tête.
   subtitle: Académie d'escrime ancienne · Montréal
-  # Les liens de la barre du haut, à l'écran large. Chaque slug doit être
-  # celui d'une page du site (ou vide pour l'accueil) : le build échoue sur
-  # un lien vers une page inconnue.
+  # Les liens de la barre du haut, à l'écran large. Chaque adresse est
+  # relative au site — « ./contact », ou « ./ » pour l'accueil : le build
+  # échoue sur une page inconnue.
   links:
-    - slug: activites-proposees
-      label: Cours
-    - slug: equipe-dinstructeurs
-      label: Équipe
-    - slug: calendrier
-      label: Horaires
-    - slug: politiques
-      label: Inscriptions
-    - slug: contact
-      label: Contact
+    - label: Cours
+      slug: ./activites-proposees
+    - label: Équipe
+      slug: ./equipe-dinstructeurs
+    - label: Horaires
+      slug: ./calendrier
+    - label: Inscriptions
+      slug: ./politiques
+    - label: Contact
+      slug: ./contact
 
 footer:
   # La ligne identité sous le nom, dans le pied de page.

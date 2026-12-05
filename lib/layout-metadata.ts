@@ -62,6 +62,23 @@ const layoutPath = 'content/layout.yml';
 // Les segments d'URL des pages du site, tels que les valide lib/content.ts.
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+/**
+ * L'adresse d'un lien du haut, ramenée au segment de la page : « ./contact »
+ * devient « contact », « ./ » devient l'accueil. Un segment nu (« contact »)
+ * reste accepté : c'est la même adresse, sans son préfixe.
+ */
+function normalizeLinkSlug(written: string, index: number): string {
+  const slug = written.startsWith('./') ? written.slice(2) : written;
+
+  if (slug !== '' && !slugPattern.test(slug)) {
+    invalid(
+      `needs header.links[${index}].slug to be a page address, not ${JSON.stringify(written)}.`,
+    );
+  }
+
+  return slug;
+}
+
 function invalid(message: string): never {
   throw new Error(`${layoutPath} ${message}`);
 }
@@ -111,13 +128,10 @@ function parseHeader(value: unknown): LayoutHeader {
       const slug =
         entry.slug === '' ? '' : asText(entry.slug, `header.links[${index}].slug`);
 
-      if (slug !== '' && !slugPattern.test(slug)) {
-        invalid(
-          `needs header.links[${index}].slug to be a page slug, not ${JSON.stringify(slug)}.`,
-        );
-      }
-
-      return { slug, label: asText(entry.label, `header.links[${index}].label`) };
+      return {
+        slug: normalizeLinkSlug(slug, index),
+        label: asText(entry.label, `header.links[${index}].label`),
+      };
     }),
   };
 }

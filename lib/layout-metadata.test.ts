@@ -10,8 +10,13 @@ import {
 // Les gabarits sont construits comme des objets puis sérialisés en YAML :
 // chaque cas invalide change un champ, sans réécrire l'indentation à la main.
 
-function aLink(slug = 'contact', label = 'Contact'): LayoutLink {
+function aLink(slug = './contact', label = 'Contact'): LayoutLink {
   return { slug, label };
+}
+
+/** L'adresse écrite dans le fichier, ramenée au segment attendu. */
+function written(link: LayoutLink): Record<string, string> {
+  return { label: link.label, slug: `./${link.slug}` };
 }
 
 function aPlate(overrides: Record<string, string> = {}): Record<string, string> {
@@ -23,7 +28,7 @@ function aLayout(overrides: Record<string, unknown> = {}): Record<string, unknow
     header: {
       name: 'La Compagnie Médiévale',
       subtitle: 'Académie d’escrime ancienne · Montréal',
-      links: [aLink('contact'), aLink('calendrier', 'Horaires')],
+      links: [aLink(), { label: 'Horaires', slug: './calendrier' }],
     },
     footer: {
       identity: 'Montréal · Depuis 1995',
@@ -48,6 +53,8 @@ describe('parseLayoutMetadata', () => {
       { slug: 'contact', label: 'Contact' },
       { slug: 'calendrier', label: 'Horaires' },
     ]);
+    // L'adresse stockée ressemble à une adresse ; le rendu reçoit le segment.
+    expect(layout.header.links[0]?.slug).toBe('contact');
     expect(layout.footer.identity).toBe('Montréal · Depuis 1995');
     expect(layout.footer.plates[0]).toEqual({
       author: 'Hans Talhoffer',
@@ -127,8 +134,23 @@ describe('parseLayoutMetadata', () => {
     ];
 
     expect(() => parseLayoutMetadata(sourceOf(layout))).toThrow(
-      'header.links[0].slug to be a page slug, not "Contact".',
+      'header.links[0].slug to be a page address, not "Contact".',
     );
+  });
+
+  it('accepts a bare slug as well as the ./ address form', () => {
+    const layout = aLayout();
+    (layout.header as { links: unknown[] }).links = [
+      aLink('contact', 'Contact'),
+      aLink('./calendrier', 'Horaires'),
+    ];
+
+    const parsed = parseLayoutMetadata(sourceOf(layout));
+
+    expect(parsed.header.links.map((link) => link.slug)).toEqual([
+      'contact',
+      'calendrier',
+    ]);
   });
 
   it('accepts the empty slug, which is the home page', () => {

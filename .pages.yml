@@ -84,13 +84,13 @@ content:
             options:
               media: false
 
-      # Les données du club — sessions, horaires, lieux — qui nourrissent le
-      # pied de page, l'accueil, la page Contact et la page Horaires & tarifs.
-      # Le fichier n'est pas une page : ses listes se remplissent champ par
-      # champ, et le build refuse un lieu inconnu ou des dates qui se
-      # chevauchent, donc une sauvegarde fautive ne publie pas.
+      # L'horaire des sessions du club — dates, créneaux et lieux — qui
+      # nourrissent le pied de page, l'accueil, la page Contact et la page
+      # Horaires & tarifs. Le fichier n'est pas une page : ses listes se
+      # remplissent champ par champ, et le build refuse un lieu inconnu ou
+      # des dates qui se chevauchent, donc une sauvegarde fautive ne publie pas.
       - name: donnees-club
-        label: Données du club
+        label: Horaire des sessions
         type: file
         path: content/club.yml
         i18n:
@@ -916,22 +916,23 @@ components:
         label: Liens du haut
         list: true
 
-  # Un lien de la barre du haut : la page visée et son libellé.
+  # Un lien de la barre du haut : son libellé d'abord, puis la page visée,
+  # écrite comme une adresse — « ./contact », ou « ./ » pour l'accueil.
   layout-link:
     type: object
     fields:
-      - name: slug
-        label: Page visée
-        type: string
-        required: true
-        description: >-
-          Le segment d'une page du site, ex. « contact », ou vide pour
-          l'accueil. Le build échoue sur une page inconnue.
       - name: label
         label: Libellé
         type: string
         required: true
         description: Ex. « Cours », « Horaires ».
+      - name: slug
+        label: Page visée
+        type: string
+        required: true
+        description: >-
+          Une adresse relative du site, ex. « ./contact », ou « ./ » pour
+          l'accueil. Le build échoue sur une page inconnue.
 
   # Le pied de page : ses textes. Les horaires viennent de Données du club
   # (club.yml) et les colonnes de liens restent du code : le pied de page
