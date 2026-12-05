@@ -1,7 +1,7 @@
+import { practiceSummaries } from '../../lib/club-schedule.ts';
 import { engravingSrc } from '../../lib/engravings.ts';
 import { navGroups, pageHref, type NavGroup } from '../../lib/navigation.ts';
 import { clubSocials } from '../../lib/socials.ts';
-import { clubVenues } from '../../lib/venues.ts';
 import { ClubSeal } from './club-seal.tsx';
 import { SocialLinks } from './social-links.tsx';
 
@@ -66,25 +66,21 @@ export function SiteFooter({ current }: { current: string }) {
             épée-bocle, cours tous niveaux deux fois par semaine.
           </p>
           <p className="footer-hours">
-            Jeu 20h00 (
-            <a
-              href={clubVenues.stBrendan.mapsUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              title={`Ouvrir ${clubVenues.stBrendan.address} dans Google Maps`}
-            >
-              {clubVenues.stBrendan.short}
-            </a>
-            ) · Sam 16h15 (
-            <a
-              href={clubVenues.plateau.mapsUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              title={`Ouvrir ${clubVenues.plateau.address} dans Google Maps`}
-            >
-              {clubVenues.plateau.short}
-            </a>
-            )
+            {practiceSummaries().map((slot, index) => (
+              <span key={`${slot.day}-${slot.time}`}>
+                {index > 0 && ' · '}
+                {slot.day} {slot.time} (
+                <a
+                  href={slot.venue.mapsUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  title={`Ouvrir ${slot.venue.address} dans Google Maps`}
+                >
+                  {slot.venue.short}
+                </a>
+                )
+              </span>
+            ))}
           </p>
           <SocialLinks
             links={clubSocials}

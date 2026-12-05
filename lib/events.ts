@@ -7,7 +7,7 @@
 
 import manifest from '../public/events.json' with { type: 'json' };
 import type { EventsManifest } from './events-sync.ts';
-import { clubVenues, type ClubVenue } from './venues.ts';
+import { venue, type ClubVenue } from './venues.ts';
 
 /** Le fuseau du club : celui de l'agenda, celui des heures affichées. */
 const clubTimezone = 'America/Toronto';
@@ -139,20 +139,21 @@ function normalized(text: string): string {
     .trim();
 }
 
-// Les lieux officiels du club (lib/venues.ts), reconnus par les écritures
-// du calendrier : un numéro de rue distinctif d'abord — un même gymnase
-// s'y écrit de dix façons —, puis le nom du lieu pour ceux que le
-// calendrier nomme sans adresse. Les clés sont déjà en écriture pliée.
+// Les lieux officiels du club (content/fr/club.yml), reconnus par les
+// écritures du calendrier : un numéro de rue distinctif d'abord — un même
+// gymnase s'y écrit de dix façons —, puis le nom du lieu pour ceux que le
+// calendrier nomme sans adresse. Les clés de reconnaissance sont en écriture
+// pliée, prêtes pour la comparaison.
 const venueMatchers: { venue: ClubVenue; keys: string[] }[] = [
-  { venue: clubVenues.stBrendan, keys: ['5740 15e avenue', 'st brendan'] },
+  { venue: venue('st-brendan'), keys: ['5740 15e avenue', 'st brendan'] },
   {
-    venue: clubVenues.rosemont,
+    venue: venue('college-rosemont'),
     keys: ['6400 16e avenue', 'college rosemont', 'rosemont college'],
   },
-  { venue: clubVenues.plateau, keys: ['2275', 'centre du plateau'] },
-  { venue: clubVenues.cartier, keys: ['5945', 'centre cartier'] },
-  { venue: clubVenues.stLambert, keys: ['oak', 'saint lambert', 'st lambert'] },
-  { venue: clubVenues.pereMarquette, keys: ['marquette'] },
+  { venue: venue('centre-du-plateau'), keys: ['2275', 'centre du plateau'] },
+  { venue: venue('centre-cartier'), keys: ['5945', 'centre cartier'] },
+  { venue: venue('centre-st-lambert'), keys: ['oak', 'saint lambert', 'st lambert'] },
+  { venue: venue('parc-pere-marquette'), keys: ['marquette'] },
 ];
 
 /**

@@ -1,0 +1,96 @@
+# Les données du club — sessions, horaires et lieux de pratique — éditées
+# dans Pages CMS et lues par le pied de page, le hero de l'accueil, la page
+# Contact et la page Horaires & tarifs. Une seule source au lieu du texte
+# libre recopié de page en page.
+#
+# Les dates des sessions servent au build : la session qui couvre la date du
+# jour (ou la prochaine à venir) est celle du pied de page et du hero. Le site
+# est reconstruit chaque jour par la synchronisation du calendrier, donc le
+# passage été → session régulière se fait tout seul.
+
+sessions:
+  # La session régulière : automne, hiver, printemps, gymnases couverts.
+  - key: standard
+    label: Horaire régulier (automne / hiver / printemps)
+    startsOn: '2026-09-08'
+    endsOn: '2027-06-19'
+    slots:
+      - day: Jeudi
+        startTime: '20:00'
+        endTime: '22:00'
+        venue: st-brendan
+      - day: Samedi
+        startTime: '16:15'
+        endTime: '18:15'
+        venue: centre-du-plateau
+
+  # L'été : horaires allégés, samedi au parc.
+  - key: ete
+    label: Horaire d'été
+    startsOn: '2027-06-22'
+    endsOn: '2027-08-28'
+    note: >-
+      Les cours ont lieu en extérieur au parc du Père Marquette et sont
+      déplacés au jour suivant en cas de mauvais temps.
+    slots:
+      - day: Mardi
+        startTime: '20:00'
+        endTime: '22:00'
+        venue: centre-cartier
+      - day: Jeudi
+        startTime: '20:00'
+        endTime: '22:00'
+        venue: st-brendan
+      - day: Samedi
+        startTime: '10:00'
+        endTime: '12:00'
+        venue: parc-pere-marquette
+
+venues:
+  - key: st-brendan
+    name: Gymnase de la paroisse St-Brendan
+    short: St-Brendan
+    address: '5740 15e Avenue, Montréal, QC H1X 2V2'
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=5740+15e+Avenue%2C+Montr%C3%A9al%2C+QC+H1X+2V2'
+    gettingThere: >-
+      Entrée par la porte latérale du gymnase, stationnement gratuit dans la
+      rue ; l'arrêt d'autobus 97 (15e Avenue) est à deux minutes.
+
+  - key: centre-du-plateau
+    name: Centre du Plateau
+    short: Centre du Plateau
+    address: '2275 Bd Saint-Joseph E local #1.120, Montréal, QC H2H 1G4'
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=2275+Bd+Saint-Joseph+E%2C+Montr%C3%A9al%2C+QC+H2H+1G4'
+    gettingThere: >-
+      Gymnase au local #1.120, au sous-sol : entrée par la porte est, puis
+      l'escalier ; stationnement payant dans les rues voisines.
+
+  - key: college-rosemont
+    name: Collège Rosemont
+    short: Collège Rosemont
+    address: '6400 16e Avenue, Montréal, QC H1X 2S9'
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=6400+16e+Avenue%2C+Montr%C3%A9al%2C+QC+H1X+2S9'
+
+  - key: centre-cartier
+    name: Centre Cartier
+    short: Centre Cartier
+    address: '5945 R. Cartier, Montréal, QC H2G 1S7'
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=5945+R.+Cartier%2C+Montr%C3%A9al%2C+QC+H2G+1S7'
+    gettingThere: >-
+      Gymnase à l'arrière du centre communautaire ; stationnement gratuit
+      dans le lot adjacent.
+
+  - key: centre-st-lambert
+    name: Centre de loisirs de St-Lambert
+    short: St-Lambert
+    address: '600 avenue Oak, Saint-Lambert, QC J4P 2R6'
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=600+avenue+Oak%2C+Saint-Lambert%2C+QC+J4P+2R6'
+
+  - key: parc-pere-marquette
+    name: Parc du Père Marquette
+    short: Parc du Père Marquette
+    address: 'Parc du Père Marquette, coin Marquette/Rosemont, Montréal, QC'
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=45.539681%2C+-73.590598'
+    gettingThere: >-
+      Coin sud Marquette/Rosemont ; entraînements extérieurs seulement, les
+      horaires sont annoncés dans le groupe Facebook du club.

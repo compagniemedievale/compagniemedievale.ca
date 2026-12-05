@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { practiceSummaries } from '../../lib/club-schedule.ts';
 import { engravingSrc, plateAlt } from '../../lib/engravings.ts';
 import { pageHref } from '../../lib/navigation.ts';
-import { clubVenues } from '../../lib/venues.ts';
 import { SiteFooter } from './site-footer.tsx';
 import { SiteHeader } from './site-header.tsx';
 
@@ -73,28 +73,19 @@ function HomeHero() {
             </a>
           </p>
           <ul className="home-hero-meta" aria-label="Horaires et tarifs en bref">
-            <li>
-              <b>Jeu</b> 20h00 ·{' '}
-              <a
-                href={clubVenues.stBrendan.mapsUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                title={`Ouvrir ${clubVenues.stBrendan.address} dans Google Maps`}
-              >
-                {clubVenues.stBrendan.short}
-              </a>
-            </li>
-            <li>
-              <b>Sam</b> 16h15 ·{' '}
-              <a
-                href={clubVenues.plateau.mapsUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                title={`Ouvrir ${clubVenues.plateau.address} dans Google Maps`}
-              >
-                {clubVenues.plateau.short}
-              </a>
-            </li>
+            {practiceSummaries().map((slot) => (
+              <li key={`${slot.day}-${slot.time}`}>
+                <b>{slot.day}</b> {slot.time} ·{' '}
+                <a
+                  href={slot.venue.mapsUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  title={`Ouvrir ${slot.venue.address} dans Google Maps`}
+                >
+                  {slot.venue.short}
+                </a>
+              </li>
+            ))}
             <li>
               <b>150 $</b> / 12 sem.
             </li>
