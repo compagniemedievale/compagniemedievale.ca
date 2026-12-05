@@ -79,6 +79,10 @@ yarn build   # static export, then tools/verify-export.ts
 | `app/layout.tsx`         | Root layout and metadata (`<html lang="fr">`)                 |
 | `app/globals.css`        | Global styles                                                 |
 | `lib/content.ts`         | Content loading and validation                                |
+| `lib/club-metadata.ts`   | Club data (`club.yml`) loading and validation                 |
+| `lib/club-schedule.ts`   | Current-session selection and practice-slot summaries         |
+| `lib/club-sections.ts`   | Session and venue cards composed from the club data           |
+| `lib/venues.ts`          | Calendar venue matching over the club data's venues           |
 | `lib/calendar.ts`        | Public Google Calendar embed + ICS feed URLs                  |
 | `lib/ics.ts`             | Pure ICS parsing and weekly recurrence expansion              |
 | `lib/events.ts`          | Events manifest reading, staleness guard, French labels       |
@@ -88,6 +92,7 @@ yarn build   # static export, then tools/verify-export.ts
 | `tools/smoke.ts`         | Live-site check (`yarn smoke`, used by CI)                    |
 | `tools/gh-pages.ts`      | Publishes the export and PR previews to `gh-pages`            |
 | `content/fr/`            | The French Markdown, one file per page (home at the root)     |
+| `content/fr/club.yml`    | CMS-editable club data: sessions, practice slots, venues      |
 | `public/documents/`      | Public PDFs served as-is                                      |
 | `next.config.ts`         | Static export, base path, trailing slashes                    |
 
