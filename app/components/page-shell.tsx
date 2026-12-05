@@ -90,11 +90,11 @@ function HomeHero() {
               </li>
             ))}
             <li>
-              {feeSegments(hero.fee).map((segment, index) =>
+              {feeSegments(hero.fee).map((segment) =>
                 segment.bold ? (
-                  <b key={index}>{segment.text}</b>
+                  <b key={segment.text}>{segment.text}</b>
                 ) : (
-                  <span key={index}>{segment.text}</span>
+                  <span key={segment.text}>{segment.text}</span>
                 ),
               )}
             </li>
