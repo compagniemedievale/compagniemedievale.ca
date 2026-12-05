@@ -1,19 +1,20 @@
 ---
 title: La Compagnie Médiévale
 home:
-  hero:
-    kicker: Académie d'escrime ancienne · Montréal
-    lead: >-
-      Arts martiaux historiques européens — épée longue, rapière,
-      épée-bocle — enseignés depuis 1995.
-    feeAmount: '150 $'
-    feeUnit: / 12 sem.
-    essai:
-      action: essai-cours
-      label: Essayer un cours
-    tarifs:
-      action: horaires-tarifs
-      label: Horaires & tarifs
+  # Le carton d'ouverture, à plat : ses textes se lisent au premier
+  # niveau, sans groupe intermédiaire. Les deux boutons gardent chacun
+  # leur libellé et leur cible fermée.
+  kicker: Académie d'escrime ancienne · Montréal
+  lead: >-
+    Arts martiaux historiques européens — épée longue, rapière,
+    épée-bocle — enseignés depuis 1995.
+  fee: '**150 $** / 12 sem.'
+  essai:
+    action: essai-cours
+    label: Essayer un cours
+  tarifs:
+    action: horaires-tarifs
+    label: Horaires & tarifs
   sections:
     upcomingTitle: Prochaines activités
     disciplinesTitle: Trois disciplines enseignées

@@ -17,15 +17,16 @@ type HomeAction = {
   label: string;
 };
 
-/** Le carton du hero de l'accueil : surtitre, phrase d'accroche, tarif en
- * bref — et ses deux actions, chacune vers une page du site. */
+/** Le carton d'ouverture de l'accueil, à plat dans le bloc `home` :
+ * surtitre, phrase d'accroche, tarif en bref (Markdown — le montant peut y
+ * passer en gras) — et ses deux actions, chacune vers une page du site.
+ * Les champs se lisent au premier niveau, sans groupe intermédiaire. */
 type HomeHero = {
   kicker: string;
   lead: string;
-  /** Le montant du tarif en bref, en gras : « 150 $ ». */
-  feeAmount: string;
-  /** Ce qui suit le montant : « / 12 sem. ». */
-  feeUnit: string;
+  /** Le tarif en bref, la dernière ligne de la liste : « **150 $** / 12
+   * sem. » — le gras fait partie du texte. */
+  fee: string;
   primary: HomeAction;
   secondary: HomeAction;
 };
@@ -95,17 +96,17 @@ function parseHeroAction(
   value: unknown,
   action: (typeof HERO_ACTIONS)[number],
 ): HomeAction {
-  const entry = asRecord(value, `home.hero.${action}`);
-  const written = asText(entry.action, `home.hero.${action}.action`);
+  const entry = asRecord(value, `home.${action}`);
+  const written = asText(entry.action, `home.${action}.action`);
   const choice = HERO_ACTIONS.find((candidate) => candidate === written);
 
   if (choice === undefined) {
-    invalid(`needs home.hero.${action}.action to be one of: ${HERO_ACTIONS.join(', ')}.`);
+    invalid(`needs home.${action}.action to be one of: ${HERO_ACTIONS.join(', ')}.`);
   }
 
   return {
     slug: actionTargets[choice],
-    label: asText(entry.label, `home.hero.${action}.label`),
+    label: asText(entry.label, `home.${action}.label`),
   };
 }
 
@@ -113,17 +114,15 @@ function parseHeroAction(
 export function parseHomeTexts(source: string): HomeTexts {
   const parsed = matter(source);
   const home = asRecord(parsed.data.home, 'home');
-  const hero = asRecord(home.hero, 'home.hero');
   const sections = asRecord(home.sections, 'home.sections');
 
   return {
     hero: {
-      kicker: asText(hero.kicker, 'home.hero.kicker'),
-      lead: asText(hero.lead, 'home.hero.lead'),
-      feeAmount: asText(hero.feeAmount, 'home.hero.feeAmount'),
-      feeUnit: asText(hero.feeUnit, 'home.hero.feeUnit'),
-      primary: parseHeroAction(hero.essai, 'essai-cours'),
-      secondary: parseHeroAction(hero.tarifs, 'horaires-tarifs'),
+      kicker: asText(home.kicker, 'home.kicker'),
+      lead: asText(home.lead, 'home.lead'),
+      fee: asText(home.fee, 'home.fee'),
+      primary: parseHeroAction(home.essai, 'essai-cours'),
+      secondary: parseHeroAction(home.tarifs, 'horaires-tarifs'),
     },
     sections: {
       upcomingTitle: asText(sections.upcomingTitle, 'home.sections.upcomingTitle'),
@@ -139,6 +138,24 @@ export function parseHomeTexts(source: string): HomeTexts {
 }
 
 const fileCache: { source?: string; value?: HomeTexts } = {};
+
+/** Un morceau du tarif en bref : en gras (« **150 $** ») ou en texte. */
+export type FeeSegment = {
+  text: string;
+  bold: boolean;
+};
+
+/**
+ * Le tarif en bref, coupé sur ses gras : « **150 $** / 12 sem. » devient
+ * « 150 $ » en gras, puis « / 12 sem. » en texte. Le gras fait partie du
+ * texte éditable ; le rendu recompose la même ligne qu'avant la fusion.
+ */
+export function feeSegments(fee: string): FeeSegment[] {
+  return fee
+    .split(/\*\*/u)
+    .map((text, index) => ({ text, bold: index % 2 === 1 }))
+    .filter((segment) => segment.text.length > 0);
+}
 
 /** Les textes de l'accueil, lus au build et validés une fois. */
 export function readHomeTexts(): HomeTexts {

@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { practiceSummaries } from '../../lib/club-schedule.ts';
 import { engravingSrc, plateAlt } from '../../lib/engravings.ts';
-import { readHomeTexts } from '../../lib/home-content.ts';
+import { feeSegments, readHomeTexts } from '../../lib/home-content.ts';
 import { pageHref } from '../../lib/navigation.ts';
 import { venueMapsTitle } from '../../lib/ui-links.ts';
 import { uiStrings } from '../../lib/ui-strings.ts';
@@ -90,7 +90,13 @@ function HomeHero() {
               </li>
             ))}
             <li>
-              <b>{hero.feeAmount}</b> {hero.feeUnit}
+              {feeSegments(hero.fee).map((segment, index) =>
+                segment.bold ? (
+                  <b key={index}>{segment.text}</b>
+                ) : (
+                  <span key={index}>{segment.text}</span>
+                ),
+              )}
             </li>
           </ul>
         </div>

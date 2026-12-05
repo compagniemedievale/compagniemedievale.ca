@@ -904,19 +904,9 @@ components:
   # bref) et les intertitres des sections de la page — prochaines activités,
   # disciplines, calendrier public, galerie. Les horaires détaillés et le
   # texte du club viennent d'ailleurs (club.yml, content/home.md).
+  # Les textes de l'accueil, à plat : le carton d'ouverture se lit au
+  # premier niveau, sans groupe intermédiaire, puis les sections.
   layout-home:
-    type: object
-    fields:
-      - name: hero
-        component: layout-hero
-        label: Carton d'ouverture
-      - name: sections
-        component: layout-home-sections
-        label: Sections
-
-  # Le carton d'ouverture de l'accueil : la planche Meyer reste un fond, le
-  # carton opaque porte tous les textes.
-  layout-hero:
     type: object
     fields:
       - name: kicker
@@ -929,22 +919,24 @@ components:
         type: string
         required: true
         description: La phrase de présentation du carton.
+      - name: fee
+        label: Tarif en bref
+        type: rich-text
+        required: true
+        description: >-
+          La dernière ligne de la liste des horaires — le gras fait partie du
+          texte, ex. « **150 $** / 12 sem. ».
+        options:
+          media: false
       - name: essai
         component: layout-hero-action
         label: Bouton principal
       - name: tarifs
         component: layout-hero-action
         label: Bouton secondaire
-      - name: feeAmount
-        label: Tarif en bref
-        type: string
-        required: true
-        description: 'Le montant, affiché en gras — ex. « 150 $ ».'
-      - name: feeUnit
-        label: Précision du tarif
-        type: string
-        required: true
-        description: 'Ce qui suit le montant — ex. « / 12 sem. ».'
+      - name: sections
+        component: layout-home-sections
+        label: Sections
 
   # Un bouton du carton : son libellé et sa cible, bornée à une page du site.
   layout-hero-action:

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseHomeTexts, readHomeTexts } from './home-content.ts';
+import { feeSegments, parseHomeTexts, readHomeTexts } from './home-content.ts';
 
 // Les gabarits sont construits en front matter : chaque cas invalide change
 // un champ, le corps Markdown reste celui de l'accueil.
@@ -15,22 +15,17 @@ Le corps de la page d'accueil.
 `;
 }
 
+/** Le carton d'ouverture, à plat au niveau du bloc `home`. */
 function heroBlock(): string {
-  const lines = [
-    '  hero:',
-    '    kicker: Académie d’escrime ancienne · Montréal',
-    '    lead: Arts martiaux historiques européens.',
-    "    feeAmount: '150 $'",
-    '    feeUnit: / 12 sem.',
-    '    essai:',
-    '      action: essai-cours',
-    '      label: Essayer un cours',
-    '    tarifs:',
-    '      action: horaires-tarifs',
-    '      label: Horaires & tarifs',
-  ];
-
-  return lines.join('\n');
+  return `  kicker: Académie d’escrime ancienne · Montréal
+  lead: Arts martiaux historiques européens.
+  fee: '**150 $** / 12 sem.'
+  essai:
+    action: essai-cours
+    label: Essayer un cours
+  tarifs:
+    action: horaires-tarifs
+    label: Horaires & tarifs`;
 }
 
 function sectionsBlock(): string {
@@ -47,14 +42,13 @@ ${heroBlock()}
 ${sectionsBlock()}`;
 
 describe('parseHomeTexts', () => {
-  it('reads the hero and its sections, resolving the closed actions', () => {
+  it('reads the flat hero and its sections, resolving the closed actions', () => {
     const home = parseHomeTexts(homeSource(validFront()));
 
     expect(home.hero).toEqual({
       kicker: 'Académie d’escrime ancienne · Montréal',
       lead: 'Arts martiaux historiques européens.',
-      feeAmount: '150 $',
-      feeUnit: '/ 12 sem.',
+      fee: '**150 $** / 12 sem.',
       primary: { slug: 'politiques', label: 'Essayer un cours' },
       secondary: { slug: 'calendrier', label: 'Horaires & tarifs' },
     });
@@ -66,7 +60,7 @@ describe('parseHomeTexts', () => {
     const bad = validFront().replace('action: essai-cours', 'action: visiter');
 
     expect(() => parseHomeTexts(homeSource(bad))).toThrow(
-      'needs home.hero.essai-cours.action to be one of: essai-cours, horaires-tarifs.',
+      'needs home.essai-cours.action to be one of: essai-cours, horaires-tarifs.',
     );
   });
 
@@ -87,15 +81,7 @@ describe('parseHomeTexts', () => {
     );
   });
 
-  it('rejects a hero or sections that is not a mapping', () => {
-    expect(() =>
-      parseHomeTexts(
-        homeSource(`home:
-  hero: un texte
-${sectionsBlock()}`),
-      ),
-    ).toThrow('must describe home.hero as named fields (a mapping).');
-
+  it('rejects sections that is not a mapping', () => {
     expect(() =>
       parseHomeTexts(
         homeSource(`home:
@@ -105,11 +91,38 @@ ${heroBlock()}
     ).toThrow('must describe home.sections as named fields (a mapping).');
   });
 
+  it('rejects an action entry that is not a mapping', () => {
+    const bad = validFront().replace(
+      `  essai:
+    action: essai-cours
+    label: Essayer un cours`,
+      '  essai: un texte',
+    );
+
+    expect(() => parseHomeTexts(homeSource(bad))).toThrow(
+      'must describe home.essai-cours as named fields (a mapping).',
+    );
+  });
+
   it('reads the committed home.md and validates it', () => {
     const home = readHomeTexts();
 
     expect(home.hero.kicker).toBe("Académie d'escrime ancienne · Montréal");
+    expect(home.hero.fee).toBe('**150 $** / 12 sem.');
     expect(home.sections.galleryTitle).toBe('La vie du club');
     expect(readHomeTexts()).toBe(home);
+  });
+});
+
+describe('feeSegments', () => {
+  it('cuts the brief fee on its bold spans', () => {
+    expect(feeSegments('**150 $** / 12 sem.')).toEqual([
+      { text: '150 $', bold: true },
+      { text: ' / 12 sem.', bold: false },
+    ]);
+  });
+
+  it('keeps a plain fee as one unbolded segment', () => {
+    expect(feeSegments('Gratuit')).toEqual([{ text: 'Gratuit', bold: false }]);
   });
 });
