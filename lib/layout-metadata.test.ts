@@ -14,11 +14,6 @@ function aLink(slug = './contact', label = 'Contact'): LayoutLink {
   return { slug, label };
 }
 
-/** L'adresse écrite dans le fichier, ramenée au segment attendu. */
-function written(link: LayoutLink): Record<string, string> {
-  return { label: link.label, slug: `./${link.slug}` };
-}
-
 function aPlate(overrides: Record<string, string> = {}): Record<string, string> {
   return { author: 'Hans Talhoffer', work: 'Fechtbuch', year: '1467', ...overrides };
 }
