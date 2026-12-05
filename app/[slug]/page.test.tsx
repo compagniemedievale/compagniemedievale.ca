@@ -154,9 +154,9 @@ describe('content page', () => {
         {
           heading: 'Épée longue',
           href: '../epee-longue/',
-          blocks: [{ text: 'Tradition allemande.' }],
+          text: 'Tradition allemande.',
         },
-        { heading: 'Rapière', blocks: [{ text: 'Verdadera Destreza.' }] },
+        { heading: 'Rapière', text: 'Verdadera Destreza.' },
       ],
       instructors: [],
     });
@@ -175,7 +175,7 @@ describe('content page', () => {
     vi.mocked(readPageContent).mockResolvedValue({
       title: 'Épée bocle',
       body: 'Présentation.',
-      sections: [{ heading: 'Sources', blocks: [{ text: 'MS i.33.' }] }],
+      sections: [{ heading: 'Sources', text: 'MS i.33.' }],
       instructors: [],
     });
 

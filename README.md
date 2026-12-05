@@ -84,14 +84,18 @@ commits to `main`.
 Raw HTML in Markdown is skipped (`<Markdown skipHtml>`) and unsafe link protocols are
 filtered by `react-markdown`.
 
-`.pages.yml` exposes the content as **Accueil (français)** (the single `home.md`) and a
-**Pages** collection over the rest of `content/fr`. Both are conservative: editors
-revise existing pages, they cannot create, rename or delete files, so the CMS never adds
-a route by accident. It also configures a **media library** over `public/photos/`: an
-instructor's `portrait` is an `image` field, so an editor uploads the file from the form
-and the public path is written into the front matter. Uploads land in
-`public/photos/portraits/`, and `tools/photo-normalize.ts` brings them into the club's
-photo pipeline (≤ 1400 px, no EXIF, progressive) during the build.
+`.pages.yml` exposes each structurally distinct page as its own `file` entry so editors
+only see relevant fields — **Accueil (français)** (`home.md`), **Équipe**
+(`equipe-dinstructeurs.md`, the only entry carrying `instructors`), **Cours & Sources**
+(`activites-proposees.md`), **Horaires & Tarifs** (`calendrier.md`), **Contact**
+(`contact.md`), and **Données du club** (`club.yml`) — alongside a **Pages** collection
+over the remaining pages, where each card is a simple heading plus a rich-text box. All
+entries are conservative: editors revise existing pages, they cannot create, rename or
+delete files, so the CMS never adds a route by accident. It also configures a **media
+library** over `public/photos/`: an instructor's `portrait` is an `image` field, so an
+editor uploads the file from the form and the public path is written into the front
+matter. Uploads land in `public/photos/portraits/`, and `tools/photo-normalize.ts` brings
+them into the club's photo pipeline (≤ 1400 px, no EXIF, progressive) during the build.
 
 `content/**` is excluded from oxfmt, so a CMS save cannot fail CI because of its line
 wrapping or front matter style. Content still passes validation and the export check.

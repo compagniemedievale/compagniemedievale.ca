@@ -1,12 +1,14 @@
 # The club edits its French content here. French is the source language; the
 # optional English translations (content/en/<slug>.md) are not exposed yet.
 #
-# A page has a Markdown `body` for its introduction and prose, plus optional
-# structured lists the editor fills field by field instead of retyping a whole
-# bullet line: `sections` (the cards under the introduction) and `instructors`
-# (the team page). A card is either `text` (Markdown kept as written) or
-# `blocks` (structured links). The site refuses a page whose structure is
-# malformed, so a save that breaks it does not publish.
+# Each page with its own structure gets a dedicated `file` entry so editors
+# only see the fields that actually belong there: Accueil (prose), Équipe
+# (instructors only), Cours & Sources (cards with optional links), Horaires &
+# Tarifs (session cards fed from club.yml), Contact (text, venues or socials
+# cards), and Données du club (sessions and venues). Every other page lives in
+# the `Pages` collection with a plain Markdown body and simple free-form cards
+# (`heading` + rich-text `text`). The site refuses malformed content at build
+# time, so a broken save never publishes.
 #
 # The reusable field groups live under `components:` and are pulled in with
 # `component:` instead of `type:`.
@@ -57,18 +59,162 @@ content:
             required: true
             options:
               media: false
-      # Every other file in content/fr is one page; its filename is its URL
-      # (/<slug>/), so this collection stays conservative like Accueil:
-      # editors revise existing pages, they do not add or rename routes.
+      # L'équipe d'instructeurs est la seule page à porter des portraits : sa
+      # propre entrée évite d'afficher la section « Instructeurs » sur le reste
+      # du site.
+      - name: equipe-fr
+        label: Équipe
+        type: file
+        path: content/fr/equipe-dinstructeurs.md
+        format: yaml-frontmatter
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: instructors
+            component: page-instructor
+            label: Instructeurs
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {name}'
+
+      # Cours & Sources est la seule page dont les cartes redirigent vers une
+      # autre page (« En apprendre plus → »).
+      - name: cours-fr
+        label: Cours & Sources
+        type: file
+        path: content/fr/activites-proposees.md
+        format: yaml-frontmatter
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Introduction
+            type: rich-text
+            options:
+              media: false
+          - name: sections
+            component: course-card
+            label: Cartes
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {heading}'
+
+      # Horaires & Tarifs compose les créneaux et les lieux depuis Données du
+      # club ; chaque carte ne laisse à l'éditeur que l'intertitre, le choix de
+      # session et les tarifs en texte libre.
+      - name: horaires-fr
+        label: Horaires & Tarifs
+        type: file
+        path: content/fr/calendrier.md
+        format: yaml-frontmatter
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Introduction
+            type: rich-text
+            options:
+              media: false
+          - name: sections
+            component: session-card
+            label: Cartes
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {heading}'
+
+      # Contact combine trois sortes de cartes : un contenu libre (courriel et
+      # téléphone), la liste des lieux tirée de Données du club, et le bloc des
+      # réseaux sociaux. Chaque type n'affiche que ses propres champs.
+      - name: contact-fr
+        label: Contact
+        type: file
+        path: content/fr/contact.md
+        format: yaml-frontmatter
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Introduction
+            type: rich-text
+            options:
+              media: false
+          - name: sections
+            label: Cartes
+            type: block
+            blockKey: kind
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {heading}'
+            blocks:
+              - name: text
+                label: Contenu libre
+                component: page-section
+              - name: venues
+                label: Lieux du club
+                fields:
+                  - name: heading
+                    label: Intertitre
+                    type: string
+                    required: true
+                  - name: intro
+                    label: Texte au-dessus des lieux
+                    type: rich-text
+                    options:
+                      media: false
+                  - name: outro
+                    label: Texte en dessous des lieux
+                    type: rich-text
+                    options:
+                      media: false
+              - name: socials
+                label: Réseaux sociaux
+                fields:
+                  - name: heading
+                    label: Intertitre
+                    type: string
+                    required: true
+
+      # Toutes les autres pages de content/fr partagent la même forme simple :
+      # une introduction en Markdown et des cartes en texte libre. Les fichiers
+      # spéciaux (Accueil, Équipe, Cours & Sources, Horaires & Tarifs, Contact)
+      # et club.yml sont exclus pour ne pas apparaître deux fois.
       - name: pages-fr
         label: Pages
         type: collection
         path: content/fr
         format: yaml-frontmatter
         subfolders: false
-        # club.yml est un fichier de données, pas une page : il ne doit ni
-        # apparaître dans la collection ni devenir une route.
-        exclude: [home.md, club.yml]
+        exclude:
+          - home.md
+          - equipe-dinstructeurs.md
+          - activites-proposees.md
+          - calendrier.md
+          - contact.md
+          - club.yml
         operations:
           create: false
           rename: false
@@ -85,9 +231,9 @@ content:
           - name: body
             label: Contenu
             type: rich-text
-            # Pas obligatoire : une page peut n'avoir aucune introduction et
-            # vivre entièrement dans ses cartes, comme l'équipe dans ses
-            # portraits ou les accessoires dans une seule carte.
+            # Pas obligatoire : une page peut vivre entièrement dans ses cartes
+            # (comme Accessoires), ou uniquement dans son contenu sans cartes
+            # (comme Livres ou Rapière).
             options:
               media: false
           - name: sections
@@ -97,13 +243,6 @@ content:
               collapsible:
                 collapsed: true
                 summary: '{index}. {heading}'
-          - name: instructors
-            component: page-instructor
-            label: Instructeurs
-            list:
-              collapsible:
-                collapsed: true
-                summary: '{index}. {name}'
 
       # Les données du club — sessions, horaires, lieux — qui nourrissent le
       # pied de page, l'accueil, la page Contact et la page Horaires & tarifs.
@@ -134,9 +273,24 @@ content:
                 summary: '{index}. {key}'
 
 components:
-  # Une carte sous l'introduction : un intertitre et son contenu. `href` fait
-  # de l'intertitre un lien vers une autre page et ajoute « En apprendre plus ».
+  # Une carte simple : un intertitre et une boîte de texte libre (Markdown).
   page-section:
+    type: object
+    fields:
+      - name: heading
+        label: Intertitre
+        type: string
+        required: true
+      - name: text
+        label: Contenu
+        type: rich-text
+        required: true
+        options:
+          media: false
+
+  # Une carte de Cours & Sources : `href` rend l'intertitre cliquable et ajoute
+  # l'appel « En apprendre plus → ».
+  course-card:
     type: object
     fields:
       - name: heading
@@ -146,118 +300,35 @@ components:
       - name: href
         label: Lien de l'intertitre
         type: string
-        description: 'Un chemin du site (../politiques/) ou une adresse https.'
-      - name: socials
-        label: Afficher les réseaux sociaux
-        type: boolean
-        description: Remplace le contenu de la carte par la liste du club.
+        description: 'Un chemin du site (../epee-longue/) ou une adresse https.'
+      - name: text
+        label: Contenu
+        type: rich-text
+        required: true
+        options:
+          media: false
+
+  # Une carte d'Horaires & Tarifs : les créneaux et les lieux viennent de
+  # Données du club ; le texte libre porte les tarifs entre les deux.
+  session-card:
+    type: object
+    fields:
+      - name: heading
+        label: Intertitre
+        type: string
+        required: true
       - name: session
         label: Session du club
         type: select
         options:
           values: [standard, ete]
         description: >-
-          Compose la carte depuis les données du club : horaires et lieux de la
-          session choisie, automatiquement. Les blocs ci-dessous ne portent
-          alors que les tarifs.
-      - name: venues
-        label: Liste des lieux du club
-        type: boolean
-        description: >-
-          Compose la carte depuis les lieux de pratique du club (noms, liens
-          Google Maps, saisons, adresses). Les textes d'ouverture et de fermeture
-          restent à écrire.
-      - name: intro
-        label: Texte au-dessus des lieux
-        type: rich-text
-        description: Pour une carte « Liste des lieux » uniquement.
-        options:
-          media: false
-      - name: outro
-        label: Texte en dessous des lieux
-        type: rich-text
-        description: Pour une carte « Liste des lieux » uniquement.
-        options:
-          media: false
-      - name: layout
-        label: Présentation
-        type: select
-        default: bullet
-        options:
-          values: [bullet, paragraph]
+          Compose automatiquement les horaires et les lieux depuis Données du
+          club.
       - name: text
-        label: Texte
+        label: Tarifs et précisions
         type: rich-text
-        description: Le Markdown de la carte ; laissez vide pour une liste de liens.
-        options:
-          media: false
-      - name: blocks
-        component: page-block
-        label: Blocs
-        list: true
-
-  # Un bloc de carte : soit un paragraphe d'introduction, soit une liste.
-  page-block:
-    type: object
-    fields:
-      - name: text
-        label: Paragraphe
-        type: rich-text
-        options:
-          media: false
-      - name: items
-        component: page-item
-        label: Liens
-        list: true
-
-  # Une entrée d'une liste : un libellé avec sa destination, une précision
-  # entre parenthèses (note) ou après deux-points (description). `text` garde
-  # une ligne dont les liens sont dans la phrase, si les autres champs ne la
-  # décriraient pas sans la déformer.
-  page-item:
-    type: object
-    fields:
-      - name: title
-        label: Titre en gras
-        type: string
-        description: Sur sa ligne, au-dessus du lien.
-      - name: prefix
-        label: Texte avant le lien
-        type: string
-      - name: label
-        label: Libellé
-        type: string
-      - name: url
-        label: Destination
-        type: string
-      - name: links
-        label: Liens groupés
-        type: object
-        list: true
-        description: Pour plusieurs liens sans libellé commun, ex. « ([UE](…) / [Canada](…)) ».
-        fields:
-          - name: label
-            type: string
-            required: true
-          - name: url
-            type: string
-            required: true
-      - name: separator
-        label: Séparateur des liens groupés
-        type: string
-        description: « / » par défaut ; « , » ou « ou » selon la phrase.
-      - name: grouped
-        label: Entre parenthèses
-        type: boolean
-      - name: note
-        label: Précision entre parenthèses
-        type: string
-      - name: description
-        label: Précision après deux-points
-        type: text
-      - name: text
-        label: Ligne entière (Markdown)
-        type: rich-text
+        description: Inséré entre les horaires et les lieux de la session.
         options:
           media: false
 

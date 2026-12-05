@@ -1,84 +1,9 @@
-// Recompose le Markdown d'une carte structurée, exactement comme le club
-// l'écrivait à la main avant la migration. Le rendu garde donc le même
-// pipeline react-markdown : mêmes cartes, mêmes liens filtrés, mêmes photos.
-// La structure déplace la source de vérité, jamais l'apparence.
+// Recompose le Markdown d'une carte ou d'un portrait déclaré en front matter.
+// Le rendu garde donc le même pipeline react-markdown : mêmes cartes, mêmes
+// liens filtrés, mêmes photos. La structure déplace la source de vérité,
+// jamais l'apparence.
 
-import type {
-  CardBlock,
-  Instructor,
-  LinkItem,
-  PageCard,
-  PageContent,
-} from './content.ts';
-
-/**
- * Les liens d'une entrée, joints par son séparateur (« / », « , » ou « ou »).
- * `grouped` les entoure de parenthèses, comme la puce d'origine
- * « Blackfencer ([UE](…), [Canada](…)) ».
- */
-function linksLine(links: { label: string; url: string }[], item: LinkItem): string {
-  const line = links
-    .map((link) => `[${link.label}](${link.url})`)
-    .join(item.separator ?? ' / ');
-
-  return item.grouped === true ? `(${line})` : line;
-}
-
-/** Le lien porté par l'entrée : ses `links`, son `url`, ou son libellé nu. */
-function itemLink(item: LinkItem): string {
-  if (item.links !== undefined) {
-    return linksLine(item.links, item);
-  }
-
-  if (item.url !== undefined) {
-    return `[${item.label}](${item.url})`;
-  }
-
-  // Le validateur exige un libellé ou une liste de liens : sans l'un des deux,
-  // l'entrée fait échouer le build. Le repli n'existe que pour le type, et une
-  // entrée réduite à son titre n'a pas de ligne à elle.
-  return item.label ?? '';
-}
-
-/**
- * Une entrée d'une liste à puces. `text` porte les rares entrées dont les
- * liens sont imbriqués dans la phrase ou qui citent un tarif ; sinon les
- * champs se recomposent dans l'ordre de la puce d'origine.
- */
-function bulletItem(item: LinkItem): string {
-  if (item.text !== undefined) {
-    return item.text;
-  }
-
-  const prefix = item.prefix === undefined ? '' : `${item.prefix} `;
-  const note = item.note === undefined ? '' : ` (${item.note})`;
-  const description = item.description === undefined ? '' : ` : ${item.description}`;
-
-  return `${prefix}${itemLink(item)}${note}${description}`;
-}
-
-/**
- * Une entrée d'une liste en paragraphes (les sources de l'épée longue) : son
- * titre en gras, puis ses liens, chacun sur sa propre ligne.
- */
-function paragraphItem(item: LinkItem): string {
-  const content = item.text ?? itemLink(item);
-
-  return item.title === undefined ? content : `**${item.title}**\n\n${content}`;
-}
-
-/** Un bloc : son texte verbatim, ou ses entrées selon la présentation. */
-function blockMarkdown(block: CardBlock, layout: PageCard['layout']): string {
-  if (block.text !== undefined) {
-    return block.text;
-  }
-
-  const paragraph = layout === 'paragraph';
-
-  return block.items
-    .map((item) => (paragraph ? paragraphItem(item) : `- ${bulletItem(item)}`))
-    .join(paragraph ? '\n\n' : '\n');
-}
+import type { Instructor, PageCard, PageContent } from './content.ts';
 
 /**
  * Le Markdown d'une carte : son intertitre de niveau 2, puis son contenu. Un
@@ -89,17 +14,11 @@ export function cardMarkdown(card: PageCard): string {
   const heading =
     card.href === undefined ? card.heading : `[${card.heading}](${card.href})`;
 
-  if (card.text !== undefined) {
-    return `## ${heading}\n\n${card.text}`;
-  }
-
-  if (card.blocks === undefined) {
+  if (card.text === undefined) {
     return `## ${heading}`;
   }
 
-  return `## ${heading}\n\n${card.blocks
-    .map((block) => blockMarkdown(block, card.layout))
-    .join('\n\n')}`;
+  return `## ${heading}\n\n${card.text}`;
 }
 
 /**

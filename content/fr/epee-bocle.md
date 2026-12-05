@@ -2,14 +2,10 @@
 title: Épée & Bocle
 sections:
   - heading: Sources
-    blocks:
-      - items:
-          - label: MS i.33
-            url: 'https://wiktenauer.com/wiki/Walpurgis_Fechtbuch_(MS_I.33)'
-          - label: Opera Nova (Antonio Manciolino)
-            url: 'https://wiktenauer.com/wiki/Opera_Nova_(Antonio_Manciolino)'
-          - label: Opera Nova (Achille Marozzo)
-            url: 'https://wiktenauer.com/wiki/Opera_Nova_(Achille_Marozzo)'
+    text: |-
+      - [MS i.33](https://wiktenauer.com/wiki/Walpurgis_Fechtbuch_(MS_I.33))
+      - [Opera Nova (Antonio Manciolino)](https://wiktenauer.com/wiki/Opera_Nova_(Antonio_Manciolino))
+      - [Opera Nova (Achille Marozzo)](https://wiktenauer.com/wiki/Opera_Nova_(Achille_Marozzo))
 ---
 
 ![Deux escrimeurs à l'épée et au bocle croisant le fer devant la bannière du club](/photos/epee-bocle-drapeau.jpg "Épée et bocle en démonstration publique.")

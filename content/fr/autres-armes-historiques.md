@@ -2,26 +2,13 @@
 title: Autres armes historiques
 sections:
   - heading: Sources
-    blocks:
-      - items:
-          - label: Le jeu de la hache
-            url: 'https://wiktenauer.com/wiki/Le_Jeu_de_la_Hache_(MS_Fran%C3%A7ais_1996)'
-            note: armes d'hast
-          - label: Lecküchner
-            url: 'https://wiktenauer.com/wiki/Kunst_des_Messerfechtens_(Cgm_582)'
-            note: messer
-          - label: Angelo
-            url: 'http://swordfight.uk/wp-content/uploads/2016/11/Infantry-Sword-Exercise-Angelo-1817.pdf'
-            note: sabre militaire
-          - label: Roworth
-            url: 'http://swordfight.uk/wp-content/uploads/2018/01/ART-OF-DEFENCE-ON-FOOT-1824-Fourth-Edition.pdf'
-            note: sabre militaire
-          - label: Joachim Meyer
-            url: 'https://wiktenauer.com/wiki/Gr%C3%BCndtliche_Beschreibung_der_Kunst_des_Fechtens_(Joachim_Meyer)'
-            note: 'dussack, dague, armes d''hast'
-          - label: Paulus Hector Mair
-            url: 'https://wiktenauer.com/wiki/Opus_Amplissimum_de_Arte_Athletica_(Cod.icon._393)'
-            note: 'dussack, dague, faux, faucille…'
+    text: |-
+      - [Le jeu de la hache](https://wiktenauer.com/wiki/Le_Jeu_de_la_Hache_(MS_Fran%C3%A7ais_1996)) (armes d'hast)
+      - [Lecküchner](https://wiktenauer.com/wiki/Kunst_des_Messerfechtens_(Cgm_582)) (messer)
+      - [Angelo](http://swordfight.uk/wp-content/uploads/2016/11/Infantry-Sword-Exercise-Angelo-1817.pdf) (sabre militaire)
+      - [Roworth](http://swordfight.uk/wp-content/uploads/2018/01/ART-OF-DEFENCE-ON-FOOT-1824-Fourth-Edition.pdf) (sabre militaire)
+      - [Joachim Meyer](https://wiktenauer.com/wiki/Gr%C3%BCndtliche_Beschreibung_der_Kunst_des_Fechtens_(Joachim_Meyer)) (dussack, dague, armes d'hast)
+      - [Paulus Hector Mair](https://wiktenauer.com/wiki/Opus_Amplissimum_de_Arte_Athletica_(Cod.icon._393)) (dussack, dague, faux, faucille…)
 ---
 
 ![Le traité de Joachim Meyer (1570) posé près d'un dussack](/photos/sources-meyer-dussack.jpg "Le Meyer de 1570 et le dussack : la source et l'arme qu'elle décrit.")

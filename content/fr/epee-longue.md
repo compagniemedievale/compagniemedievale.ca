@@ -2,15 +2,22 @@
 title: Épée longue
 sections:
   - heading: Sources
-    blocks:
-      - text: '**Compilation Wiktenauer de trois traités (MS3227a, Ringeck et Danzig) – XIVe-XVe siècles**'
-      - text: '[PDF](https://hroarr.com/wp-content/downloads//the-recital-of-the-chivalric-art-of-fencing-of-the-grand-master-johannes-liechtenauer-v2-2/)'
-      - text: '**Jude Lew – XVe siècle**'
-      - text: '[Livre papier](https://www.woodenswords.com/Jude_Lew_Das_Fechtbuch_p/book-jud01.htm) / [Wiktenauer](https://wiktenauer.com/wiki/Codex_Lew_(Cod.I.6.4%C2%BA.3))'
-      - text: '**Codex Wallerstein – XVe siècle**'
-      - text: '[Livre papier](https://www.goodreads.com/book/show/54914.Codex_Wallerstein) / [Wiktenauer](https://wiktenauer.com/wiki/Codex_Wallerstein_(Cod.I.6.4%C2%BA.2))'
-      - text: '**Joachim Meyer – XVIe siècle**'
-      - text: 'Livre papier ([ici](https://www.lulu.com/en/us/shop/michael-chidester-and-tobias-stimmer/the-illustrated-meyer-hardcover/hardcover/product-1jwz5mke.html?page=1&pageSize=4) ou [là](https://www.goodreads.com/book/show/1064350.The_Art_of_Combat)) / [Wiktenauer](https://wiktenauer.com/wiki/Gr%C3%BCndtliche_Beschreibung_der_Kunst_des_Fechtens_(Joachim_Meyer))'
+    text: |-
+      **Compilation Wiktenauer de trois traités (MS3227a, Ringeck et Danzig) – XIVe-XVe siècles**
+
+      [PDF](https://hroarr.com/wp-content/downloads//the-recital-of-the-chivalric-art-of-fencing-of-the-grand-master-johannes-liechtenauer-v2-2/)
+
+      **Jude Lew – XVe siècle**
+
+      [Livre papier](https://www.woodenswords.com/Jude_Lew_Das_Fechtbuch_p/book-jud01.htm) / [Wiktenauer](https://wiktenauer.com/wiki/Codex_Lew_(Cod.I.6.4%C2%BA.3))
+
+      **Codex Wallerstein – XVe siècle**
+
+      [Livre papier](https://www.goodreads.com/book/show/54914.Codex_Wallerstein) / [Wiktenauer](https://wiktenauer.com/wiki/Codex_Wallerstein_(Cod.I.6.4%C2%BA.2))
+
+      **Joachim Meyer – XVIe siècle**
+
+      Livre papier ([ici](https://www.lulu.com/en/us/shop/michael-chidester-and-tobias-stimmer/the-illustrated-meyer-hardcover/hardcover/product-1jwz5mke.html?page=1&pageSize=4) ou [là](https://www.goodreads.com/book/show/1064350.The_Art_of_Combat)) / [Wiktenauer](https://wiktenauer.com/wiki/Gr%C3%BCndtliche_Beschreibung_der_Kunst_des_Fechtens_(Joachim_Meyer))
 ---
 
 ![Rangée d'élèves à l'épée longue pendant un entraînement, dans un gymnase](/photos/entrainement-halle-bois.jpg "Entraînement à l'épée longue, automne 2019.")

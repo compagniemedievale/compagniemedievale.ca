@@ -48,193 +48,75 @@ sections:
     });
   });
 
-  it('reads a links card with every field of an entry', () => {
-    const page = parse(`title: Armes
+  it('reads Contact block cards discriminated by kind', () => {
+    const page = parse(`title: Contact
 sections:
-  - heading: Épée courte
-    blocks:
-      - text: Idéales pour commencer.
-      - items:
-          - label: Regenyei
-            url: https://regenyei.com/
-            note: milieu de gamme
-            description: 'disponible en Europe'
-          - title: Meyer – XVIe siècle
-            links:
-              - label: Livre papier
-                url: https://paper.example/
-              - label: Wiktenauer
-                url: https://wiki.example/
-            separator: ' / '
-          - text: 'Cold steel (seulement pour les [dagues](https://cold.example/))'
-          - label: etc…`);
-
-    const [card] = page.sections as {
-      blocks: { text?: string; items?: Record<string, unknown>[] }[];
-    }[];
-
-    expect(card).toEqual({
-      heading: 'Épée courte',
-      blocks: [
-        { text: 'Idéales pour commencer.' },
-        {
-          items: [
-            {
-              label: 'Regenyei',
-              url: 'https://regenyei.com/',
-              note: 'milieu de gamme',
-              description: 'disponible en Europe',
-            },
-            {
-              title: 'Meyer – XVIe siècle',
-              separator: ' / ',
-              links: [
-                { label: 'Livre papier', url: 'https://paper.example/' },
-                { label: 'Wiktenauer', url: 'https://wiki.example/' },
-              ],
-            },
-            { text: 'Cold steel (seulement pour les [dagues](https://cold.example/))' },
-            { label: 'etc…' },
-          ],
-        },
-      ],
-    });
-  });
-
-  it('reads a grouped entry: a prefix and several links between parentheses', () => {
-    const page = parse(`title: Armes
-sections:
-  - heading: Synthétiques
-    blocks:
-      - items:
-          - prefix: Blackfencer
-            separator: ', '
-            grouped: true
-            links:
-              - label: UE
-                url: https://ue.example/
-              - label: Canada
-                url: https://ca.example/`);
-
-    const [card] = page.sections as { blocks: { items: unknown[] }[] }[];
-    expect(card.blocks[0].items[0]).toEqual({
-      prefix: 'Blackfencer',
-      separator: ', ',
-      grouped: true,
-      links: [
-        { label: 'UE', url: 'https://ue.example/' },
-        { label: 'Canada', url: 'https://ca.example/' },
-      ],
-    });
-  });
-
-  it('reads a paragraph-layout card and a socials card', () => {
-    const page = parse(`title: Sources
-sections:
-  - heading: Sources
-    layout: paragraph
-    blocks:
-      - items:
-          - label: Jude Lew
-            url: https://lew.example/
-  - heading: Nous suivre
-    socials: true`);
+  - kind: venues
+    heading: Venez nous voir
+    intro: Les cours ont lieu à plusieurs endroits.
+    outro: Les heures sont ailleurs.
+  - kind: text
+    heading: Courriel
+    text: '- [courriel](mailto:a@example.com)'
+  - kind: socials
+    heading: Nous suivre`);
 
     expect(page.sections).toEqual([
       {
-        heading: 'Sources',
-        layout: 'paragraph',
-        blocks: [{ items: [{ label: 'Jude Lew', url: 'https://lew.example/' }] }],
+        heading: 'Venez nous voir',
+        venues: true,
+        intro: 'Les cours ont lieu à plusieurs endroits.',
+        outro: 'Les heures sont ailleurs.',
       },
+      { heading: 'Courriel', text: '- [courriel](mailto:a@example.com)' },
       { heading: 'Nous suivre', socials: true },
     ]);
   });
 
-  it('accepts a card with an explicit socials: false', () => {
+  it('accepts explicit socials and venues flags as well as a bare venues card', () => {
     const page = parse(`title: Contact
 sections:
   - heading: Lieu
     socials: false
-    text: Montréal.`);
-
-    expect(page.sections[0]).toEqual({ heading: 'Lieu', text: 'Montréal.' });
-  });
-
-  it('carries a link and a presentation on a links card', () => {
-    const page = parse(`title: Armes
-sections:
-  - heading: Sources
-    href: ../epee-longue/
-    layout: paragraph
-    blocks:
-      - items:
-          - label: Wiktenauer
-            url: https://wiki.example/`);
-
-    expect(page.sections[0]).toEqual({
-      heading: 'Sources',
-      href: '../epee-longue/',
-      layout: 'paragraph',
-      blocks: [{ items: [{ label: 'Wiktenauer', url: 'https://wiki.example/' }] }],
-    });
-  });
-
-  it('reads a venues card with its intro and outro', () => {
-    const page = parse(`title: Contact
-sections:
-  - heading: Venez nous voir
-    venues: true
-    intro: Les cours ont lieu à plusieurs endroits.
-    outro: Les heures sont ailleurs.`);
-
-    expect(page.sections[0]).toEqual({
-      heading: 'Venez nous voir',
-      venues: true,
-      intro: 'Les cours ont lieu à plusieurs endroits.',
-      outro: 'Les heures sont ailleurs.',
-    });
-  });
-
-  it('reads a bare venues card and a session card with a link and a layout', () => {
-    const page = parse(`title: Contact
-sections:
+    venues: false
+    text: Montréal.
   - heading: Lieux
     venues: true
-  - heading: Horaire régulier
-    href: ../calendrier/
-    layout: paragraph
-    session: standard`);
+  - heading: Nous suivre
+    socials: true`);
 
-    expect(page.sections[0]).toEqual({ heading: 'Lieux', venues: true });
-    expect(page.sections[1]).toEqual({
-      heading: 'Horaire régulier',
-      href: '../calendrier/',
-      layout: 'paragraph',
-      session: 'standard',
-      blocks: [],
-    });
+    expect(page.sections).toEqual([
+      { heading: 'Lieu', text: 'Montréal.' },
+      { heading: 'Lieux', venues: true },
+      { heading: 'Nous suivre', socials: true },
+    ]);
   });
 
-  it('reads a session card, with its editor blocks or without any', () => {
+  it('reads a session card, with its tariffs text, with an href, or bare', () => {
     const page = parse(`title: Horaires
 sections:
   - heading: Horaire régulier
     session: standard
-    blocks:
-      - text: '### Tarifs'
+    href: ../calendrier/
+    text: |-
+      ### Tarifs
+
+      - Session : 150$
   - heading: Horaire d'été
     session: ete`);
 
-    expect(page.sections[0]).toEqual({
-      heading: 'Horaire régulier',
-      session: 'standard',
-      blocks: [{ text: '### Tarifs' }],
-    });
-    expect(page.sections[1]).toEqual({
-      heading: "Horaire d'été",
-      session: 'ete',
-      blocks: [],
-    });
+    expect(page.sections).toEqual([
+      {
+        heading: 'Horaire régulier',
+        session: 'standard',
+        href: '../calendrier/',
+        text: '### Tarifs\n\n- Session : 150$',
+      },
+      {
+        heading: "Horaire d'été",
+        session: 'ete',
+      },
+    ]);
   });
 
   it('rejects a venues card that also carries content', () => {
@@ -257,23 +139,34 @@ sections:
     ).toThrow(/may only give sections\[0\] an intro or an outro on a venues card/);
   });
 
-  it('rejects a session card with an unknown session or a text', () => {
+  it('rejects an unknown card kind or kind combined with legacy flags', () => {
+    expect(
+      bad(`title: T
+sections:
+  - kind: galerie
+    heading: H
+    text: A.`),
+    ).toThrow(/needs sections\[0\]\.kind to be text, venues or socials/);
+
+    expect(
+      bad(`title: T
+sections:
+  - kind: text
+    heading: H
+    socials: true`),
+    ).toThrow(
+      /must not combine sections\[0\]\.kind with socials, venues or session flags/,
+    );
+  });
+
+  it('rejects a session card with an unknown session or combined with venues or socials', () => {
     expect(
       bad(`title: T
 sections:
   - heading: H
     session: hiver`),
     ).toThrow(/needs sections\[0\]\.session to be standard or ete/);
-    expect(
-      bad(`title: T
-sections:
-  - heading: H
-    session: standard
-    text: Horaire recopié.`),
-    ).toThrow(/must not give sections\[0\] a text when it is a session card/);
-  });
 
-  it('rejects a card that is both a session and a venues card', () => {
     expect(
       bad(`title: T
 sections:
@@ -281,6 +174,16 @@ sections:
     session: standard
     venues: true`),
     ).toThrow(/must not give sections\[0\] both a session and a venues flag/);
+
+    expect(
+      bad(`title: T
+sections:
+  - heading: H
+    socials: true
+    session: standard`),
+    ).toThrow(
+      /must not combine sections\[0\] as a socials card with a session or venues flag/,
+    );
   });
 });
 
@@ -401,12 +304,6 @@ sections:
     ).toThrow(/must keep sections\[0\]\.heading on a single line/);
   });
 
-  it('rejects an unknown layout', () => {
-    expect(
-      bad('title: T\nsections:\n  - heading: H\n    layout: grille\n    text: A.'),
-    ).toThrow(/needs sections\[0\]\.layout to be bullet or paragraph/);
-  });
-
   it('rejects a socials card that also carries content', () => {
     expect(
       bad(
@@ -415,171 +312,40 @@ sections:
     ).toThrow(/must not give sections\[0\] content when it is a socials card/);
   });
 
-  it('rejects a socials flag that is not a boolean', () => {
+  it('rejects a socials or venues flag that is not a boolean', () => {
     expect(
       bad('title: T\nsections:\n  - heading: H\n    socials: peut-être\n    text: A.'),
     ).toThrow(/needs sections\[0\]\.socials to be true or false/);
+    expect(
+      bad('title: T\nsections:\n  - heading: H\n    venues: oui\n    text: A.'),
+    ).toThrow(/needs sections\[0\]\.venues to be true or false/);
   });
 
-  it('rejects a card that is both prose and a block list', () => {
+  it('rejects an unsafe href or an unsafe Markdown link protocol inside a card', () => {
     expect(
       bad(`title: T
 sections:
   - heading: H
-    text: A.
-    blocks:
-      - text: B.`),
-    ).toThrow(/must not give sections\[0\] both a text and a blocks list/);
-  });
+    href: 'javascript:alert(1)'
+    text: A.`),
+    ).toThrow(/needs sections\[0\]\.href to be a safe link/);
 
-  it('rejects an empty block list', () => {
-    expect(bad('title: T\nsections:\n  - heading: H\n    blocks: []')).toThrow(
-      /needs at least one block in sections\[0\]\.blocks/,
-    );
-  });
-
-  it('rejects a block that is both prose and an items list', () => {
     expect(
       bad(`title: T
 sections:
   - heading: H
-    blocks:
-      - text: A.
-        items:
-          - text: B.`),
-    ).toThrow(/must not give sections\[0\]\.blocks\[0\] both a text and an items list/);
+    text: '[Piège](javascript:alert(1))'`),
+    ).toThrow(/must not put an unsafe link protocol inside sections\[0\]\.text/);
   });
 
-  it('rejects a block with neither prose nor items', () => {
-    expect(
-      bad('title: T\nsections:\n  - heading: H\n    blocks:\n      - vide: oui'),
-    ).toThrow(/needs sections\[0\]\.blocks\[0\] to hold either a text or an items list/);
-  });
-
-  it('rejects an empty items list', () => {
-    expect(
-      bad('title: T\nsections:\n  - heading: H\n    blocks:\n      - items: []'),
-    ).toThrow(/needs at least one link in sections\[0\]\.blocks\[0\]\.items/);
-  });
-
-  it('rejects an unsafe link', () => {
+  it('rejects brackets in an instructor name, which would break portrait Markdown', () => {
     expect(
       bad(`title: T
-sections:
-  - heading: H
-    blocks:
-      - items:
-          - label: Piège
-            url: 'javascript:alert(1)'`),
-    ).toThrow(/needs sections\[0\]\.blocks\[0\]\.items\[0\]\.url to be a safe link/);
-  });
-
-  it('rejects an empty link list inside an entry', () => {
-    expect(
-      bad(`title: T
-sections:
-  - heading: H
-    blocks:
-      - items:
-          - title: Meyer
-            links: []`),
-    ).toThrow(/needs at least one link in sections\[0\]\.blocks\[0\]\.items\[0\]\.links/);
-  });
-
-  it('rejects an entry that carries both a label and a links list', () => {
-    expect(
-      bad(`title: T
-sections:
-  - heading: H
-    blocks:
-      - items:
-          - label: Meyer
-            url: https://a.example/
-            links:
-              - label: B
-                url: https://b.example/`),
-    ).toThrow(
-      /must not give sections\[0\]\.blocks\[0\]\.items\[0\] both a label and a links list/,
-    );
-  });
-
-  it('rejects an entry that carries both a text and a label', () => {
-    expect(
-      bad(`title: T
-sections:
-  - heading: H
-    blocks:
-      - items:
-          - text: Verbatim.
-            label: Meyer
-            url: https://a.example/`),
-    ).toThrow(
-      /must not give sections\[0\]\.blocks\[0\]\.items\[0\] both a text and a label or links/,
-    );
-  });
-
-  it('rejects an entry with nothing renderable', () => {
-    expect(
-      bad(
-        'title: T\nsections:\n  - heading: H\n    blocks:\n      - items:\n          - prefix: Nu',
-      ),
-    ).toThrow(
-      /needs sections\[0\]\.blocks\[0\]\.items\[0\] to carry a label, a links list or a text/,
-    );
-  });
-
-  it('rejects brackets in a label, which would break the composed link', () => {
-    expect(
-      bad(`title: T
-sections:
-  - heading: H
-    blocks:
-      - items:
-          - label: 'Meyer [1570]'
-            url: https://a.example/`),
-    ).toThrow(
-      /must not put brackets inside sections\[0\]\.blocks\[0\]\.items\[0\]\.label/,
-    );
-  });
-
-  it('rejects an empty separator and a separator that is not a string', () => {
-    // Les espaces d'un séparateur comptent, donc la valeur est gardée telle
-    // quelle — mais une valeur vide ne sépare rien.
-    expect(
-      bad(`title: T
-sections:
-  - heading: H
-    blocks:
-      - items:
-          - label: A
-            url: https://a.example/
-            separator: '   '`),
-    ).toThrow(/needs a non-empty sections\[0\]\.blocks\[0\]\.items\[0\]\.separator/);
-    expect(
-      bad(`title: T
-sections:
-  - heading: H
-    blocks:
-      - items:
-          - label: A
-            url: https://a.example/
-            separator: 42`),
-    ).toThrow(/needs a non-empty sections\[0\]\.blocks\[0\]\.items\[0\]\.separator/);
-  });
-
-  it('rejects a grouped flag that is not a boolean', () => {
-    expect(
-      bad(`title: T
-sections:
-  - heading: H
-    blocks:
-      - items:
-          - label: A
-            url: https://a.example/
-            grouped: oui`),
-    ).toThrow(
-      /needs sections\[0\]\.blocks\[0\]\.items\[0\]\.grouped to be true or false/,
-    );
+instructors:
+  - name: 'Meyer [1570]'
+    portrait: /photos/a.jpg
+    bio: Bio.`),
+    ).toThrow(/must not put brackets inside instructors\[0\]\.name/);
   });
 
   it('rejects a level-2 heading or raw HTML inside a card text', () => {
@@ -589,19 +355,6 @@ sections:
     expect(
       bad("title: T\nsections:\n  - heading: H\n    text: '<span>x</span>'"),
     ).toThrow(/must not put raw HTML inside sections\[0\]\.text/);
-  });
-
-  it('rejects a multi-line note or description on an entry', () => {
-    expect(
-      bad(`title: T
-sections:
-  - heading: H
-    blocks:
-      - items:
-          - label: A
-            url: https://a.example/
-            note: "deux\\nlignes"`),
-    ).toThrow(/must keep sections\[0\]\.blocks\[0\]\.items\[0\]\.note on a single line/);
   });
 
   it('rejects a portrait that is not a club photo', () => {

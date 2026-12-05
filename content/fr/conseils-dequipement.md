@@ -2,16 +2,11 @@
 title: Équipement
 sections:
   - heading: Conseils par catégorie
-    blocks:
-      - items:
-          - label: Protections
-            url: ../protections/
-          - label: Armes
-            url: ../armes/
-          - label: Livres
-            url: ../livres/
-          - label: Accessoires
-            url: ../accessoires/
+    text: |-
+      - [Protections](../protections/)
+      - [Armes](../armes/)
+      - [Livres](../livres/)
+      - [Accessoires](../accessoires/)
 ---
 
 ![Armes d'entraînement et protections posées au sol sur une toile, à l'extérieur](/photos/equipement-collectif.jpg "Le matériel du club : simulateurs, masques et bocles.")

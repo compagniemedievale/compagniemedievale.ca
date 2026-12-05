@@ -3,54 +3,13 @@ import { resolve } from 'node:path';
 import matter from 'gray-matter';
 
 /**
- * Une entrée d'une liste de liens, décrite en front matter au lieu d'être
- * recopiée comme une puce Markdown. Les champs recomposent la ligne d'origine
- * dans cet ordre : `title` en gras au-dessus, `prefix` avant les liens, les
- * liens, `note` entre parenthèses, puis `description` après un deux-points.
- *
- * `text` porte la ligne entière, verbatim, pour les rares entrées dont les
- * liens sont imbriqués dans la phrase (« Livre papier ([ici](…) ou [là](…)) ») :
- * mieux vaut garder la phrase intacte que la déformer en champs.
- */
-export type LinkItem = {
-  /** Ligne en gras au-dessus du lien (sources présentées en paragraphes). */
-  title?: string;
-  /** Texte avant les liens, ex. « Blackfencer » ou « Courriel ». */
-  prefix?: string;
-  /** Libellé du lien ; sans `url`, c'est un simple texte. */
-  label?: string;
-  /** Destination du lien porté par `label`. */
-  url?: string;
-  /** Destinations sans libellé commun, affichées à la suite du `prefix`. */
-  links?: { label: string; url: string }[];
-  /**
-   * Ce qui sépare les `links`. Les espaces comptent (« , » et « , » rendent
-   * des lignes différentes), donc la valeur est gardée telle quelle ; seule
-   * une valeur vide est refusée.
-   */
-  separator?: string;
-  /** Entoure les `links` de parenthèses, comme « Blackfencer ([UE](…)…) ». */
-  grouped?: boolean;
-  /** Précision entre parenthèses, ex. « (USA) ». Markdown en ligne. */
-  note?: string;
-  /** Précision après deux-points, ex. « : Wikipedia, mais moins fourni ». */
-  description?: string;
-  /** La ligne entière, verbatim, quand les champs ne la décrivent pas. */
-  text?: string;
-};
-
-/** Un bloc de carte : un paragraphe de prose, ou une liste de liens. */
-export type CardBlock =
-  | { text: string; items?: undefined }
-  | { items: LinkItem[]; text?: undefined };
-
-/**
- * Une carte d'une page : son intertitre, puis son contenu. Une carte porte
- * soit `text` (du Markdown gardé tel quel), soit `blocks` (des liens
- * structurés). `href` rend l'intertitre cliquable et ajoute l'appel « En
- * apprendre plus » ; `socials` affiche les réseaux du club ; `session` et
- * `venues` composent la carte depuis les données du club (content/fr/club.yml)
- * au lieu d'un contenu recopié : horaires d'une session, liste des lieux.
+ * Une carte d'une page : son intertitre, puis son contenu en Markdown libre.
+ * Les quelques pages spéciales portent en plus un champ dédié dans leur propre
+ * entrée Pages CMS : `href` rend l'intertitre cliquable sur Cours & Sources
+ * (« En apprendre plus → ») ; `session` compose les horaires et les lieux
+ * depuis content/fr/club.yml sur Horaires & Tarifs ; `venues` et `socials`
+ * (ou `kind: venues | socials | text` via les blocs Pages CMS) composent la
+ * liste des lieux et les réseaux sociaux sur Contact.
  */
 export type PageCard = {
   heading: string;
@@ -66,12 +25,8 @@ export type PageCard = {
   intro?: string;
   /** Texte en-dessous de la liste des lieux d'une carte `venues`. */
   outro?: string;
-  /** `paragraph` sépare les entrées par une ligne vide au lieu de puces. */
-  layout?: 'bullet' | 'paragraph';
-  /** Le corps Markdown de la carte, gardé verbatim (prose, horaires, etc.). */
+  /** Le corps Markdown de la carte (ou les tarifs d'une carte `session`). */
   text?: string;
-  /** Les blocs de liens structurés, dans l'ordre d'affichage. */
-  blocks?: CardBlock[];
 };
 
 /**
@@ -138,8 +93,12 @@ const cardBreakingHeadingPattern = /^#{1,2}\s/m;
 // would silently disappear from the page instead of showing.
 const rawHtmlPattern = /<\/?[A-Za-z][^>]*>/;
 
-// A label is spliced into `[label](url)`, so a bracket in it would end the link
-// early and leak the rest of the label as a stray URL.
+// Refuse unsafe protocols inside Markdown links written in a card, matching
+// the URL check applied to `href`.
+const unsafeMarkdownLinkPattern = /\]\(\s*(?:javascript|vbscript|data):/i;
+
+// A label is spliced into `![alt](portrait)`, so a bracket in an instructor's
+// name would close the alt text early and break the image Markdown.
 const bracketPattern = /[[\]]/;
 
 function contentPath(slug: string): string {
@@ -177,19 +136,6 @@ function asText(value: unknown, slug: string, where: string): string {
   return value.trim();
 }
 
-/**
- * Un texte gardé tel quel : non vide, mais sans rognage. Les espaces d'un
- * séparateur comptent (« , » et « , » ne rendent pas la même ligne), donc les
- * rogner changerait le rendu de la page.
- */
-function asRawText(value: unknown, slug: string, where: string): string {
-  if (typeof value !== 'string' || !value.trim()) {
-    invalid(slug, `needs a non-empty ${where}.`);
-  }
-
-  return value;
-}
-
 /** Une destination sûre : https, mailto, tel, ou un chemin du site. */
 function asUrl(value: unknown, slug: string, where: string): string {
   const url = asText(value, slug, where);
@@ -204,7 +150,7 @@ function asUrl(value: unknown, slug: string, where: string): string {
   return url;
 }
 
-/** Un texte tenu sur une seule ligne : un intertitre, un libellé. */
+/** Un texte tenu sur une seule ligne : un intertitre, un nom. */
 function asInlineText(value: unknown, slug: string, where: string): string {
   const text = asText(value, slug, where);
 
@@ -215,7 +161,7 @@ function asInlineText(value: unknown, slug: string, where: string): string {
   return text;
 }
 
-/** Un indicateur strictement booléen, pour une carte ou une entrée. */
+/** Un indicateur strictement booléen, pour une carte. */
 function asBoolean(value: unknown, slug: string, where: string): boolean {
   if (typeof value !== 'boolean') {
     invalid(slug, `needs ${where} to be true or false.`);
@@ -224,7 +170,7 @@ function asBoolean(value: unknown, slug: string, where: string): boolean {
   return value;
 }
 
-/** Un libellé de lien, sans crochets qui casseraient la composition Markdown. */
+/** Un nom d'instructeur, sans crochets qui casseraient la composition Markdown. */
 function asLabel(value: unknown, slug: string, where: string): string {
   const label = asInlineText(value, slug, where);
 
@@ -237,7 +183,8 @@ function asLabel(value: unknown, slug: string, where: string): string {
 
 /**
  * Un texte Markdown rendu dans une carte : il peut porter du gras, des liens,
- * des listes, mais ni intertitre de carte ni balise HTML brute.
+ * des listes et des sous-titres `### `, mais ni intertitre de carte (`#`/`##`),
+ * ni balise HTML brute, ni lien au protocole dangereux.
  */
 function asCardMarkdown(value: unknown, slug: string, where: string): string {
   const text = asText(value, slug, where);
@@ -250,15 +197,8 @@ function asCardMarkdown(value: unknown, slug: string, where: string): string {
     invalid(slug, `must not put raw HTML inside ${where}; use Markdown instead.`);
   }
 
-  return text;
-}
-
-/** Une précision ponctuant une entrée, en Markdown mais sur une seule ligne. */
-function asInlineMarkdown(value: unknown, slug: string, where: string): string {
-  const text = asCardMarkdown(value, slug, where);
-
-  if (text.includes('\n')) {
-    invalid(slug, `must keep ${where} on a single line.`);
+  if (unsafeMarkdownLinkPattern.test(text)) {
+    invalid(slug, `must not put an unsafe link protocol inside ${where}.`);
   }
 
   return text;
@@ -269,98 +209,21 @@ function optional<T>(value: unknown, validate: (value: unknown) => T): T | undef
   return value === undefined || value === null ? undefined : validate(value);
 }
 
-function parseLinkItem(value: unknown, slug: string, where: string): LinkItem {
-  const item = asRecord(value, slug, where);
-  const title = optional(item.title, (v) => asInlineMarkdown(v, slug, `${where}.title`));
-  const prefix = optional(item.prefix, (v) =>
-    asInlineMarkdown(v, slug, `${where}.prefix`),
-  );
-  const label = optional(item.label, (v) => asLabel(v, slug, `${where}.label`));
-  const url = optional(item.url, (v) => asUrl(v, slug, `${where}.url`));
-  const note = optional(item.note, (v) => asInlineMarkdown(v, slug, `${where}.note`));
-  const description = optional(item.description, (v) =>
-    asInlineMarkdown(v, slug, `${where}.description`),
-  );
-  const text = optional(item.text, (v) => asCardMarkdown(v, slug, `${where}.text`));
-  const separator = optional(item.separator, (v) =>
-    asRawText(v, slug, `${where}.separator`),
-  );
-  const grouped = optional(item.grouped, (v) => asBoolean(v, slug, `${where}.grouped`));
-  const links = optional(item.links, (v) => {
-    const entries = asList(v, slug, `${where}.links`);
+/**
+ * Discriminant écrit par les blocs Pages CMS de la page Contact (`blockKey: kind`).
+ */
+function parseCardKind(
+  value: unknown,
+  slug: string,
+  where: string,
+): 'text' | 'venues' | 'socials' {
+  const kind = asText(value, slug, `${where}.kind`);
 
-    if (entries.length === 0) {
-      invalid(slug, `needs at least one link in ${where}.links.`);
-    }
-
-    return entries.map((link, index) => {
-      const entry = asRecord(link, slug, `${where}.links[${index}]`);
-
-      return {
-        label: asLabel(entry.label, slug, `${where}.links[${index}].label`),
-        url: asUrl(entry.url, slug, `${where}.links[${index}].url`),
-      };
-    });
-  });
-
-  // Two ways to carry the same destinations would silently drop one of them.
-  if (links !== undefined && (url !== undefined || label !== undefined)) {
-    invalid(slug, `must not give ${where} both a label and a links list.`);
+  if (kind !== 'text' && kind !== 'venues' && kind !== 'socials') {
+    invalid(slug, `needs ${where}.kind to be text, venues or socials.`);
   }
 
-  // `text` is the whole line; other fields next to it would render twice.
-  if (
-    text !== undefined &&
-    (label !== undefined || links !== undefined || title !== undefined)
-  ) {
-    invalid(slug, `must not give ${where} both a text and a label or links.`);
-  }
-
-  // With nothing renderable, the entry would show as an empty bullet.
-  if (text === undefined && label === undefined && links === undefined) {
-    invalid(slug, `needs ${where} to carry a label, a links list or a text.`);
-  }
-
-  return {
-    ...(title === undefined ? {} : { title }),
-    ...(prefix === undefined ? {} : { prefix }),
-    ...(label === undefined ? {} : { label }),
-    ...(url === undefined ? {} : { url }),
-    ...(links === undefined ? {} : { links }),
-    ...(separator === undefined ? {} : { separator }),
-    ...(grouped === undefined ? {} : { grouped }),
-    ...(note === undefined ? {} : { note }),
-    ...(description === undefined ? {} : { description }),
-    ...(text === undefined ? {} : { text }),
-  };
-}
-
-function parseCardBlock(value: unknown, slug: string, where: string): CardBlock {
-  const block = asRecord(value, slug, where);
-
-  if (block.items !== undefined) {
-    if (block.text !== undefined) {
-      invalid(slug, `must not give ${where} both a text and an items list.`);
-    }
-
-    const items = asList(block.items, slug, `${where}.items`);
-
-    if (items.length === 0) {
-      invalid(slug, `needs at least one link in ${where}.items.`);
-    }
-
-    return {
-      items: items.map((item, index) =>
-        parseLinkItem(item, slug, `${where}.items[${index}]`),
-      ),
-    };
-  }
-
-  if (block.text === undefined) {
-    invalid(slug, `needs ${where} to hold either a text or an items list.`);
-  }
-
-  return { text: asCardMarkdown(block.text, slug, `${where}.text`) };
+  return kind;
 }
 
 function parseCard(value: unknown, slug: string, index: number): PageCard {
@@ -368,27 +231,11 @@ function parseCard(value: unknown, slug: string, index: number): PageCard {
   const card = asRecord(value, slug, where);
   const heading = asInlineText(card.heading, slug, `${where}.heading`);
   const href = optional(card.href, (v) => asUrl(v, slug, `${where}.href`));
-  const layout = card.layout;
-
-  if (layout !== undefined && layout !== 'bullet' && layout !== 'paragraph') {
-    invalid(slug, `needs ${where}.layout to be bullet or paragraph.`);
-  }
-
-  if (card.socials === true) {
-    if (card.blocks !== undefined || card.text !== undefined) {
-      invalid(slug, `must not give ${where} content when it is a socials card.`);
-    }
-
-    return { heading, socials: true };
-  }
-
-  if (card.socials !== undefined && card.socials !== false) {
-    invalid(slug, `needs ${where}.socials to be true or false.`);
-  }
-
-  // Une carte de session se compose depuis les données du club : ses blocs
-  // n'ajoutent que les tarifs, tout le reste (horaires, lieux) vient du
-  // fichier de données — un texte libre à côté y serait recopié pour rien.
+  const kind = optional(card.kind, (v) => parseCardKind(v, slug, where));
+  const socialsFlag = optional(card.socials, (v) =>
+    asBoolean(v, slug, `${where}.socials`),
+  );
+  const venuesFlag = optional(card.venues, (v) => asBoolean(v, slug, `${where}.venues`));
   const session = optional(card.session, (v) => {
     const text = asText(v, slug, `${where}.session`);
 
@@ -398,27 +245,47 @@ function parseCard(value: unknown, slug: string, index: number): PageCard {
 
     return text;
   });
-  const venues = optional(card.venues, (v) => asBoolean(v, slug, `${where}.venues`));
-  const intro = optional(card.intro, (v) => asCardMarkdown(v, slug, `${where}.intro`));
-  const outro = optional(card.outro, (v) => asCardMarkdown(v, slug, `${where}.outro`));
 
-  if (card.venues !== true && (intro !== undefined || outro !== undefined)) {
-    invalid(slug, `may only give ${where} an intro or an outro on a venues card.`);
-  }
-
-  if (session !== undefined && venues !== undefined) {
-    invalid(slug, `must not give ${where} both a session and a venues flag.`);
-  }
-
-  if (session !== undefined && card.text !== undefined) {
+  if (
+    kind !== undefined &&
+    (socialsFlag !== undefined || venuesFlag !== undefined || session !== undefined)
+  ) {
     invalid(
       slug,
-      `must not give ${where} a text when it is a session card; the schedule comes from the club data.`,
+      `must not combine ${where}.kind with socials, venues or session flags.`,
     );
   }
 
-  if (card.venues === true) {
-    if (card.blocks !== undefined || card.text !== undefined) {
+  const isSocials = kind === 'socials' || socialsFlag === true;
+  const isVenues = kind === 'venues' || venuesFlag === true;
+  const intro = optional(card.intro, (v) => asCardMarkdown(v, slug, `${where}.intro`));
+  const outro = optional(card.outro, (v) => asCardMarkdown(v, slug, `${where}.outro`));
+
+  if (!isVenues && (intro !== undefined || outro !== undefined)) {
+    invalid(slug, `may only give ${where} an intro or an outro on a venues card.`);
+  }
+
+  if (isSocials && (isVenues || session !== undefined)) {
+    invalid(
+      slug,
+      `must not combine ${where} as a socials card with a session or venues flag.`,
+    );
+  }
+
+  if (session !== undefined && isVenues) {
+    invalid(slug, `must not give ${where} both a session and a venues flag.`);
+  }
+
+  if (isSocials) {
+    if (card.text !== undefined) {
+      invalid(slug, `must not give ${where} content when it is a socials card.`);
+    }
+
+    return { heading, socials: true };
+  }
+
+  if (isVenues) {
+    if (card.text !== undefined) {
       invalid(slug, `must not give ${where} content when it is a venues card.`);
     }
 
@@ -430,45 +297,17 @@ function parseCard(value: unknown, slug: string, index: number): PageCard {
     };
   }
 
-  // Une carte de session se compose depuis les données du club : ses blocs
-  // n'ajoutent que les tarifs, tout le reste (horaires, lieux) vient du
-  // fichier de données — et une session sans blocs est valide, la carte
-  // tient déjà debout par ses créneaux.
+  // Une carte de session se compose depuis les données du club : son texte
+  // facultatif (les tarifs) s'insère entre les créneaux et les lieux. Une
+  // session sans texte reste valide, la carte tient déjà par ses créneaux.
   if (session !== undefined) {
-    const blocks =
-      card.blocks === undefined
-        ? []
-        : asList(card.blocks, slug, `${where}.blocks`).map((block, blockIndex) =>
-            parseCardBlock(block, slug, `${where}.blocks[${blockIndex}]`),
-          );
+    const text = optional(card.text, (v) => asCardMarkdown(v, slug, `${where}.text`));
 
     return {
       heading,
-      blocks,
       session,
+      ...(text === undefined ? {} : { text }),
       ...(href === undefined ? {} : { href }),
-      ...(layout === undefined ? {} : { layout }),
-    };
-  }
-
-  if (card.blocks !== undefined) {
-    if (card.text !== undefined) {
-      invalid(slug, `must not give ${where} both a text and a blocks list.`);
-    }
-
-    const blocks = asList(card.blocks, slug, `${where}.blocks`);
-
-    if (blocks.length === 0) {
-      invalid(slug, `needs at least one block in ${where}.blocks.`);
-    }
-
-    return {
-      heading,
-      blocks: blocks.map((block, blockIndex) =>
-        parseCardBlock(block, slug, `${where}.blocks[${blockIndex}]`),
-      ),
-      ...(href === undefined ? {} : { href }),
-      ...(layout === undefined ? {} : { layout }),
     };
   }
 
