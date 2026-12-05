@@ -4,4 +4,4 @@
 :HL["/compagniemedievale.ca/engravings/talhoffer-025.webp","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"epee-longue","s":["components","fonts"]},"h":64,"c":"$Q2"}]]
-0:{"b":"LfzLPxtZd9g1qAMltyiy4","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"oAqC1K8JmEw7qVrw8jT1g","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
