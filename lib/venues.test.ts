@@ -33,4 +33,10 @@ describe('clubVenues', () => {
     expect(venue('parc-pere-marquette').gettingThere).toContain('Marquette/Rosemont');
     expect(venue('centre-st-lambert').gettingThere).toBeUndefined();
   });
+
+  it('carries the season of each venue', () => {
+    expect(venue('st-brendan').when).toBe("toute l'année");
+    expect(venue('centre-du-plateau').when).toBe("de l'automne au printemps");
+    expect(venue('parc-pere-marquette').when).toBe("l'été, en plein air");
+  });
 });

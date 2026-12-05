@@ -55,6 +55,8 @@ export type ClubVenueData = {
   address: string;
   /** Lien Google Maps pointant sur l'adresse exacte. */
   mapsUrl: string;
+  /** Quand ce lieu accueille le club : « toute l'année », « l'été »… */
+  when?: string;
   /** Comment s'y rendre : transport, stationnement, entrée à prendre. */
   gettingThere?: string;
 };
@@ -189,6 +191,7 @@ function parseVenue(value: unknown): ClubVenueData {
     short: asText(venue.short, `venue ${key}.short`),
     address: asText(venue.address, `venue ${key}.address`),
     mapsUrl: asHttpsUrl(venue.mapsUrl, `venue ${key}.mapsUrl`),
+    ...('when' in venue ? { when: asText(venue.when, `venue ${key}.when`) } : {}),
     ...('gettingThere' in venue
       ? { gettingThere: asText(venue.gettingThere, `venue ${key}.gettingThere`) }
       : {}),
