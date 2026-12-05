@@ -127,8 +127,7 @@ export function SiteFooter({ current }: { current: string }) {
                 </>
               )}
               {' ('}
-              {plate.year}
-              {')'}
+              {plate.year})
             </span>
           ))}
           .
