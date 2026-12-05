@@ -856,9 +856,10 @@ components:
               parc-pere-marquette,
             ]
 
-  # Un lieu de pratique : nom, adresse, lien Google Maps, saison et repères
-  # d'accès. La clé est fixe — les horaires et le calendrier y font référence ;
-  # les autres champs, l'éditeur les corrige d'une seule main.
+  # Un lieu de pratique : nom, adresse, saison et repères d'accès. Le lien
+  # Google Maps se dérive de l'adresse au build. La clé est fixe — les
+  # horaires et le calendrier y font référence ; les autres champs,
+  # l'éditeur les corrige d'une seule main.
   club-venue:
     type: object
     fields:
@@ -888,11 +889,6 @@ components:
         label: Adresse
         type: string
         required: true
-      - name: mapsUrl
-        label: Lien Google Maps
-        type: string
-        required: true
-        description: La recherche Google Maps pointant sur l'adresse exacte.
       - name: when
         label: Saison
         type: string

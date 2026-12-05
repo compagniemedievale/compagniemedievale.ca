@@ -20,7 +20,6 @@ function aVenue(key: string): Record<string, string> {
     name: `Nom de ${key}`,
     short: key,
     address: `Adresse de ${key}`,
-    mapsUrl: `https://www.google.com/maps/search/?api=1&query=${key}`,
   };
 }
 
@@ -141,15 +140,29 @@ describe('parseClubMetadata', () => {
     expect(() => parseClubMetadata(unknownKey)).toThrow('venue.key to be one of:');
   });
 
-  it('rejects a Maps link that is not https', () => {
-    const http = sixVenues.map((venue) =>
-      venue.key === 'centre-st-lambert'
-        ? { ...venue, mapsUrl: 'http://maps.example/oak' }
+  it('derives the Maps link from the address, without the local number', () => {
+    const withLocal = sixVenues.map((venue) =>
+      venue.key === 'centre-du-plateau'
+        ? {
+            ...venue,
+            address: '2275 Bd Saint-Joseph E local #1.120, Montréal, QC H2H 1G4',
+          }
         : venue,
     );
+    const club = parseClubMetadata(sourceOf([standard, ete], withLocal));
+    const plateau = club.venues.find((venue) => venue.key === 'centre-du-plateau');
 
-    expect(() => parseClubMetadata(sourceOf([standard, ete], http))).toThrow(
-      'venue centre-st-lambert.mapsUrl to be an https link.',
+    expect(plateau?.mapsUrl).toBe(
+      'https://www.google.com/maps/search/?api=1&query=2275+Bd+Saint-Joseph+E%2C+Montr%C3%A9al%2C+QC+H2H+1G4',
+    );
+
+    // Le parc se repère par ses coordonnées, pas par son adresse descriptive.
+    const parc = parseClubMetadata(validSource()).venues.find(
+      (venue) => venue.key === 'parc-pere-marquette',
+    );
+
+    expect(parc?.mapsUrl).toBe(
+      'https://www.google.com/maps/search/?api=1&query=45.539681%2C+-73.590598',
     );
   });
 

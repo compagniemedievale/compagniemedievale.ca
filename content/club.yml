@@ -49,40 +49,34 @@ venues:
     name: Gymnase de la paroisse St-Brendan
     short: St-Brendan
     address: '5740 15e Avenue, Montréal, QC H1X 2V2'
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=5740+15e+Avenue%2C+Montr%C3%A9al%2C+QC+H1X+2V2'
     when: toute l'année
 
   - key: centre-du-plateau
     name: Centre du Plateau
     short: Centre du Plateau
     address: '2275 Bd Saint-Joseph E local #1.120, Montréal, QC H2H 1G4'
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=2275+Bd+Saint-Joseph+E%2C+Montr%C3%A9al%2C+QC+H2H+1G4'
     when: automne à printemps
 
   - key: college-rosemont
     name: Collège Rosemont
     short: Collège Rosemont
     address: '6400 16e Avenue, Montréal, QC H1X 2S9'
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=6400+16e+Avenue%2C+Montr%C3%A9al%2C+QC+H1X+2S9'
 
   - key: centre-cartier
     name: Centre Cartier
     short: Centre Cartier
     address: '5945 R. Cartier, Montréal, QC H2G 1S7'
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=5945+R.+Cartier%2C+Montr%C3%A9al%2C+QC+H2G+1S7'
     when: l'été
 
   - key: centre-st-lambert
     name: Centre de loisirs de St-Lambert
     short: St-Lambert
     address: '600 avenue Oak, Saint-Lambert, QC J4P 2R6'
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=600+avenue+Oak%2C+Saint-Lambert%2C+QC+J4P+2R6'
 
   - key: parc-pere-marquette
     name: Parc du Père Marquette
     short: Parc du Père Marquette
     address: 'Parc du Père Marquette, coin Marquette/Rosemont, Montréal, QC'
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=45.539681%2C+-73.590598'
     when: l'été, en plein air
     gettingThere: >-
       Coin sud Marquette/Rosemont ; entraînements extérieurs seulement, les

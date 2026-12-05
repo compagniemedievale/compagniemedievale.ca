@@ -53,7 +53,7 @@ export type ClubVenueData = {
   short: string;
   /** Adresse complète, affichée sous le nom du lieu. */
   address: string;
-  /** Lien Google Maps pointant sur l'adresse exacte. */
+  /** Lien Google Maps dérivé de l'adresse (ou des coordonnées du parc). */
   mapsUrl: string;
   /** Quand ce lieu accueille le club : « toute l'année », « l'été »… */
   when?: string;
@@ -152,17 +152,6 @@ function asEnum<T extends string>(
   return text as T;
 }
 
-/** Un lien https : une recherche Google Maps, jamais un protocole libre. */
-function asHttpsUrl(value: unknown, where: string): string {
-  const url = asText(value, where);
-
-  if (!url.startsWith('https://')) {
-    invalid(`needs ${where} to be an https link.`);
-  }
-
-  return url;
-}
-
 /** Une date ISO « 2026-09-08 », telle quelle et validée.
  *
  * Un sélecteur de date peut écrire l'horodatage complet ; seule la partie
@@ -186,16 +175,45 @@ function asIsoDate(value: unknown, where: string): string {
   return date;
 }
 
+/** Construit un lien de recherche Google Maps pour une adresse ou des
+ * coordonnées — une seule dérivation pour le modèle du club et la
+ * reconnaissance des lieux du calendrier. */
+function mapsSearchUrl(query: string): string {
+  const params = new URLSearchParams({ api: '1', query });
+
+  return `https://www.google.com/maps/search/?${params}`;
+}
+
+// Le parc du Père Marquette se repère par ses coordonnées : son adresse est
+// descriptive (« coin Marquette/Rosemont ») et Google Maps la chercherait
+// moins bien que le point exact. Les autres lieux se dérivent de leur
+// adresse, sans le numéro de local : « local #1.120 » désigne une salle à
+// l'intérieur du bâtiment, pas un point que la carte cherche mieux.
+const parkCoordinates = '45.539681, -73.590598';
+const localPattern = /\s*local\s*#?[\w.]+/u;
+
+/** Ce que Google Maps cherche pour ce lieu : ses coordonnées pour le parc,
+ * son adresse sans le numéro de local pour les gymnases. */
+function mapsQueryFor(key: string, address: string): string {
+  if (key === 'parc-pere-marquette') {
+    return parkCoordinates;
+  }
+
+  return address.replace(localPattern, '');
+}
+
 function parseVenue(value: unknown): ClubVenueData {
   const venue = asRecord(value, 'a venue');
   const key = asEnum(venue.key, VENUE_KEYS, 'venue.key');
+
+  const address = asText(venue.address, `venue ${key}.address`);
 
   return {
     key,
     name: asText(venue.name, `venue ${key}.name`),
     short: asText(venue.short, `venue ${key}.short`),
-    address: asText(venue.address, `venue ${key}.address`),
-    mapsUrl: asHttpsUrl(venue.mapsUrl, `venue ${key}.mapsUrl`),
+    address,
+    mapsUrl: mapsSearchUrl(mapsQueryFor(key, address)),
     ...('when' in venue ? { when: asText(venue.when, `venue ${key}.when`) } : {}),
     ...('gettingThere' in venue
       ? { gettingThere: asText(venue.gettingThere, `venue ${key}.gettingThere`) }
