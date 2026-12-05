@@ -4,4 +4,4 @@
 :HL["/compagniemedievale.ca/engravings/talhoffer-132.webp","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"autres-armes-historiques","s":["components","fonts"]},"h":64,"c":"$Q2"}]]
-0:{"b":"5BmiJWVMM9kcllC-c8sH3","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"KQMRHSGZHuqs7gLZpm8c5","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
