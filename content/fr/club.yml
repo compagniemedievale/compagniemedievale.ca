@@ -57,7 +57,7 @@ venues:
     short: Centre du Plateau
     address: '2275 Bd Saint-Joseph E local #1.120, Montréal, QC H2H 1G4'
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=2275+Bd+Saint-Joseph+E%2C+Montr%C3%A9al%2C+QC+H2H+1G4'
-    when: de l'automne au printemps
+    when: automne à printemps
 
   - key: college-rosemont
     name: Collège Rosemont

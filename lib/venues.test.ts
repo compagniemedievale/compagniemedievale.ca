@@ -36,7 +36,7 @@ describe('clubVenues', () => {
 
   it('carries the season of each venue', () => {
     expect(venue('st-brendan').when).toBe("toute l'année");
-    expect(venue('centre-du-plateau').when).toBe("de l'automne au printemps");
+    expect(venue('centre-du-plateau').when).toBe('automne à printemps');
     expect(venue('parc-pere-marquette').when).toBe("l'été, en plein air");
   });
 });
