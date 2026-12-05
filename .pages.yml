@@ -66,7 +66,9 @@ content:
         path: content/fr
         format: yaml-frontmatter
         subfolders: false
-        exclude: [home.md]
+        # club.yml est un fichier de données, pas une page : il ne doit ni
+        # apparaître dans la collection ni devenir une route.
+        exclude: [home.md, club.yml]
         operations:
           create: false
           rename: false
@@ -103,6 +105,34 @@ content:
                 collapsed: true
                 summary: '{index}. {name}'
 
+      # Les données du club — sessions, horaires, lieux — qui nourrissent le
+      # pied de page, l'accueil, la page Contact et la page Horaires & tarifs.
+      # Le fichier n'est pas une page : ses listes se remplissent champ par
+      # champ, et le build refuse un lieu inconnu ou des dates qui se
+      # chevauchent, donc une sauvegarde fautive ne publie pas.
+      - name: donnees-club
+        label: Données du club
+        type: file
+        path: content/fr/club.yml
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: sessions
+            component: club-session
+            label: Sessions
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {key}'
+          - name: venues
+            component: club-venue
+            label: Lieux de pratique
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {key}'
+
 components:
   # Une carte sous l'introduction : un intertitre et son contenu. `href` fait
   # de l'intertitre un lien vers une autre page et ajoute « En apprendre plus ».
@@ -121,6 +151,34 @@ components:
         label: Afficher les réseaux sociaux
         type: boolean
         description: Remplace le contenu de la carte par la liste du club.
+      - name: session
+        label: Session du club
+        type: select
+        options:
+          values: [standard, ete]
+        description: >-
+          Compose la carte depuis les données du club : horaires et lieux de la
+          session choisie, automatiquement. Les blocs ci-dessous ne portent
+          alors que les tarifs.
+      - name: venues
+        label: Liste des lieux du club
+        type: boolean
+        description: >-
+          Compose la carte depuis les lieux de pratique du club (noms, liens
+          Google Maps, saisons, adresses). Les textes d'ouverture et de fermeture
+          restent à écrire.
+      - name: intro
+        label: Texte au-dessus des lieux
+        type: rich-text
+        description: Pour une carte « Liste des lieux » uniquement.
+        options:
+          media: false
+      - name: outro
+        label: Texte en dessous des lieux
+        type: rich-text
+        description: Pour une carte « Liste des lieux » uniquement.
+        options:
+          media: false
       - name: layout
         label: Présentation
         type: select
@@ -228,5 +286,122 @@ components:
         label: Biographie
         type: rich-text
         required: true
+        options:
+          media: false
+
+  # Une session du club : ses dates servent au choix de la session courante —
+  # le pied de page et l'accueil passent à l'horaire d'été d'eux-mêmes pendant
+  # que la reconstruction quotidienne du site suit le calendrier — et ses
+  # créneaux de pratique nourrissent les pages Contact et Horaires & tarifs.
+  club-session:
+    type: object
+    fields:
+      - name: key
+        label: Session
+        type: select
+        default: standard
+        options:
+          values: [standard, ete]
+      - name: startsOn
+        label: Premier jour
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: endsOn
+        label: Dernier jour
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: note
+        label: Note de session
+        type: rich-text
+        description: 'Ex. : les cours au parc sont déplacés au jour suivant en cas de mauvais temps.'
+        options:
+          media: false
+      - name: slots
+        component: club-slot
+        label: Créneaux
+        list: true
+
+  # Un créneau de pratique : un jour, une heure, un lieu déclaré.
+  club-slot:
+    type: object
+    fields:
+      - name: day
+        label: Jour
+        type: select
+        options:
+          values: [Lundi, Mardi, Mercredi, Jeudi, Vendredi, Samedi, Dimanche]
+      - name: startTime
+        label: Début
+        type: string
+        required: true
+        description: 'Format 24 h : 20:00'
+      - name: endTime
+        label: Fin
+        type: string
+        required: true
+        description: 'Format 24 h : 22:00'
+      - name: venue
+        label: Lieu
+        type: select
+        options:
+          values:
+            [
+              st-brendan,
+              centre-du-plateau,
+              college-rosemont,
+              centre-cartier,
+              centre-st-lambert,
+              parc-pere-marquette,
+            ]
+
+  # Un lieu de pratique : nom, adresse, lien Google Maps, saison et repères
+  # d'accès. La clé est fixe — les horaires et le calendrier y font référence ;
+  # les autres champs, l'éditeur les corrige d'une seule main.
+  club-venue:
+    type: object
+    fields:
+      - name: key
+        label: Lieu
+        type: select
+        options:
+          values:
+            [
+              st-brendan,
+              centre-du-plateau,
+              college-rosemont,
+              centre-cartier,
+              centre-st-lambert,
+              parc-pere-marquette,
+            ]
+      - name: name
+        label: Nom complet
+        type: string
+        required: true
+      - name: short
+        label: Nom court
+        type: string
+        required: true
+        description: Pour les barres compactes (pied de page, accueil).
+      - name: address
+        label: Adresse
+        type: string
+        required: true
+      - name: mapsUrl
+        label: Lien Google Maps
+        type: string
+        required: true
+        description: La recherche Google Maps pointant sur l'adresse exacte.
+      - name: when
+        label: Saison
+        type: string
+        description: "Ex. : toute l'année, automne à printemps, l'été"
+      - name: gettingThere
+        label: Comment s'y rendre
+        type: rich-text
+        description: Transport, stationnement, entrée à prendre — affiché sur la page Contact.
         options:
           media: false
