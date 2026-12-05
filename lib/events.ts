@@ -139,7 +139,7 @@ function normalized(text: string): string {
     .trim();
 }
 
-// Les lieux officiels du club (content/fr/club.yml), reconnus par les
+// Les lieux officiels du club (content/club.yml), reconnus par les
 // écritures du calendrier : un numéro de rue distinctif d'abord — un même
 // gymnase s'y écrit de dix façons —, puis le nom du lieu pour ceux que le
 // calendrier nomme sans adresse. Les clés de reconnaissance sont en écriture

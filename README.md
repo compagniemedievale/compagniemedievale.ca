@@ -72,8 +72,8 @@ NEXT_PUBLIC_BASE_PATH= corepack yarn dev   # http://localhost:3000/
 Content is Markdown in Git, so it stays portable. Editors use Pages CMS; a normal save
 commits to `main`.
 
-- `content/fr/home.md` — the home page, rendered at the site root by `app/page.tsx`.
-- `content/fr/<slug>.md` — every other page, served at `/<slug>/` by `app/[slug]/page.tsx`.
+- `content/home.md` — the home page, rendered at the site root by `app/page.tsx`.
+- `content/<slug>.md` — every other page, served at `/<slug>/` by `app/[slug]/page.tsx`.
 - Each file needs YAML front matter with a non-empty `title` and a non-empty Markdown
   body. [`lib/content.ts`](lib/content.ts) validates both during the build, so a blank
   page fails the build instead of publishing.

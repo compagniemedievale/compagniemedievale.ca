@@ -73,7 +73,7 @@ describe('navigation menu', () => {
     const problems = coverageProblems([...navSlugs(), 'page-orpheline'], navSlugs());
 
     expect(problems).toEqual([
-      'content/fr/page-orpheline.md is served but missing from the navigation menu.',
+      'content/page-orpheline.md is served but missing from the navigation menu.',
     ]);
   });
 
@@ -81,7 +81,7 @@ describe('navigation menu', () => {
     const problems = coverageProblems(navSlugs().slice(1), navSlugs());
 
     expect(problems).toEqual([
-      'The navigation menu lists activites-proposees, but content/fr/activites-proposees.md does not exist.',
+      'The navigation menu lists activites-proposees, but content/activites-proposees.md does not exist.',
     ]);
   });
 

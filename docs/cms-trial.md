@@ -2,7 +2,7 @@
 
 ## What is ready
 
-The site reads the Markdown in `content/fr/` during the Next.js build. `.pages.yml` exposes each structurally distinct page as its own `file` entry — **Accueil** (`home.md`), **Équipe** (`equipe-dinstructeurs.md`, the only entry with `instructors`), **Cours & Sources** (`activites-proposees.md`), **Horaires & Tarifs** (`calendrier.md`), **Contact** (`contact.md`), and **Données du club** (`club.yml`) — alongside a **Pages** collection for the rest of the folder, each Markdown file becoming its own `/<slug>/` route. Editors can change an existing page, but cannot create, rename or delete entries: the filename is the URL, so adding or moving a route stays a developer change. Images are uploaded through a media library over `public/photos/`.
+The site reads the Markdown in `content/` during the Next.js build. `.pages.yml` exposes each structurally distinct page as its own `file` entry — **Accueil** (`home.md`), **Équipe** (`equipe-dinstructeurs.md`, the only entry with `instructors`), **Cours & Sources** (`activites-proposees.md`), **Horaires & Tarifs** (`calendrier.md`), **Contact** (`contact.md`), and **Données du club** (`club.yml`) — alongside a **Pages** collection for the rest of the folder, each Markdown file becoming its own `/<slug>/` route. Editors can change an existing page, but cannot create, rename or delete entries: the filename is the URL, so adding or moving a route stays a developer change. Images are uploaded through a media library over `public/photos/`.
 
 Editors upload an instructor portrait from the team page: the **Portrait** field is an image field, so it shows a **Téléverser** (upload) button and a picker over the club's published photos. Uploading a new file stores it under `public/photos/portraits/` and writes its public path (`/photos/portraits/<file>.jpg`) into the page's front matter — nobody types a path, and the file is committed with the rest of the save. A lint pass during the build (`tools/photo-normalize.ts`) brings any upload into the club's photo pipeline: long edge ≤ 1400 px, EXIF metadata stripped, progressive JPEG. The description of a portrait (`alt`) is no longer asked for: the instructor's name describes the image, and an existing description is kept if one is written.
 
@@ -35,7 +35,7 @@ GitHub App installation, sign-in, authorization and editor invitations have not 
 The two-line flow is:
 
 ```text
-Pages CMS save → content/fr/home.md commit on main → CI checks and static export.
+Pages CMS save → content/home.md commit on main → CI checks and static export.
 Verified out/ artifact → GitHub Pages → updated French message on the live test site.
 ```
 

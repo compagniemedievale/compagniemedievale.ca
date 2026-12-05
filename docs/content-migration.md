@@ -2,7 +2,7 @@
 
 The club's public site <https://compagniemedievale.ca/> is a WordPress.com site (Pique
 theme, `compagniemedievalecom.wordpress.com`). Its public pages were inventoried and
-ported to French Markdown in `content/fr/` so the content can be edited in Pages CMS
+ported to French Markdown in `content/` so the content can be edited in Pages CMS
 and rendered by the Next.js static export.
 
 French is the source language; nothing here is a translation. The pages ship as plain
@@ -13,25 +13,25 @@ semantic Markdown with no styling, because the art direction is decided separate
 Slugs keep the existing public URLs, so a future cutover to `compagniemedievale.ca`
 needs no redirects.
 
-| Source URL                                       | New file                                 | Route                        |
-| ------------------------------------------------ | ---------------------------------------- | ---------------------------- |
-| `/`                                              | `content/fr/home.md`                     | `/`                          |
-| `/activites-proposees/` (Cours & Sources)        | `content/fr/activites-proposees.md`      | `/activites-proposees/`      |
-| `/activites-proposees/epee-longue/`              | `content/fr/epee-longue.md`              | `/epee-longue/`              |
-| `/activites-proposees/rapiere/`                  | `content/fr/rapiere.md`                  | `/rapiere/`                  |
-| `/activites-proposees/epee-bocle/`               | `content/fr/epee-bocle.md`               | `/epee-bocle/`               |
-| `/activites-proposees/autres-armes-historiques/` | `content/fr/autres-armes-historiques.md` | `/autres-armes-historiques/` |
-| `/activites-sur-demande/`                        | `content/fr/activites-sur-demande.md`    | `/activites-sur-demande/`    |
-| `/calendrier/` (Horaires & Tarifs)               | `content/fr/calendrier.md`               | `/calendrier/`               |
-| `/equipe-dinstructeurs/` (Équipe)                | `content/fr/equipe-dinstructeurs.md`     | `/equipe-dinstructeurs/`     |
-| `/politiques/` (Inscriptions)                    | `content/fr/politiques.md`               | `/politiques/`               |
-| `/conseils-dequipement/` (Équipement)            | `content/fr/conseils-dequipement.md`     | `/conseils-dequipement/`     |
-| `/conseils-dequipement/protections/`             | `content/fr/protections.md`              | `/protections/`              |
-| `/conseils-dequipement/armes/`                   | `content/fr/armes.md`                    | `/armes/`                    |
-| `/conseils-dequipement/livres/`                  | `content/fr/livres.md`                   | `/livres/`                   |
-| `/conseils-dequipement/accessoires/`             | `content/fr/accessoires.md`              | `/accessoires/`              |
-| `/liens-utiles/` (Liens)                         | `content/fr/liens-utiles.md`             | `/liens-utiles/`             |
-| `/contact/`                                      | `content/fr/contact.md`                  | `/contact/`                  |
+| Source URL                                       | New file                              | Route                        |
+| ------------------------------------------------ | ------------------------------------- | ---------------------------- |
+| `/`                                              | `content/home.md`                     | `/`                          |
+| `/activites-proposees/` (Cours & Sources)        | `content/activites-proposees.md`      | `/activites-proposees/`      |
+| `/activites-proposees/epee-longue/`              | `content/epee-longue.md`              | `/epee-longue/`              |
+| `/activites-proposees/rapiere/`                  | `content/rapiere.md`                  | `/rapiere/`                  |
+| `/activites-proposees/epee-bocle/`               | `content/epee-bocle.md`               | `/epee-bocle/`               |
+| `/activites-proposees/autres-armes-historiques/` | `content/autres-armes-historiques.md` | `/autres-armes-historiques/` |
+| `/activites-sur-demande/`                        | `content/activites-sur-demande.md`    | `/activites-sur-demande/`    |
+| `/calendrier/` (Horaires & Tarifs)               | `content/calendrier.md`               | `/calendrier/`               |
+| `/equipe-dinstructeurs/` (Équipe)                | `content/equipe-dinstructeurs.md`     | `/equipe-dinstructeurs/`     |
+| `/politiques/` (Inscriptions)                    | `content/politiques.md`               | `/politiques/`               |
+| `/conseils-dequipement/` (Équipement)            | `content/conseils-dequipement.md`     | `/conseils-dequipement/`     |
+| `/conseils-dequipement/protections/`             | `content/protections.md`              | `/protections/`              |
+| `/conseils-dequipement/armes/`                   | `content/armes.md`                    | `/armes/`                    |
+| `/conseils-dequipement/livres/`                  | `content/livres.md`                   | `/livres/`                   |
+| `/conseils-dequipement/accessoires/`             | `content/accessoires.md`              | `/accessoires/`              |
+| `/liens-utiles/` (Liens)                         | `content/liens-utiles.md`             | `/liens-utiles/`             |
+| `/contact/`                                      | `content/contact.md`                  | `/contact/`                  |
 
 The old site also serves these short aliases (`/rapiere/`, `/epee-bocle/`,
 `/autres-armes-historiques/`, `/armes/`, `/protections/`, `/livres/`, `/accessoires/`,

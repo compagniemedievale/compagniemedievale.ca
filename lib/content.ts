@@ -7,7 +7,7 @@ import matter from 'gray-matter';
  * Les quelques pages spéciales portent en plus un champ dédié dans leur propre
  * entrée Pages CMS : `href` rend l'intertitre cliquable sur Cours & Sources
  * (« En apprendre plus → ») ; `session` compose les horaires et les lieux
- * depuis content/fr/club.yml sur Horaires & Tarifs ; `venues` et `socials`
+ * depuis content/club.yml sur Horaires & Tarifs ; `venues` et `socials`
  * (ou `kind: venues | socials | text` via les blocs Pages CMS) composent la
  * liste des lieux et les réseaux sociaux sur Contact.
  */
@@ -67,13 +67,13 @@ export type PageContent = {
   body: string;
 } & PageStructures;
 
-// French is the source language; optional translations would live in
-// content/en/<slug>.md, paired by the same slug.
-const contentDir = 'content/fr';
+// French is the source language and lives at the plain path; optional English
+// translations would live in content/en/<slug>.md, paired by the same slug.
+const contentDir = 'content';
 const extension = '.md';
 
 // The home page is rendered at the site root by app/page.tsx; every other
-// Markdown file in content/fr becomes its own route, /<slug>/.
+// Markdown file in content becomes its own route, /<slug>/.
 const homeSlug = 'home';
 
 // Route slugs stay URL-safe so a typo in a filename cannot reach the router.

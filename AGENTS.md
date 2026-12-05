@@ -55,7 +55,7 @@ yarn build   # static export, then tools/verify-export.ts
 - **Content is data, not code.** Managed Markdown lives in `content/`, mirrored by
   [`.pages.yml`](.pages.yml) for Pages CMS. `content/**` is ignored by oxfmt and by knip:
   leave that exclusion alone, so a CMS save never fails on line wrapping or front matter.
-- **Validate content, never publish a blank page.** Every `content/fr/<slug>.md` needs a
+- **Validate content, never publish a blank page.** Every `content/<slug>.md` needs a
   non-empty `title` in YAML front matter and a non-empty Markdown body. Loading and
   validation live in [`lib/content.ts`](lib/content.ts); filenames are URL slugs
   (`/^[a-z0-9]+(?:-[a-z0-9]+)*$/`) and must stay URL-safe.
@@ -72,29 +72,29 @@ yarn build   # static export, then tools/verify-export.ts
 
 ## Layout
 
-| Path                     | What it is                                                    |
-| ------------------------ | ------------------------------------------------------------- |
-| `app/page.tsx`           | The home route, rendered from `content/fr/home.md`            |
-| `app/[slug]/page.tsx`    | Every other page, from `content/fr/<slug>.md` (static params) |
-| `app/layout.tsx`         | Root layout and metadata (`<html lang="fr">`)                 |
-| `app/globals.css`        | Global styles                                                 |
-| `lib/content.ts`         | Content loading and validation                                |
-| `lib/club-metadata.ts`   | Club data (`club.yml`) loading and validation                 |
-| `lib/club-schedule.ts`   | Current-session selection and practice-slot summaries         |
-| `lib/club-sections.ts`   | Session and venue cards composed from the club data           |
-| `lib/venues.ts`          | Calendar venue matching over the club data's venues           |
-| `lib/calendar.ts`        | Public Google Calendar embed + ICS feed URLs                  |
-| `lib/ics.ts`             | Pure ICS parsing and weekly recurrence expansion              |
-| `lib/events.ts`          | Events manifest reading, staleness guard, French labels       |
-| `lib/events-sync.ts`     | Events manifest building and validation                       |
-| `tools/verify-export.ts` | Post-build export check (run by `yarn build`)                 |
-| `tools/events-sync.ts`   | Daily calendar ICS → `public/events.json` manifest refresh    |
-| `tools/smoke.ts`         | Live-site check (`yarn smoke`, used by CI)                    |
-| `tools/gh-pages.ts`      | Publishes the export and PR previews to `gh-pages`            |
-| `content/fr/`            | The French Markdown, one file per page (home at the root)     |
-| `content/fr/club.yml`    | CMS-editable club data: sessions, practice slots, venues      |
-| `public/documents/`      | Public PDFs served as-is                                      |
-| `next.config.ts`         | Static export, base path, trailing slashes                    |
+| Path                     | What it is                                                 |
+| ------------------------ | ---------------------------------------------------------- |
+| `app/page.tsx`           | The home route, rendered from `content/home.md`            |
+| `app/[slug]/page.tsx`    | Every other page, from `content/<slug>.md` (static params) |
+| `app/layout.tsx`         | Root layout and metadata (`<html lang="fr">`)              |
+| `app/globals.css`        | Global styles                                              |
+| `lib/content.ts`         | Content loading and validation                             |
+| `lib/club-metadata.ts`   | Club data (`club.yml`) loading and validation              |
+| `lib/club-schedule.ts`   | Current-session selection and practice-slot summaries      |
+| `lib/club-sections.ts`   | Session and venue cards composed from the club data        |
+| `lib/venues.ts`          | Calendar venue matching over the club data's venues        |
+| `lib/calendar.ts`        | Public Google Calendar embed + ICS feed URLs               |
+| `lib/ics.ts`             | Pure ICS parsing and weekly recurrence expansion           |
+| `lib/events.ts`          | Events manifest reading, staleness guard, French labels    |
+| `lib/events-sync.ts`     | Events manifest building and validation                    |
+| `tools/verify-export.ts` | Post-build export check (run by `yarn build`)              |
+| `tools/events-sync.ts`   | Daily calendar ICS → `public/events.json` manifest refresh |
+| `tools/smoke.ts`         | Live-site check (`yarn smoke`, used by CI)                 |
+| `tools/gh-pages.ts`      | Publishes the export and PR previews to `gh-pages`         |
+| `content/`               | The French Markdown, one file per page (home at the root)  |
+| `content/club.yml`       | CMS-editable club data: sessions, practice slots, venues   |
+| `public/documents/`      | Public PDFs served as-is                                   |
+| `next.config.ts`         | Static export, base path, trailing slashes                 |
 
 ## Deployment
 

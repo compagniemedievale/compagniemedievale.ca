@@ -128,7 +128,7 @@ describe('photo cards', () => {
 
 describe('photo placement', () => {
   it('places every photo the pages reference, with its dimensions', async () => {
-    const contentDir = resolve(process.cwd(), 'content/fr');
+    const contentDir = resolve(process.cwd(), 'content');
     const files = (await readdir(contentDir)).filter((name) => name.endsWith('.md'));
 
     let placements = 0;

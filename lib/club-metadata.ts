@@ -1,6 +1,6 @@
 // Les données du club qui reviennent d'une page à l'autre — sessions et
 // horaires, lieux de pratique — lues d'un seul fichier éditable dans Pages
-// CMS, content/fr/club.yml. Une seule source remplace le texte libre recopié
+// CMS, content/club.yml. Une seule source remplace le texte libre recopié
 // de la page Contact, de la page Horaires & tarifs, du pied de page et du
 // hero de l'accueil ; l'éditeur change une heure une fois au lieu de quatre.
 
@@ -93,10 +93,10 @@ export type ClubMetadata = {
   venues: ClubVenueData[];
 };
 
-// Le fichier vit dans content/fr/, lu au build comme les pages Markdown ; il
+// Le fichier vit dans content/, lu au build comme les pages Markdown ; il
 // n'est pas un .md, donc le routeur des pages l'ignore et le CMS propose bien
 // un fichier de données, pas une page de plus.
-const metadataPath = 'content/fr/club.yml';
+const metadataPath = 'content/club.yml';
 
 // Les dates d'une session, ISO, pour que le choix de la session courante se
 // fasse sur des valeurs comparables et non sur des textes libres.

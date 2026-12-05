@@ -1,6 +1,6 @@
 // Les lieux de pratique officiels du club et leurs liens Google Maps exacts.
 // Les données éditoriales — noms, adresses, liens, repères d'accès — vivent
-// dans content/fr/club.yml (Pages CMS) ; ce module ne garde que la
+// dans content/club.yml (Pages CMS) ; ce module ne garde que la
 // reconnaissance des écritures du calendrier, une affaire de code : comment
 // l'agenda écrit « 5740 15e Avenue » de dix façons différentes.
 

@@ -45,7 +45,7 @@ assert.ok(
 );
 assert.ok(
   html.includes(renderToStaticMarkup(createElement('h1', null, title))),
-  'The exported title must come from content/fr/home.md.',
+  'The exported title must come from content/home.md.',
 );
 assert.ok(
   html.includes(renderMarkdown(body)),
@@ -71,7 +71,7 @@ for (const slug of slugs) {
 
   assert.ok(
     pageHtml.includes(renderToStaticMarkup(createElement('h1', null, page.title))),
-    `The exported /${slug}/ page must render its title from content/fr/${slug}.md.`,
+    `The exported /${slug}/ page must render its title from content/${slug}.md.`,
   );
   const { intro, sections } = splitMarkdownSections(page.body);
   const blocks = intro ? [intro, ...sections] : sections;

@@ -49,10 +49,10 @@ export default async function ContentPage({ params }: PageProps) {
   // rejoignent l'introduction : le rendu garde donc ses mises en page (deux
   // colonnes, grille, appel « En apprendre plus ») sans changement. Les
   // cartes de session et de lieux sont composées ici depuis les données du
-  // club (content/fr/club.yml) — horaires, lieux, liens — pour rejoindre le
+  // club (content/club.yml) — horaires, lieux, liens — pour rejoindre le
   // même pipeline que les cartes écrites à la main. La carte des réseaux
   // sociaux est à part — le routeur y dessine le widget du club au lieu de
-  // la liste figée dans content/fr.
+  // la liste figée dans content.
   const socials = socialsCards(content);
   const { intro, sections } = splitMarkdownSections(pageMarkdown(withClubCards(content)));
   const isSplit = sections.length === 1 && socials.length === 0 && intro.length > 0;

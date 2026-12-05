@@ -1,5 +1,5 @@
 // Les cartes des pages Contact et Horaires & tarifs, composées depuis les
-// données du club (content/fr/club.yml) au lieu d'être recopiées à la main.
+// données du club (content/club.yml) au lieu d'être recopiées à la main.
 // Elles prennent la forme des PageCard du contenu (un intertitre et son
 // Markdown), puis rejoignent le pipeline de rendu existant (section-markdown,
 // react-markdown) : la source de vérité change, jamais l'apparence.
@@ -75,7 +75,7 @@ function clubSessionCard(
   const session = club.sessions.find((candidate) => candidate.key === sessionKey);
 
   if (session === undefined) {
-    throw new Error(`content/fr/club.yml is missing the session « ${sessionKey} ».`);
+    throw new Error(`content/club.yml is missing the session « ${sessionKey} ».`);
   }
 
   const parts: string[] = [

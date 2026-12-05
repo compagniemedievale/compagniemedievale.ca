@@ -27,7 +27,7 @@ describe('home content', () => {
       instructors: [],
     });
     expect(readFile).toHaveBeenLastCalledWith(
-      expect.stringContaining('/content/fr/home.md'),
+      expect.stringContaining('/content/home.md'),
       'utf8',
     );
   });
@@ -97,7 +97,7 @@ title: Bonjour
 });
 
 describe('migrated pages', () => {
-  it('reads one page by its slug, from the French content folder', async () => {
+  it('reads one page by its slug, from the content folder', async () => {
     vi.mocked(readFile).mockResolvedValue(validContent);
 
     await expect(readPageContent('epee-longue')).resolves.toEqual({
@@ -107,7 +107,7 @@ describe('migrated pages', () => {
       instructors: [],
     });
     expect(readFile).toHaveBeenLastCalledWith(
-      expect.stringContaining('/content/fr/epee-longue.md'),
+      expect.stringContaining('/content/epee-longue.md'),
       'utf8',
     );
   });
@@ -122,7 +122,7 @@ describe('migrated pages', () => {
 
   it('names the offending file when a migrated page is invalid', () => {
     expect(() => parsePageContent('Pas de titre.', 'calendrier')).toThrow(
-      /content\/fr\/calendrier.md must have a non-empty title/,
+      /content\/calendrier.md must have a non-empty title/,
     );
     expect(() =>
       parsePageContent(
@@ -132,7 +132,7 @@ title: Calendrier
 `,
         'calendrier',
       ),
-    ).toThrow(/content\/fr\/calendrier.md must have a non-empty Markdown body/);
+    ).toThrow(/content\/calendrier.md must have a non-empty Markdown body/);
   });
 
   it('lists every routed page, sorted, without the home entry', async () => {
@@ -144,6 +144,6 @@ title: Calendrier
     ] as unknown as Awaited<ReturnType<typeof readdir>>);
 
     await expect(readPageSlugs()).resolves.toEqual(['epee-longue', 'rapiere']);
-    expect(readdir).toHaveBeenLastCalledWith(expect.stringContaining('/content/fr'));
+    expect(readdir).toHaveBeenLastCalledWith(expect.stringContaining('/content'));
   });
 });

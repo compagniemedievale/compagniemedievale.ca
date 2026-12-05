@@ -1,7 +1,7 @@
 // La navigation des pages du club. Les libellés vivent ici, pas dans le
 // Markdown : ils sont choisis pour rester courts dans le menu (l'en-tête
 // mobile et le pied de page), tandis que les slugs pointent vers les pages
-// rédigées dans content/fr/. La couverture exacte entre menu et contenu
+// rédigées dans content/. La couverture exacte entre menu et contenu
 // migré est vérifiée au rendu de l'accueil (app/page.tsx), pour qu'une page
 // oubliée du menu ou un lien vers une page inconnue échoue le build.
 
@@ -107,7 +107,7 @@ export function pageHref(slug: string): string {
 
 /**
  * Vérifie que la navigation couvre exactement les pages servies : chaque
- * Markdown migré de content/fr/ apparaît une seule fois dans le menu, et le
+ * Markdown migré de content/ apparaît une seule fois dans le menu, et le
  * menu ne pointe sur aucune page inconnue. Renvoie les problèmes trouvés —
  * une liste vide quand tout concorde. L'accueil n'y paraît pas : il est
  * servi par app/page.tsx, pas par un fichier parmi les autres.
@@ -119,9 +119,7 @@ export function coverageProblems(servedSlugs: string[], menuSlugs: string[]): st
     const count = menuSlugs.filter((menuSlug) => menuSlug === slug).length;
 
     if (count === 0) {
-      problems.push(
-        `content/fr/${slug}.md is served but missing from the navigation menu.`,
-      );
+      problems.push(`content/${slug}.md is served but missing from the navigation menu.`);
     } else if (count > 1) {
       problems.push(`The navigation menu lists ${slug} ${count} times.`);
     }
@@ -130,7 +128,7 @@ export function coverageProblems(servedSlugs: string[], menuSlugs: string[]): st
   for (const slug of menuSlugs) {
     if (!servedSlugs.includes(slug)) {
       problems.push(
-        `The navigation menu lists ${slug}, but content/fr/${slug}.md does not exist.`,
+        `The navigation menu lists ${slug}, but content/${slug}.md does not exist.`,
       );
     }
   }

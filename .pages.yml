@@ -1,5 +1,8 @@
-# The club edits its French content here. French is the source language; the
-# optional English translations (content/en/<slug>.md) are not exposed yet.
+# The club edits its content here. French is the source language and lives at
+# the plain path (content/<slug>.md, content/club.yml); the optional English
+# translations are paired by the same slug at content/en/<slug>.md. Pages CMS
+# shows the language menu on every entry: English appears as Missing until a
+# translation is written, and the site does not serve content/en/ yet.
 #
 # Each page with its own structure gets a dedicated `file` entry so editors
 # only see the fields that actually belong there: Accueil (prose), Équipe
@@ -33,18 +36,36 @@ media:
     # URL-safe, ce que le site exige de ses adresses.
     rename: safe
 
+# French is the source language and sits at the plain path; English is
+# paired by the same slug under content/en/. `default: omit` keeps the
+# French files exactly where they are (no .fr suffix, no fr/ folder), so
+# adding a language never moves a published page.
+i18n:
+  default: fr
+  locales:
+    - fr
+    - code: en
+      label: English
+
 content:
-  - name: contenu-fr
-    label: Contenu (français)
+  - name: contenu
+    label: Contenu
     type: group
     items:
       # The home page is the entry rendered at the site root. Editors change
       # its text but never create or delete the file.
-      - name: home-fr
-        label: Accueil (français)
+      - name: home
+        label: Accueil
         type: file
-        path: content/fr/home.md
+        path: content/home.md
         format: yaml-frontmatter
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
         operations:
           create: false
           delete: false
@@ -62,11 +83,18 @@ content:
       # L'équipe d'instructeurs est la seule page à porter des portraits : sa
       # propre entrée évite d'afficher la section « Instructeurs » sur le reste
       # du site.
-      - name: equipe-fr
+      - name: equipe
         label: Équipe
         type: file
-        path: content/fr/equipe-dinstructeurs.md
+        path: content/equipe-dinstructeurs.md
         format: yaml-frontmatter
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
         operations:
           create: false
           delete: false
@@ -85,11 +113,18 @@ content:
 
       # Cours & Sources est la seule page dont les cartes redirigent vers une
       # autre page (« En apprendre plus → »).
-      - name: cours-fr
+      - name: cours
         label: Cours & Sources
         type: file
-        path: content/fr/activites-proposees.md
+        path: content/activites-proposees.md
         format: yaml-frontmatter
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
         operations:
           create: false
           delete: false
@@ -114,11 +149,18 @@ content:
       # Horaires & Tarifs compose les créneaux et les lieux depuis Données du
       # club ; chaque carte ne laisse à l'éditeur que l'intertitre, le choix de
       # session et les tarifs en texte libre.
-      - name: horaires-fr
+      - name: horaires
         label: Horaires & Tarifs
         type: file
-        path: content/fr/calendrier.md
+        path: content/calendrier.md
         format: yaml-frontmatter
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
         operations:
           create: false
           delete: false
@@ -143,11 +185,18 @@ content:
       # Contact combine trois sortes de cartes : un contenu libre (courriel et
       # téléphone), la liste des lieux tirée de Données du club, et le bloc des
       # réseaux sociaux. Chaque type n'affiche que ses propres champs.
-      - name: contact-fr
+      - name: contact
         label: Contact
         type: file
-        path: content/fr/contact.md
+        path: content/contact.md
         format: yaml-frontmatter
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
         operations:
           create: false
           delete: false
@@ -198,15 +247,22 @@ content:
                     type: string
                     required: true
 
-      # Toutes les autres pages de content/fr partagent la même forme simple :
+      # Toutes les autres pages de content partagent la même forme simple :
       # une introduction en Markdown et des cartes en texte libre. Les fichiers
       # spéciaux (Accueil, Équipe, Cours & Sources, Horaires & Tarifs, Contact)
       # et club.yml sont exclus pour ne pas apparaître deux fois.
-      - name: pages-fr
+      - name: pages
         label: Pages
         type: collection
-        path: content/fr
+        path: content
         format: yaml-frontmatter
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
         subfolders: false
         exclude:
           - home.md
@@ -252,7 +308,14 @@ content:
       - name: donnees-club
         label: Données du club
         type: file
-        path: content/fr/club.yml
+        path: content/club.yml
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
         operations:
           create: false
           delete: false

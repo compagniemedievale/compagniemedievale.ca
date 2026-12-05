@@ -37,7 +37,7 @@ titre de section). L'éditeur peut donc déplacer ou retirer une photo sans
 toucher au code, et ne renseigne que le chemin et la légende.
 
 Une photo doit exister dans `public/photos/` : un test le vérifie (chaque image
-appelée depuis `content/fr/` ou par un portrait a son fichier), et
+appelée depuis `content/` ou par un portrait a son fichier), et
 `tools/verify-export.ts` refuse un build dont la photo n'est pas publiée.
 
 Les dimensions intrinsèques ne sont plus une table écrite à la main : elles sont

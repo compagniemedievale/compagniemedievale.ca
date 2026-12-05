@@ -1,6 +1,6 @@
 // Coordonnées et réseaux sociaux officiels du club, partagés entre le pied
 // de page et la page Contact. Une seule liste évite toute dérive entre
-// emplacements et garde content/fr/contact.md intact pour Pages CMS.
+// emplacements et garde content/contact.md intact pour Pages CMS.
 
 export type SocialIconKind =
   | 'mail'
