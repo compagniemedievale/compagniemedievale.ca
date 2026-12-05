@@ -7,7 +7,6 @@ export default defineConfig({
       provider: 'v8',
       include: [
         'lib/content.ts',
-        'lib/section-markdown.ts',
         'lib/markdown-links.ts',
         'lib/calendar.ts',
         'lib/photos.ts',
@@ -20,6 +19,8 @@ export default defineConfig({
         'app/page.tsx',
         'app/[slug]/page.tsx',
         'app/components/events-summary.tsx',
+        'app/components/markdown-body.tsx',
+        'app/components/pages/*.tsx',
       ],
       thresholds: { lines: 100, functions: 100, statements: 100, branches: 100 },
     },

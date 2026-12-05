@@ -1,15 +1,13 @@
 // Les cartes des pages Contact et Horaires & tarifs, composées depuis les
-// données du club (content/club.yml) au lieu d'être recopiées à la main.
-// Elles prennent la forme des PageCard du contenu (un intertitre et son
-// Markdown), puis rejoignent le pipeline de rendu existant (section-markdown,
-// react-markdown) : la source de vérité change, jamais l'apparence.
+// données du club (content/club.yml) au lieu d'être recopiées à la main. Elles
+// produisent des PageCard ordinaires (un intertitre et son Markdown) que les
+// gabarits ContactPage et StandardPage rendent directement.
 
 import { readClubMetadata, venueByKey, type ClubVenueData } from './club-metadata.ts';
 import type { PageCard, PageContent } from './content.ts';
 
-/** Le contenu d'une page, ses cartes de session et de lieux composées en
- * cartes ordinaires : le reste du pipeline (section-markdown, react-markdown)
- * ne connaît que la forme qu'il a toujours connue. */
+/** Le contenu d'une page, ses cartes de session et de lieux résolues en cartes
+ * ordinaires avant le rendu. */
 export function withClubCards(content: PageContent): PageContent {
   return {
     ...content,

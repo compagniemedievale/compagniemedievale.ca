@@ -54,18 +54,19 @@ describe('content page', () => {
     expect(html).not.toContain('javascript:');
   });
 
-  it('renders a two-column split layout when a page has intro plus one section', async () => {
+  it('renders a discipline page with header plate, split Sources aside and frieze', async () => {
     vi.mocked(readPageContent).mockResolvedValue({
-      sections: [],
-      instructors: [],
       title: 'Épée longue',
-      body: 'Présentation de la discipline.\n\n## Sources\n\nJoachim Meyer.',
+      body: 'Présentation de la discipline.',
+      sections: [{ heading: 'Sources', text: 'Joachim Meyer.' }],
+      instructors: [],
     });
 
     const html = renderToStaticMarkup(
       await ContentPage({ params: Promise.resolve({ slug: 'epee-longue' }) }),
     );
 
+    expect(html).toContain('class="page-header-plate"');
     expect(html).toContain('class="page-split"');
     expect(html).toContain('class="section-card page-split-aside"');
     expect(html).toContain('<h2>Sources</h2>');
@@ -73,56 +74,90 @@ describe('content page', () => {
     expect(html).toContain('frieze-epee-longue.webp');
   });
 
-  it('renders multi-section pages as a responsive card grid (contact 2+1 and 3-col)', async () => {
+  it('renders a discipline page with multiple cards in a grid instead of a split', async () => {
     vi.mocked(readPageContent).mockResolvedValue({
-      sections: [],
+      title: 'Rapière',
+      body: 'Verdadera Destreza.',
+      sections: [
+        { heading: 'Sources', text: 'Ettenhard.' },
+        { heading: 'Armes', text: 'Rapière seule.' },
+      ],
       instructors: [],
-      title: 'Contact',
-      body: '## Lieu\n\nMontréal.\n\n## Courriel\n\ninfo@example.org\n\n## Nous suivre\n\nInstagram.',
     });
 
-    const contact = renderToStaticMarkup(
-      await ContentPage({ params: Promise.resolve({ slug: 'contact' }) }),
+    const html = renderToStaticMarkup(
+      await ContentPage({ params: Promise.resolve({ slug: 'rapiere' }) }),
     );
-    expect(contact).toContain('class="sections-grid"');
-    expect(contact).toContain('class="section-card section-card-wide"');
-    expect(contact).toContain('class="social-list"');
-    expect(contact).toContain('Facebook – Page principale');
-    expect(contact).toContain('Facebook – Groupe de discussion');
-    expect(contact).toContain('https://discord.com/invite/xwrMmtBe');
 
-    vi.mocked(readPageContent).mockResolvedValue({
-      sections: [],
-      instructors: [],
-      title: 'Liens',
-      body: '## Sources\n\nA.\n\n## YouTube\n\nB.\n\n## Blogs\n\nC.',
-    });
-    const threeCol = renderToStaticMarkup(
-      await ContentPage({ params: Promise.resolve({ slug: 'liens-utiles' }) }),
-    );
-    expect(threeCol).toContain('class="sections-grid sections-grid-3"');
-
-    vi.mocked(readPageContent).mockResolvedValue({
-      sections: [],
-      instructors: [],
-      title: 'Cours & Sources',
-      body: 'Intro.\n\n## [Épée longue](../epee-longue/)\n\nTradition allemande.\n\n## Déroulement des cours\n\nSessions de trois mois.',
-    });
-    const twoCol = renderToStaticMarkup(
-      await ContentPage({ params: Promise.resolve({ slug: 'activites-proposees' }) }),
-    );
-    expect(twoCol).toContain('class="page-intro"');
-    expect(twoCol).toContain('class="sections-grid"');
-    expect(twoCol).toContain('class="section-card-more"');
-    expect(twoCol).toContain('En apprendre plus');
-    expect(twoCol).toContain('aria-label="En apprendre plus sur Épée longue"');
-    expect(twoCol).toContain('class="courses-cta"');
-    expect(twoCol).toContain('href="/compagniemedievale.ca/politiques/"');
-    expect(twoCol).toContain('class="courses-ondemand"');
-    expect(twoCol).toContain('href="/compagniemedievale.ca/activites-sur-demande/"');
+    expect(html).toContain('class="page-intro"');
+    expect(html).toContain('class="sections-grid"');
+    expect(html).not.toContain('class="page-split"');
   });
 
-  it('renders the club socials from a structured card, not the stored Markdown', async () => {
+  it('renders the team page directly from structured instructors', async () => {
+    vi.mocked(readPageContent).mockResolvedValue({
+      title: 'Équipe',
+      body: 'Nos instructeurs.',
+      sections: [],
+      instructors: [
+        {
+          name: 'Philippe',
+          portrait: '/photos/portrait-philippe-mandeville-gauthier.jpg',
+          alt: 'Philippe',
+          bio: 'Épée longue.',
+        },
+        {
+          name: 'Jérôme',
+          portrait: '/photos/portrait-jerome-vigeant.jpg',
+          alt: 'Jérôme',
+          credit: 'Photo : Sophie Baillargeon-Laporte',
+          bio: 'Messer.',
+        },
+      ],
+    });
+
+    const html = renderToStaticMarkup(
+      await ContentPage({ params: Promise.resolve({ slug: 'equipe-dinstructeurs' }) }),
+    );
+
+    expect(html).toContain('<h1>Équipe</h1>');
+    expect(html).toContain('class="page-intro"');
+    expect(html).toContain('class="gallery-card gallery-portrait"');
+    expect(html).toContain('<h2>Philippe</h2>');
+    expect(html).toContain('Photo : Sophie Baillargeon-Laporte');
+  });
+
+  it('renders the courses overview page with linked discipline cards and CTAs', async () => {
+    vi.mocked(readPageContent).mockResolvedValue({
+      title: 'Cours & Sources',
+      body: 'Deux disciplines.',
+      sections: [
+        {
+          heading: 'Épée longue',
+          href: '../epee-longue/',
+          text: 'Tradition allemande.',
+        },
+        { heading: 'Déroulement des cours', text: 'Sessions de trois mois.' },
+      ],
+      instructors: [],
+    });
+
+    const html = renderToStaticMarkup(
+      await ContentPage({ params: Promise.resolve({ slug: 'activites-proposees' }) }),
+    );
+
+    expect(html).toContain('class="page-intro"');
+    expect(html).toContain('class="sections-grid"');
+    expect(html).toContain('<h2><a href="../epee-longue/">Épée longue</a></h2>');
+    expect(html).toContain('class="section-card-more"');
+    expect(html).toContain('aria-label="En apprendre plus sur Épée longue"');
+    expect(html).toContain('class="courses-cta"');
+    expect(html).toContain('href="/compagniemedievale.ca/politiques/"');
+    expect(html).toContain('class="courses-ondemand"');
+    expect(html).toContain('href="/compagniemedievale.ca/activites-sur-demande/"');
+  });
+
+  it('renders the contact page with venues/text cards and a full-width socials card', async () => {
     vi.mocked(readPageContent).mockResolvedValue({
       title: 'Contact',
       body: 'Une question ?',
@@ -137,55 +172,80 @@ describe('content page', () => {
       await ContentPage({ params: Promise.resolve({ slug: 'contact' }) }),
     );
 
-    // Grille à deux colonnes, le widget social en pleine largeur.
     expect(html).toContain('class="sections-grid"');
     expect(html).not.toContain('sections-grid-3');
     expect(html).toContain('class="section-card section-card-wide"');
     expect(html).toContain('<h2>Nous suivre</h2>');
     expect(html).toContain('class="social-list"');
+    expect(html).toContain('Facebook – Page principale');
+    expect(html).toContain('Facebook – Groupe de discussion');
     expect(html).toContain('https://discord.com/invite/xwrMmtBe');
   });
 
-  it('renders structured cards through the same card markup as the Markdown', async () => {
+  it('renders standard pages with structured cards (split, 2-col and 3-col)', async () => {
     vi.mocked(readPageContent).mockResolvedValue({
-      title: 'Cours & Sources',
-      body: 'Deux disciplines.',
+      title: 'Équipement',
+      body: 'Présentation.',
+      sections: [{ heading: 'Catégories', text: '- [Armes](../armes/)' }],
+      instructors: [],
+    });
+    const split = renderToStaticMarkup(
+      await ContentPage({ params: Promise.resolve({ slug: 'conseils-dequipement' }) }),
+    );
+    expect(split).toContain('class="page-split"');
+    expect(split).toContain('class="section-card page-split-aside"');
+
+    vi.mocked(readPageContent).mockResolvedValue({
+      title: 'Liens',
+      body: 'Sélection.',
       sections: [
-        {
-          heading: 'Épée longue',
-          href: '../epee-longue/',
-          text: 'Tradition allemande.',
-        },
-        { heading: 'Rapière', text: 'Verdadera Destreza.' },
+        { heading: 'Sources', text: 'A.' },
+        { heading: 'YouTube', text: 'B.' },
+        { heading: 'Blogs', text: 'C.' },
       ],
       instructors: [],
     });
-
-    const html = renderToStaticMarkup(
-      await ContentPage({ params: Promise.resolve({ slug: 'activites-proposees' }) }),
+    const threeCol = renderToStaticMarkup(
+      await ContentPage({ params: Promise.resolve({ slug: 'liens-utiles' }) }),
     );
+    expect(threeCol).toContain('class="sections-grid sections-grid-3"');
 
-    expect(html).toContain('class="page-intro"');
-    expect(html).toContain('class="sections-grid"');
-    expect(html).toContain('<h2><a href="../epee-longue/">Épée longue</a></h2>');
-    expect(html).toContain('aria-label="En apprendre plus sur Épée longue"');
-  });
-
-  it('renders a structured page as a split when it has one card and an intro', async () => {
     vi.mocked(readPageContent).mockResolvedValue({
-      title: 'Épée bocle',
-      body: 'Présentation.',
-      sections: [{ heading: 'Sources', text: 'MS i.33.' }],
+      title: 'Accessoires',
+      body: '',
+      sections: [{ heading: 'RASHGUARDS', text: 'Homme / Femme' }],
       instructors: [],
     });
-
-    const html = renderToStaticMarkup(
-      await ContentPage({ params: Promise.resolve({ slug: 'epee-bocle' }) }),
+    const noIntro = renderToStaticMarkup(
+      await ContentPage({ params: Promise.resolve({ slug: 'accessoires' }) }),
     );
+    expect(noIntro).toContain('class="sections-grid"');
+    expect(noIntro).not.toContain('class="page-intro"');
+  });
 
-    expect(html).toContain('class="page-split"');
-    expect(html).toContain('class="section-card page-split-aside"');
-    expect(html).toContain('<h2>Sources</h2>');
+  it('falls back to Markdown section splitting for CMS-created pages without front-matter sections', async () => {
+    vi.mocked(readPageContent).mockResolvedValue({
+      title: 'Nouvelle page',
+      body: 'Intro.\n\n## Détails\n\nContenu libre.',
+      sections: [],
+      instructors: [],
+    });
+    const split = renderToStaticMarkup(
+      await ContentPage({ params: Promise.resolve({ slug: 'nouvelle-page' }) }),
+    );
+    expect(split).toContain('class="page-split"');
+    expect(split).toContain('<h2>Détails</h2>');
+
+    vi.mocked(readPageContent).mockResolvedValue({
+      title: 'Annuaire',
+      body: '## Un\n\nA.\n\n## Deux\n\nB.\n\n## Trois\n\nC.',
+      sections: [],
+      instructors: [],
+    });
+    const threeCol = renderToStaticMarkup(
+      await ContentPage({ params: Promise.resolve({ slug: 'annuaire' }) }),
+    );
+    expect(threeCol).toContain('class="sections-grid sections-grid-3"');
   });
 
   it('exports one static route per content file', async () => {

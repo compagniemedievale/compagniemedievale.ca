@@ -234,7 +234,8 @@
       "files": [
         "app/page.tsx",
         "app/components/page-shell.tsx",
-        "app/\\[slug\\]/page.tsx",
+        "app/components/pages/discipline-page.tsx",
+        "app/components/pages/team-page.tsx",
         "lib/photos.ts"
       ],
       "rules": {

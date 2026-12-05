@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sectionHeadingLink, splitMarkdownSections } from './markdown-sections.ts';
+import { splitMarkdownSections } from './markdown-sections.ts';
 
 describe('splitMarkdownSections', () => {
   it('returns the full body as intro when there are no level-2 headings', () => {
@@ -59,25 +59,5 @@ describe('splitMarkdownSections', () => {
     const result = splitMarkdownSections(body);
     expect(result.intro).toBe('Avant.\n```md\n## Pas une section\n```');
     expect(result.sections).toEqual(['## Vraie section\nSuite.']);
-  });
-});
-
-describe('sectionHeadingLink', () => {
-  it('extracts relative or https links from level-2 heading links', () => {
-    expect(sectionHeadingLink('## [Épée longue](../epee-longue/)\n\nTexte.')).toEqual({
-      label: 'Épée longue',
-      href: '../epee-longue/',
-    });
-    expect(sectionHeadingLink('## [Source](https://example.org)\n\nTexte.')).toEqual({
-      label: 'Source',
-      href: 'https://example.org',
-    });
-  });
-
-  it('ignores plain headings and unsafe protocols', () => {
-    expect(sectionHeadingLink('## Déroulement des cours\n\nTexte.')).toBeUndefined();
-    expect(
-      sectionHeadingLink('## [Piège](javascript:alert(1))\n\nTexte.'),
-    ).toBeUndefined();
   });
 });
