@@ -102,6 +102,10 @@ const metadataPath = 'content/fr/club.yml';
 // fasse sur des valeurs comparables et non sur des textes libres.
 const isoDatePattern = /^\d{4}-\d{2}-\d{2}$/;
 
+// Un sélecteur de date du CMS peut écrire l'horodatage complet ; seule la
+// partie date compte pour une plage de session.
+const isoDateTimePattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
+
 function invalid(message: string): never {
   throw new Error(`${metadataPath} ${message}`);
 }
@@ -161,12 +165,15 @@ function asHttpsUrl(value: unknown, where: string): string {
 
 /** Une date ISO « 2026-09-08 », telle quelle et validée.
  *
- * Le va-et-vient par Date attrape les dates impossibles : « 2026-02-31 »
- * passe l'expression régulière, mais JavaScript la replie sur le 3 mars —
- * la lecture, là, n'est plus celle qui a été écrite.
+ * Un sélecteur de date peut écrire l'horodatage complet ; seule la partie
+ * date compte, et elle est retenue. Le va-et-vient par Date attrape les
+ * dates impossibles : « 2026-02-31 » passe l'expression régulière, mais
+ * JavaScript la replie sur le 3 mars — la lecture, là, n'est plus celle qui
+ * a été écrite.
  */
 function asIsoDate(value: unknown, where: string): string {
-  const date = asText(value, where);
+  const written = asText(value, where);
+  const date = isoDateTimePattern.test(written) ? written.slice(0, 10) : written;
 
   if (!isoDatePattern.test(date) || Number.isNaN(Date.parse(date))) {
     invalid(`needs ${where} to be an ISO date (YYYY-MM-DD).`);

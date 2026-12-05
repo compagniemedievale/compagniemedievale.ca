@@ -188,6 +188,14 @@ describe('parseClubMetadata', () => {
     ).toThrow('must not overlap sessions standard and ete.');
   });
 
+  it('keeps only the date part when a picker wrote a full timestamp', () => {
+    const timed = parseClubMetadata(
+      sourceOf([aSession({ startsOn: '2026-09-08T14:30' }), ete]),
+    );
+
+    expect(timed.sessions[0]?.startsOn).toBe('2026-09-08');
+  });
+
   it('rejects a session without slots and a slot with an unknown day or venue', () => {
     expect(() => parseClubMetadata(sourceOf([aSession({ slots: [] }), ete]))).toThrow(
       'needs at least one practice slot in session standard.',
