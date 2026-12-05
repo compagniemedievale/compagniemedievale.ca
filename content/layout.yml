@@ -1,0 +1,58 @@
+# La mise en page du site — l'en-tête et le pied de page — éditée dans Pages
+# CMS comme les autres données du club. Le pied de page liste toujours toutes
+# les pages : les colonnes de liens restent du code (lib/navigation.ts) et la
+# couverture menu-contenu continue d'échouer le build si elle dérive. Ce que
+# ce fichier porte : les textes de l'en-tête et ses liens du haut, et les
+# textes du pied de page qui ne sont pas pilotés par la session en cours
+# (les horaires viennent de club.yml).
+
+header:
+  # Le nom du club, affiché dans l'en-tête et le pied de page.
+  name: La Compagnie Médiévale
+  # La ligne sous le nom, dans l'en-tête.
+  subtitle: Académie d'escrime ancienne · Montréal
+  # Les liens de la barre du haut, à l'écran large. Chaque slug doit être
+  # celui d'une page du site (ou vide pour l'accueil) : le build échoue sur
+  # un lien vers une page inconnue.
+  links:
+    - slug: activites-proposees
+      label: Cours
+    - slug: equipe-dinstructeurs
+      label: Équipe
+    - slug: calendrier
+      label: Horaires
+    - slug: politiques
+      label: Inscriptions
+    - slug: contact
+      label: Contact
+
+footer:
+  # La ligne identité sous le nom, dans le pied de page.
+  identity: Montréal · Depuis 1995
+  # La phrase de présentation du club.
+  tagline: >-
+    Académie d'escrime ancienne : épée longue allemande, rapière espagnole et
+    épée-bocle, cours tous niveaux deux fois par semaine.
+  # La ligne de bas de page, droits et sources anciennes.
+  note: >-
+    © Compagnie Médiévale · Les sources anciennes citées appartiennent à leurs
+    auteurs d'origine.
+  # Ce qui précède la liste des planches gravées, dans le bas de page.
+  platePrefix: 'Planches (domaine public) :'
+  # Les planches gravées, dans l'ordre d'affichage ; l'œuvre est mise en
+  # italique comme sur le site d'aujourd'hui.
+  plates:
+    - author: Hans Talhoffer
+      work: Fechtbuch
+      year: '1467'
+    - author: Achille Marozzo
+      work: Opera Nova
+      year: '1536 / 1568'
+    - author: Joachim Meyer
+      year: '1570'
+    - author: Gérard Thibault
+      work: Académie de l'épée
+      year: '1628'
+    - author: Francisco Antonio de Ettenhard
+      work: Compendio de la verdadera destreza
+      year: '1675'

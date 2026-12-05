@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   coverageProblems,
-  headerPages,
   homePage,
   navGroups,
   navPages,
@@ -32,17 +31,6 @@ describe('navigation menu', () => {
 
   it('exposes the same pages flat and grouped', () => {
     expect(navPages().map((page) => page.slug)).toEqual(navSlugs());
-  });
-
-  it('keeps individual course discipline pages out of the top header bar', () => {
-    const slugs = headerPages.map((page) => page.slug);
-    expect(slugs).toEqual([
-      'activites-proposees',
-      'equipe-dinstructeurs',
-      'calendrier',
-      'politiques',
-      'contact',
-    ]);
   });
 
   it('prefixes every menu link with the build base path', () => {

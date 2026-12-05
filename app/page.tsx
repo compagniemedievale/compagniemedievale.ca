@@ -7,6 +7,7 @@ import {
 } from '../lib/calendar.ts';
 import { readHomeContent, readPageSlugs } from '../lib/content.ts';
 import { engravingSrc } from '../lib/engravings.ts';
+import { layoutLinkProblems, readLayoutMetadata } from '../lib/layout-metadata.ts';
 import { coverageProblems, navSlugs, pageHref } from '../lib/navigation.ts';
 import { markdownComponents } from '../lib/page-photos.ts';
 import { homeGallery, photoSrc } from '../lib/photos.ts';
@@ -38,7 +39,13 @@ const homeDisciplines = [
 export default async function HomePage() {
   // Le menu doit couvrir exactement les pages servies : une page migrée
   // oubliée du menu, ou un lien vers une page inconnue, échoue le build.
-  const problems = coverageProblems(await readPageSlugs(), navSlugs());
+  // Les liens du haut de l'en-tête (content/layout.yml) se valident avec le
+  // reste : chacun doit pointer vers une page servie, sans doublon.
+  const servedSlugs = await readPageSlugs();
+  const problems = [
+    ...coverageProblems(servedSlugs, navSlugs()),
+    ...layoutLinkProblems(servedSlugs, readLayoutMetadata().header.links),
+  ];
   if (problems.length > 0) {
     throw new Error(`Navigation is out of sync with content:\n${problems.join('\n')}`);
   }

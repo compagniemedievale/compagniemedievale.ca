@@ -1,5 +1,6 @@
 import { practiceSummaries } from '../../lib/club-schedule.ts';
 import { engravingSrc } from '../../lib/engravings.ts';
+import { readLayoutMetadata } from '../../lib/layout-metadata.ts';
 import { navGroups, pageHref, type NavGroup } from '../../lib/navigation.ts';
 import { clubSocials } from '../../lib/socials.ts';
 import { ClubSeal } from './club-seal.tsx';
@@ -8,7 +9,10 @@ import { SocialLinks } from './social-links.tsx';
 // Le pied de page sombre de la direction Option D : frise gravée de Thibault
 // (1628) en ouverture, bloc identité + 7 icônes sociales SVG inline, puis
 // trois colonnes équilibrées (6 · 5 · 5 liens) qui regroupent toutes les
-// pages du club sans colonne orpheline.
+// pages du club sans colonne orpheline. Les textes viennent de
+// content/layout.yml et les horaires de content/club.yml ; les colonnes de
+// liens restent du code — le pied de page liste toujours toutes les pages du
+// club, ce n'est pas un choix éditorial.
 
 /**
  * Regroupe les 4 groupes de navigation en 3 colonnes de hauteur équilibrée
@@ -38,6 +42,7 @@ function footerColumns(): NavGroup[] {
  */
 export function SiteFooter({ current }: { current: string }) {
   const columns = footerColumns();
+  const { header, footer } = readLayoutMetadata();
 
   return (
     <footer className="site-footer">
@@ -57,14 +62,11 @@ export function SiteFooter({ current }: { current: string }) {
           >
             <ClubSeal className="footer-seal" />
             <span className="footer-brand-text">
-              <span className="footer-brand-name">La Compagnie Médiévale</span>
-              <span className="footer-brand-sub">Montréal · Depuis 1995</span>
+              <span className="footer-brand-name">{header.name}</span>
+              <span className="footer-brand-sub">{footer.identity}</span>
             </span>
           </a>
-          <p className="footer-tagline">
-            Académie d&apos;escrime ancienne : épée longue allemande, rapière espagnole et
-            épée-bocle, cours tous niveaux deux fois par semaine.
-          </p>
+          <p className="footer-tagline">{footer.tagline}</p>
           <p className="footer-hours">
             {practiceSummaries().map((slot, index) => (
               <span key={`${slot.day}-${slot.time}`}>
@@ -111,15 +113,25 @@ export function SiteFooter({ current }: { current: string }) {
         </nav>
       </div>
       <div className="footer-bottom">
-        <p className="footer-note">
-          © Compagnie Médiévale · Les sources anciennes citées appartiennent à leurs
-          auteurs d&apos;origine.
-        </p>
+        <p className="footer-note">{footer.note}</p>
         <p className="footer-plate-credit">
-          Planches (domaine public) : Hans Talhoffer, <i>Fechtbuch</i> (1467) ; Achille
-          Marozzo, <i>Opera Nova</i> (1536 / 1568) ; Joachim Meyer (1570) ; Gérard
-          Thibault, <i>Académie de l&apos;épée</i> (1628) ; Francisco Antonio de
-          Ettenhard, <i>Compendio de la verdadera destreza</i> (1675).
+          {footer.platePrefix}{' '}
+          {footer.plates.map((plate, index) => (
+            <span key={plate.author}>
+              {index > 0 && ' ; '}
+              {plate.author}
+              {plate.work !== undefined && (
+                <>
+                  {', '}
+                  <i>{plate.work}</i>
+                </>
+              )}
+              {' ('}
+              {plate.year}
+              {')'}
+            </span>
+          ))}
+          .
         </p>
       </div>
     </footer>

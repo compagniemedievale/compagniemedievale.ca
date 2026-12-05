@@ -271,6 +271,7 @@ content:
           - calendrier.md
           - contact.md
           - club.yml
+          - layout.yml
         operations:
           create: false
           rename: false
@@ -334,6 +335,33 @@ content:
               collapsible:
                 collapsed: true
                 summary: '{index}. {key}'
+
+      # La mise en page du site : le nom, le sous-titre et les liens du haut
+      # de l'en-tête, et les textes du pied de page — identité, présentation,
+      # bas de page, planches gravées. Les colonnes de liens du pied de page
+      # ne sont pas ici : elles listent toujours toutes les pages du club,
+      # et le build échoue sur un lien du haut vers une page inconnue.
+      - name: mise-en-page
+        label: Mise en page
+        type: file
+        path: content/layout.yml
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: header
+            component: layout-header
+            label: En-tête
+          - name: footer
+            component: layout-footer
+            label: Pied de page
 
 components:
   # Une carte simple : un intertitre et une boîte de texte libre (Markdown).
@@ -538,3 +566,93 @@ components:
         description: Transport, stationnement, entrée à prendre — affiché sur la page Contact.
         options:
           media: false
+
+  # L'en-tête du site : le nom du club, sa ligne de sous-titre et les liens
+  # du haut. Chaque slug doit être celui d'une page du site (ou vide pour
+  # l'accueil) : le build échoue sur un lien vers une page inconnue.
+  layout-header:
+    type: object
+    fields:
+      - name: name
+        label: Nom du club
+        type: string
+        required: true
+      - name: subtitle
+        label: Sous-titre
+        type: string
+        required: true
+        description: La ligne sous le nom, ex. « Académie d'escrime ancienne · Montréal ».
+      - name: links
+        component: layout-link
+        label: Liens du haut
+        list: true
+
+  # Un lien de la barre du haut : la page visée et son libellé.
+  layout-link:
+    type: object
+    fields:
+      - name: slug
+        label: Page visée
+        type: string
+        required: true
+        description: >-
+          Le segment d'une page du site, ex. « contact », ou vide pour
+          l'accueil. Le build échoue sur une page inconnue.
+      - name: label
+        label: Libellé
+        type: string
+        required: true
+        description: Ex. « Cours », « Horaires ».
+
+  # Le pied de page : ses textes. Les horaires viennent de Données du club
+  # (club.yml) et les colonnes de liens restent du code : le pied de page
+  # liste toujours toutes les pages du club.
+  layout-footer:
+    type: object
+    fields:
+      - name: identity
+        label: Ligne identité
+        type: string
+        required: true
+        description: Sous le nom du club, ex. « Montréal · Depuis 1995 ».
+      - name: tagline
+        label: Présentation
+        type: rich-text
+        required: true
+        options:
+          media: false
+      - name: note
+        label: Bas de page
+        type: rich-text
+        required: true
+        description: Droits et sources anciennes, ex. « © Compagnie Médiévale · … ».
+        options:
+          media: false
+      - name: platePrefix
+        label: Ce qui précède les planches
+        type: string
+        required: true
+        description: 'Ex. « Planches (domaine public) : ».'
+      - name: plates
+        component: layout-plate
+        label: Planches gravées
+        list: true
+
+  # Une planche gravée du bas de page : son auteur, son œuvre (en italique,
+  # facultative — Meyer n'en cite pas), son année.
+  layout-plate:
+    type: object
+    fields:
+      - name: author
+        label: Auteur
+        type: string
+        required: true
+      - name: work
+        label: Œuvre
+        type: string
+        description: En italique ; laissez vide si l'auteur n'en cite pas.
+      - name: year
+        label: Année
+        type: string
+        required: true
+        description: 'Ex. : 1467, ou « 1536 / 1568 » pour les éditions combinées.'

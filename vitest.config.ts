@@ -7,6 +7,7 @@ export default defineConfig({
       provider: 'v8',
       include: [
         'lib/content.ts',
+        'lib/layout-metadata.ts',
         'lib/markdown-links.ts',
         'lib/calendar.ts',
         'lib/photos.ts',

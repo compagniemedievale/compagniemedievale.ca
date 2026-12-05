@@ -1,16 +1,27 @@
-import { headerPages, pageHref } from '../../lib/navigation.ts';
+import { readLayoutMetadata } from '../../lib/layout-metadata.ts';
+import { pageHref } from '../../lib/navigation.ts';
 import { ClubSeal } from './club-seal.tsx';
 import { NavMenu } from './nav-menu.tsx';
 
 // L'en-tête sombre du site, bandeau structurel de la direction Option D :
 // encre #141413, sceau blanc, filet terracotta. Le menu mobile est un
-// <details> natif — aucun JavaScript côté client. Sur écran large, la
-// barre montre les pages clés du club, Contact compris sur l'accueil : le
-// sceau y marque déjà la page courante par aria-current. Le plan complet
-// vit au menu déroulant et au pied de page.
+// <details> natif — aucun JavaScript côté client. Sur écran large, la barre
+// montre les pages clés du club, Contact compris sur l'accueil : le sceau y
+// marque déjà la page courante par aria-current. Le plan complet vit au menu
+// déroulant et au pied de page. Le nom, le sous-titre et les liens du haut
+// viennent de content/layout.yml, édité dans Pages CMS ; le build échoue sur
+// un lien vers une page inconnue.
 
 /** Le bandeau du site : sceau, nom du club, lien vers l'accueil. */
-function Brand({ current }: { current: string }) {
+function Brand({
+  current,
+  name,
+  subtitle,
+}: {
+  current: string;
+  name: string;
+  subtitle: string;
+}) {
   return (
     <a
       className="site-brand"
@@ -19,8 +30,8 @@ function Brand({ current }: { current: string }) {
     >
       <ClubSeal className="site-brand-seal" />
       <span className="site-brand-name">
-        La Compagnie Médiévale
-        <small>Académie d&apos;escrime ancienne · Montréal</small>
+        {name}
+        <small>{subtitle}</small>
       </span>
     </a>
   );
@@ -31,18 +42,20 @@ function Brand({ current }: { current: string }) {
  * l'accueil), utilisé pour marquer la page courante dans les deux menus.
  */
 export function SiteHeader({ current }: { current: string }) {
+  const { header } = readLayoutMetadata();
+
   return (
     <header className="site-header">
       <nav className="site-nav" aria-label="Navigation principale">
-        <Brand current={current} />
+        <Brand current={current} name={header.name} subtitle={header.subtitle} />
         <ul className="nav-links" aria-label="Pages du club">
-          {headerPages.map((page) => (
-            <li key={page.slug}>
+          {header.links.map((link) => (
+            <li key={link.slug}>
               <a
-                href={pageHref(page.slug)}
-                aria-current={current === page.slug ? 'page' : undefined}
+                href={pageHref(link.slug)}
+                aria-current={current === link.slug ? 'page' : undefined}
               >
-                {page.short}
+                {link.label}
               </a>
             </li>
           ))}

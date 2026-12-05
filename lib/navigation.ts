@@ -72,18 +72,6 @@ export function navPages(): NavPage[] {
   return navGroups.flatMap((group) => group.pages);
 }
 
-// La barre étendue de l'en-tête, à l'écran large : les 5 entrées principales
-// du site. Les 4 disciplines individuelles (épée longue, rapière, épée &
-// bocle, autres armes) vivent dans la page « Cours » (activites-proposees),
-// ainsi que dans le plan complet du menu mobile et du pied de page.
-export const headerPages: NavPage[] = [
-  { slug: 'activites-proposees', short: 'Cours' },
-  { slug: 'equipe-dinstructeurs', short: 'Équipe' },
-  { slug: 'calendrier', short: 'Horaires' },
-  { slug: 'politiques', short: 'Inscriptions' },
-  { slug: 'contact', short: 'Contact' },
-];
-
 /** Les segments des pages du menu, sans l'accueil, dans l'ordre des groupes. */
 export function navSlugs(): string[] {
   return navGroups.flatMap((group) => group.pages.map((page) => page.slug));
