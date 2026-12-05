@@ -1,17 +1,18 @@
 # The club edits its content here. French is the source language and lives at
-# the plain path (content/<slug>.md, content/club.yml); the optional English
-# translations are paired by the same slug at content/en/<slug>.md. Pages CMS
-# shows the language menu on every entry: English appears as Missing until a
-# translation is written, and the site does not serve content/en/ yet.
+# the plain path (content/<slug>.md, content/club.yml, content/layout.yml); the
+# optional English translations are paired by the same slug under content/en/.
+# Pages CMS shows the language menu on every entry: English appears as Missing
+# until a translation is written, and the site does not serve content/en/ yet.
 #
-# Each page with its own structure gets a dedicated `file` entry so editors
-# only see the fields that actually belong there: Accueil (prose), Équipe
-# (instructors only), Cours & Sources (cards with optional links), Horaires &
-# Tarifs (session cards fed from club.yml), Contact (text, venues or socials
-# cards), and Données du club (sessions and venues). Every other page lives in
-# the `Pages` collection with a plain Markdown body and simple free-form cards
-# (`heading` + rich-text `text`). The site refuses malformed content at build
-# time, so a broken save never publishes.
+# The sidebar mirrors the site's information architecture (lib/navigation.ts)
+# in four top-level groups — Site & données, Cours & disciplines, Le club, and
+# S'équiper & lire — rather than splitting arbitrary "special" pages from a
+# generic catch-all bucket. Each entry is a fixed `file` carrying only the
+# fields that belong to that page (`page-section` for standard free-form cards,
+# `course-card` on Cours & sources, `session-card` on Horaires & tarifs, typed
+# `block` cards on Contact, `page-instructor` on Équipe only). Editors revise
+# existing pages without creating or deleting routes (`operations: false`); the
+# site refuses malformed content at build time.
 #
 # The reusable field groups live under `components:` and are pulled in with
 # `component:` instead of `type:`.
@@ -48,8 +49,12 @@ i18n:
       label: English
 
 content:
-  - name: contenu
-    label: Contenu
+  # ── 1. Site & données ──────────────────────────────────────────────────────
+  # La page d'accueil et les deux fichiers de données partagées du site
+  # (sessions/horaires/lieux dans club.yml, en-tête et pied de page dans
+  # layout.yml).
+  - name: site-donnees
+    label: Site & données
     type: group
     items:
       # The home page is the entry rendered at the site root. Editors change
@@ -66,9 +71,7 @@ content:
             position: custom
             after: content
             default: omit
-        operations:
-          create: false
-          delete: false
+        operations: false
         fields:
           - name: title
             label: Titre
@@ -80,14 +83,16 @@ content:
             required: true
             options:
               media: false
-      # L'équipe d'instructeurs est la seule page à porter des portraits : sa
-      # propre entrée évite d'afficher la section « Instructeurs » sur le reste
-      # du site.
-      - name: equipe
-        label: Équipe
+
+      # Les données du club — sessions, horaires, lieux — qui nourrissent le
+      # pied de page, l'accueil, la page Contact et la page Horaires & tarifs.
+      # Le fichier n'est pas une page : ses listes se remplissent champ par
+      # champ, et le build refuse un lieu inconnu ou des dates qui se
+      # chevauchent, donc une sauvegarde fautive ne publie pas.
+      - name: donnees-club
+        label: Données du club
         type: file
-        path: content/equipe-dinstructeurs.md
-        format: yaml-frontmatter
+        path: content/club.yml
         i18n:
           scheme: files
           path:
@@ -95,26 +100,59 @@ content:
             position: custom
             after: content
             default: omit
-        operations:
-          create: false
-          delete: false
+        operations: false
         fields:
-          - name: title
-            label: Titre
-            type: string
-            required: true
-          - name: instructors
-            component: page-instructor
-            label: Instructeurs
+          - name: sessions
+            component: club-session
+            label: Sessions
             list:
               collapsible:
                 collapsed: true
-                summary: '{index}. {name}'
+                summary: '{index}. {key}'
+          - name: venues
+            component: club-venue
+            label: Lieux de pratique
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {key}'
 
+      # La mise en page du site : le nom, le sous-titre et les liens du haut
+      # de l'en-tête, et les textes du pied de page — identité, présentation,
+      # bas de page, planches gravées. Les colonnes de liens du pied de page
+      # ne sont pas ici : elles listent toujours toutes les pages du club,
+      # et le build échoue sur un lien du haut vers une page inconnue.
+      - name: mise-en-page
+        label: Mise en page
+        type: file
+        path: content/layout.yml
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
+        operations: false
+        fields:
+          - name: header
+            component: layout-header
+            label: En-tête
+          - name: footer
+            component: layout-footer
+            label: Pied de page
+
+  # ── 2. Cours & disciplines ─────────────────────────────────────────────────
+  # Miroir du premier groupe du menu (lib/navigation.ts) : vue d'ensemble des
+  # cours, quatre disciplines et activités sur demande.
+  - name: cours-disciplines
+    label: Cours & disciplines
+    type: group
+    items:
       # Cours & Sources est la seule page dont les cartes redirigent vers une
       # autre page (« En apprendre plus → »).
       - name: cours
-        label: Cours & Sources
+        label: Cours & sources
         type: file
         path: content/activites-proposees.md
         format: yaml-frontmatter
@@ -125,9 +163,7 @@ content:
             position: custom
             after: content
             default: omit
-        operations:
-          create: false
-          delete: false
+        operations: false
         fields:
           - name: title
             label: Titre
@@ -146,11 +182,201 @@ content:
                 collapsed: true
                 summary: '{index}. {heading}'
 
+      - name: epee-longue
+        label: Épée longue
+        type: file
+        path: content/epee-longue.md
+        format: yaml-frontmatter
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
+        operations: false
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Contenu
+            type: rich-text
+            options:
+              media: false
+          - name: sections
+            component: page-section
+            label: Cartes
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {heading}'
+
+      - name: rapiere
+        label: Rapière
+        type: file
+        path: content/rapiere.md
+        format: yaml-frontmatter
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
+        operations: false
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Contenu
+            type: rich-text
+            options:
+              media: false
+          - name: sections
+            component: page-section
+            label: Cartes
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {heading}'
+
+      - name: epee-bocle
+        label: Épée & bocle
+        type: file
+        path: content/epee-bocle.md
+        format: yaml-frontmatter
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
+        operations: false
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Contenu
+            type: rich-text
+            options:
+              media: false
+          - name: sections
+            component: page-section
+            label: Cartes
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {heading}'
+
+      - name: autres-armes-historiques
+        label: Autres armes
+        type: file
+        path: content/autres-armes-historiques.md
+        format: yaml-frontmatter
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
+        operations: false
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Contenu
+            type: rich-text
+            options:
+              media: false
+          - name: sections
+            component: page-section
+            label: Cartes
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {heading}'
+
+      - name: activites-sur-demande
+        label: Sur demande
+        type: file
+        path: content/activites-sur-demande.md
+        format: yaml-frontmatter
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
+        operations: false
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Contenu
+            type: rich-text
+            options:
+              media: false
+          - name: sections
+            component: page-section
+            label: Cartes
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {heading}'
+
+  # ── 3. Le club ─────────────────────────────────────────────────────────────
+  # Équipe, horaires, inscriptions, contact et liens utiles.
+  - name: le-club
+    label: Le club
+    type: group
+    items:
+      # L'équipe d'instructeurs est la seule page à porter des portraits : sa
+      # propre entrée évite d'afficher la section « Instructeurs » sur le reste
+      # du site.
+      - name: equipe
+        label: Équipe
+        type: file
+        path: content/equipe-dinstructeurs.md
+        format: yaml-frontmatter
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
+        operations: false
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: instructors
+            component: page-instructor
+            label: Instructeurs
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {name}'
+
       # Horaires & Tarifs compose les créneaux et les lieux depuis Données du
       # club ; chaque carte ne laisse à l'éditeur que l'intertitre, le choix de
       # session et les tarifs en texte libre.
       - name: horaires
-        label: Horaires & Tarifs
+        label: Horaires & tarifs
         type: file
         path: content/calendrier.md
         format: yaml-frontmatter
@@ -161,9 +387,7 @@ content:
             position: custom
             after: content
             default: omit
-        operations:
-          create: false
-          delete: false
+        operations: false
         fields:
           - name: title
             label: Titre
@@ -176,6 +400,37 @@ content:
               media: false
           - name: sections
             component: session-card
+            label: Cartes
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {heading}'
+
+      - name: politiques
+        label: Inscriptions
+        type: file
+        path: content/politiques.md
+        format: yaml-frontmatter
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
+        operations: false
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Contenu
+            type: rich-text
+            options:
+              media: false
+          - name: sections
+            component: page-section
             label: Cartes
             list:
               collapsible:
@@ -197,9 +452,7 @@ content:
             position: custom
             after: content
             default: omit
-        operations:
-          create: false
-          delete: false
+        operations: false
         fields:
           - name: title
             label: Titre
@@ -247,14 +500,10 @@ content:
                     type: string
                     required: true
 
-      # Toutes les autres pages de content partagent la même forme simple :
-      # une introduction en Markdown et des cartes en texte libre. Les fichiers
-      # spéciaux (Accueil, Équipe, Cours & Sources, Horaires & Tarifs, Contact)
-      # et club.yml sont exclus pour ne pas apparaître deux fois.
-      - name: pages
-        label: Pages
-        type: collection
-        path: content
+      - name: liens-utiles
+        label: Liens
+        type: file
+        path: content/liens-utiles.md
         format: yaml-frontmatter
         i18n:
           scheme: files
@@ -263,23 +512,7 @@ content:
             position: custom
             after: content
             default: omit
-        subfolders: false
-        exclude:
-          - home.md
-          - equipe-dinstructeurs.md
-          - activites-proposees.md
-          - calendrier.md
-          - contact.md
-          - club.yml
-          - layout.yml
-        operations:
-          create: false
-          rename: false
-          delete: false
-        view:
-          fields: [title]
-          primary: title
-          sort: [title]
+        operations: false
         fields:
           - name: title
             label: Titre
@@ -288,9 +521,6 @@ content:
           - name: body
             label: Contenu
             type: rich-text
-            # Pas obligatoire : une page peut vivre entièrement dans ses cartes
-            # (comme Accessoires), ou uniquement dans son contenu sans cartes
-            # (comme Livres ou Rapière).
             options:
               media: false
           - name: sections
@@ -301,15 +531,17 @@ content:
                 collapsed: true
                 summary: '{index}. {heading}'
 
-      # Les données du club — sessions, horaires, lieux — qui nourrissent le
-      # pied de page, l'accueil, la page Contact et la page Horaires & tarifs.
-      # Le fichier n'est pas une page : ses listes se remplissent champ par
-      # champ, et le build refuse un lieu inconnu ou des dates qui se
-      # chevauchent, donc une sauvegarde fautive ne publie pas.
-      - name: donnees-club
-        label: Données du club
+  # ── 4. S'équiper & lire ────────────────────────────────────────────────────
+  # Conseils d'équipement, protections, armes, accessoires et livres.
+  - name: equipement-lecture
+    label: S'équiper & lire
+    type: group
+    items:
+      - name: conseils-dequipement
+        label: Équipement
         type: file
-        path: content/club.yml
+        path: content/conseils-dequipement.md
+        format: yaml-frontmatter
         i18n:
           scheme: files
           path:
@@ -317,34 +549,30 @@ content:
             position: custom
             after: content
             default: omit
-        operations:
-          create: false
-          delete: false
+        operations: false
         fields:
-          - name: sessions
-            component: club-session
-            label: Sessions
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Contenu
+            type: rich-text
+            options:
+              media: false
+          - name: sections
+            component: page-section
+            label: Cartes
             list:
               collapsible:
                 collapsed: true
-                summary: '{index}. {key}'
-          - name: venues
-            component: club-venue
-            label: Lieux de pratique
-            list:
-              collapsible:
-                collapsed: true
-                summary: '{index}. {key}'
+                summary: '{index}. {heading}'
 
-      # La mise en page du site : le nom, le sous-titre et les liens du haut
-      # de l'en-tête, et les textes du pied de page — identité, présentation,
-      # bas de page, planches gravées. Les colonnes de liens du pied de page
-      # ne sont pas ici : elles listent toujours toutes les pages du club,
-      # et le build échoue sur un lien du haut vers une page inconnue.
-      - name: mise-en-page
-        label: Mise en page
+      - name: protections
+        label: Protections
         type: file
-        path: content/layout.yml
+        path: content/protections.md
+        format: yaml-frontmatter
         i18n:
           scheme: files
           path:
@@ -352,16 +580,117 @@ content:
             position: custom
             after: content
             default: omit
-        operations:
-          create: false
-          delete: false
+        operations: false
         fields:
-          - name: header
-            component: layout-header
-            label: En-tête
-          - name: footer
-            component: layout-footer
-            label: Pied de page
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Contenu
+            type: rich-text
+            options:
+              media: false
+          - name: sections
+            component: page-section
+            label: Cartes
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {heading}'
+
+      - name: armes
+        label: Armes
+        type: file
+        path: content/armes.md
+        format: yaml-frontmatter
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
+        operations: false
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Contenu
+            type: rich-text
+            options:
+              media: false
+          - name: sections
+            component: page-section
+            label: Cartes
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {heading}'
+
+      - name: accessoires
+        label: Accessoires
+        type: file
+        path: content/accessoires.md
+        format: yaml-frontmatter
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
+        operations: false
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Contenu
+            type: rich-text
+            options:
+              media: false
+          - name: sections
+            component: page-section
+            label: Cartes
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {heading}'
+
+      - name: livres
+        label: Livres
+        type: file
+        path: content/livres.md
+        format: yaml-frontmatter
+        i18n:
+          scheme: files
+          path:
+            type: folder
+            position: custom
+            after: content
+            default: omit
+        operations: false
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Contenu
+            type: rich-text
+            options:
+              media: false
+          - name: sections
+            component: page-section
+            label: Cartes
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {heading}'
 
 components:
   # Une carte simple : un intertitre et une boîte de texte libre (Markdown).

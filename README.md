@@ -84,21 +84,21 @@ commits to `main`.
 Raw HTML in Markdown is skipped (`<Markdown skipHtml>`) and unsafe link protocols are
 filtered by `react-markdown`.
 
-`.pages.yml` exposes each structurally distinct page as its own `file` entry so editors
-only see relevant fields — **Accueil (français)** (`home.md`), **Équipe**
-(`equipe-dinstructeurs.md`, the only entry carrying `instructors`), **Cours & Sources**
-(`activites-proposees.md`), **Horaires & Tarifs** (`calendrier.md`), **Contact**
-(`contact.md`), and **Données du club** (`club.yml`) — alongside a **Pages** collection
-over the remaining pages, where each card is a simple heading plus a rich-text box. All
-entries are conservative: editors revise existing pages, they cannot create, rename or
-delete files, so the CMS never adds a route by accident. It also configures a **media
-library** over `public/photos/`: an instructor's `portrait` is an `image` field, so an
-editor uploads the file from the form and the public path is written into the front
-matter. The picker opens on the library root, so the club's published photos are visible
-to reuse, and an upload lands beside them; `tools/photo-normalize.ts` brings it into the
-club's photo pipeline (≤ 1400 px, no EXIF, progressive) during the build. Name a portrait
-upload `portrait-<name>.jpg` (the shape the seven published portraits already have): the
-renderer gives that prefix the face-sized card.
+`.pages.yml` organizes the sidebar into four groups matching the site's navigation —
+**Site & données** (`home.md`, `club.yml`, `layout.yml`), **Cours & disciplines**,
+**Le club**, and **S'équiper & lire** — with each page exposed as a fixed `file` entry
+carrying only the fields that belong there (for example, `instructors` only on
+**Équipe**, `href` only on **Cours & sources**, `session` only on **Horaires & tarifs**,
+typed `block` cards on **Contact**, and simple heading + rich-text cards on standard
+pages). All entries set `operations: false`: editors revise existing pages, they cannot
+create, rename or delete files, so the CMS never adds a route by accident. It also
+configures a **media library** over `public/photos/`: an instructor's `portrait` is an
+`image` field, so an editor uploads the file from the form and the public path is written
+into the front matter. The picker opens on the library root, so the club's published
+photos are visible to reuse, and an upload lands beside them; `tools/photo-normalize.ts`
+brings it into the club's photo pipeline (≤ 1400 px, no EXIF, progressive) during the
+build. Name a portrait upload `portrait-<name>.jpg` (the shape the seven published
+portraits already have): the renderer gives that prefix the face-sized card.
 
 `content/**` is excluded from oxfmt, so a CMS save cannot fail CI because of its line
 wrapping or front matter style. Content still passes validation and the export check.
