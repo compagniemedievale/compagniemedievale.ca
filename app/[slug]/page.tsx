@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Markdown from 'react-markdown';
+import { withClubCards } from '../../lib/club-sections.ts';
 import { readPageContent, readPageSlugs } from '../../lib/content.ts';
 import {
   engravingSrc,
@@ -46,11 +47,14 @@ export default async function ContentPage({ params }: PageProps) {
 
   // Les cartes décrites en front matter sont recomposées en Markdown et
   // rejoignent l'introduction : le rendu garde donc ses mises en page (deux
-  // colonnes, grille, appel « En apprendre plus ») sans changement. La carte
-  // des réseaux sociaux est à part — le routeur y dessine le widget du club au
-  // lieu de la liste figée dans content/fr.
+  // colonnes, grille, appel « En apprendre plus ») sans changement. Les
+  // cartes de session et de lieux sont composées ici depuis les données du
+  // club (content/fr/club.yml) — horaires, lieux, liens — pour rejoindre le
+  // même pipeline que les cartes écrites à la main. La carte des réseaux
+  // sociaux est à part — le routeur y dessine le widget du club au lieu de
+  // la liste figée dans content/fr.
   const socials = socialsCards(content);
-  const { intro, sections } = splitMarkdownSections(pageMarkdown(content));
+  const { intro, sections } = splitMarkdownSections(pageMarkdown(withClubCards(content)));
   const isSplit = sections.length === 1 && socials.length === 0 && intro.length > 0;
   const gridClass =
     sections.length === 3 && socials.length === 0 && slug !== 'contact'

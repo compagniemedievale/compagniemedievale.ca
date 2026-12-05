@@ -178,6 +178,110 @@ sections:
       blocks: [{ items: [{ label: 'Wiktenauer', url: 'https://wiki.example/' }] }],
     });
   });
+
+  it('reads a venues card with its intro and outro', () => {
+    const page = parse(`title: Contact
+sections:
+  - heading: Venez nous voir
+    venues: true
+    intro: Les cours ont lieu à plusieurs endroits.
+    outro: Les heures sont ailleurs.`);
+
+    expect(page.sections[0]).toEqual({
+      heading: 'Venez nous voir',
+      venues: true,
+      intro: 'Les cours ont lieu à plusieurs endroits.',
+      outro: 'Les heures sont ailleurs.',
+    });
+  });
+
+  it('reads a bare venues card and a session card with a link and a layout', () => {
+    const page = parse(`title: Contact
+sections:
+  - heading: Lieux
+    venues: true
+  - heading: Horaire régulier
+    href: ../calendrier/
+    layout: paragraph
+    session: standard`);
+
+    expect(page.sections[0]).toEqual({ heading: 'Lieux', venues: true });
+    expect(page.sections[1]).toEqual({
+      heading: 'Horaire régulier',
+      href: '../calendrier/',
+      layout: 'paragraph',
+      session: 'standard',
+      blocks: [],
+    });
+  });
+
+  it('reads a session card, with its editor blocks or without any', () => {
+    const page = parse(`title: Horaires
+sections:
+  - heading: Horaire régulier
+    session: standard
+    blocks:
+      - text: '### Tarifs'
+  - heading: Horaire d'été
+    session: ete`);
+
+    expect(page.sections[0]).toEqual({
+      heading: 'Horaire régulier',
+      session: 'standard',
+      blocks: [{ text: '### Tarifs' }],
+    });
+    expect(page.sections[1]).toEqual({
+      heading: "Horaire d'été",
+      session: 'ete',
+      blocks: [],
+    });
+  });
+
+  it('rejects a venues card that also carries content', () => {
+    expect(
+      bad(`title: T
+sections:
+  - heading: H
+    venues: true
+    text: Recopié.`),
+    ).toThrow(/must not give sections\[0\] content when it is a venues card/);
+  });
+
+  it('rejects an intro or outro outside a venues card', () => {
+    expect(
+      bad(`title: T
+sections:
+  - heading: H
+    intro: Texte d'ouverture.
+    text: A.`),
+    ).toThrow(/may only give sections\[0\] an intro or an outro on a venues card/);
+  });
+
+  it('rejects a session card with an unknown session or a text', () => {
+    expect(
+      bad(`title: T
+sections:
+  - heading: H
+    session: hiver`),
+    ).toThrow(/needs sections\[0\]\.session to be standard or ete/);
+    expect(
+      bad(`title: T
+sections:
+  - heading: H
+    session: standard
+    text: Horaire recopié.`),
+    ).toThrow(/must not give sections\[0\] a text when it is a session card/);
+  });
+
+  it('rejects a card that is both a session and a venues card', () => {
+    expect(
+      bad(`title: T
+sections:
+  - heading: H
+    session: standard
+    venues: true`),
+    ).toThrow(/must not give sections\[0\] both a session and a venues flag/);
+  });
 });
 
 describe('structured instructors', () => {

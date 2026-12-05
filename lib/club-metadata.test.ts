@@ -40,7 +40,6 @@ const sixVenues = [
 function aSession(overrides: Record<string, unknown> = {}): Record<string, unknown> {
   return {
     key: 'standard',
-    label: 'Horaire régulier',
     startsOn: '2026-09-08',
     endsOn: '2027-06-19',
     slots: [{ day: 'Jeudi', startTime: '20:00', endTime: '22:00', venue: 'st-brendan' }],
@@ -71,7 +70,6 @@ describe('parseClubMetadata', () => {
     const club = parseClubMetadata(validSource());
 
     expect(club.sessions).toHaveLength(2);
-    expect(club.sessions[0]?.label).toBe('Horaire régulier');
     expect(club.sessions[1]?.note).toBe('Cours au parc.');
     expect(club.venues).toHaveLength(6);
     expect(club.venues[0]?.gettingThere).toBe('Porte latérale.');

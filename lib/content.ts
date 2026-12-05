@@ -48,10 +48,9 @@ export type CardBlock =
  * Une carte d'une page : son intertitre, puis son contenu. Une carte porte
  * soit `text` (du Markdown gardé tel quel), soit `blocks` (des liens
  * structurés). `href` rend l'intertitre cliquable et ajoute l'appel « En
- * apprendre plus » ; `socials` affiche les réseaux du club.
- *
- * C'est la structure qui remplace les puces recopiées à la main : l'éditeur
- * remplit un champ par source au lieu de réécrire une ligne entière.
+ * apprendre plus » ; `socials` affiche les réseaux du club ; `session` et
+ * `venues` composent la carte depuis les données du club (content/fr/club.yml)
+ * au lieu d'un contenu recopié : horaires d'une session, liste des lieux.
  */
 export type PageCard = {
   heading: string;
@@ -59,6 +58,14 @@ export type PageCard = {
   href?: string;
   /** Affiche les réseaux sociaux du club à la place du contenu. */
   socials?: boolean;
+  /** Compose la carte depuis la session du club : `standard` ou `ete`. */
+  session?: 'standard' | 'ete';
+  /** Compose la carte depuis la liste des lieux du club. */
+  venues?: boolean;
+  /** Texte au-dessus de la liste des lieux d'une carte `venues`. */
+  intro?: string;
+  /** Texte en-dessous de la liste des lieux d'une carte `venues`. */
+  outro?: string;
   /** `paragraph` sépare les entrées par une ligne vide au lieu de puces. */
   layout?: 'bullet' | 'paragraph';
   /** Le corps Markdown de la carte, gardé verbatim (prose, horaires, etc.). */
@@ -377,6 +384,71 @@ function parseCard(value: unknown, slug: string, index: number): PageCard {
 
   if (card.socials !== undefined && card.socials !== false) {
     invalid(slug, `needs ${where}.socials to be true or false.`);
+  }
+
+  // Une carte de session se compose depuis les données du club : ses blocs
+  // n'ajoutent que les tarifs, tout le reste (horaires, lieux) vient du
+  // fichier de données — un texte libre à côté y serait recopié pour rien.
+  const session = optional(card.session, (v) => {
+    const text = asText(v, slug, `${where}.session`);
+
+    if (text !== 'standard' && text !== 'ete') {
+      invalid(slug, `needs ${where}.session to be standard or ete.`);
+    }
+
+    return text;
+  });
+  const venues = optional(card.venues, (v) => asBoolean(v, slug, `${where}.venues`));
+  const intro = optional(card.intro, (v) => asCardMarkdown(v, slug, `${where}.intro`));
+  const outro = optional(card.outro, (v) => asCardMarkdown(v, slug, `${where}.outro`));
+
+  if (card.venues !== true && (intro !== undefined || outro !== undefined)) {
+    invalid(slug, `may only give ${where} an intro or an outro on a venues card.`);
+  }
+
+  if (session !== undefined && venues !== undefined) {
+    invalid(slug, `must not give ${where} both a session and a venues flag.`);
+  }
+
+  if (session !== undefined && card.text !== undefined) {
+    invalid(
+      slug,
+      `must not give ${where} a text when it is a session card; the schedule comes from the club data.`,
+    );
+  }
+
+  if (card.venues === true) {
+    if (card.blocks !== undefined || card.text !== undefined) {
+      invalid(slug, `must not give ${where} content when it is a venues card.`);
+    }
+
+    return {
+      heading,
+      venues: true,
+      ...(intro === undefined ? {} : { intro }),
+      ...(outro === undefined ? {} : { outro }),
+    };
+  }
+
+  // Une carte de session se compose depuis les données du club : ses blocs
+  // n'ajoutent que les tarifs, tout le reste (horaires, lieux) vient du
+  // fichier de données — et une session sans blocs est valide, la carte
+  // tient déjà debout par ses créneaux.
+  if (session !== undefined) {
+    const blocks =
+      card.blocks === undefined
+        ? []
+        : asList(card.blocks, slug, `${where}.blocks`).map((block, blockIndex) =>
+            parseCardBlock(block, slug, `${where}.blocks[${blockIndex}]`),
+          );
+
+    return {
+      heading,
+      blocks,
+      session,
+      ...(href === undefined ? {} : { href }),
+      ...(layout === undefined ? {} : { layout }),
+    };
   }
 
   if (card.blocks !== undefined) {

@@ -77,8 +77,6 @@ type PracticeSlot = {
 export type ClubSession = {
   /** Clé stable, ex. « standard » ou « ete ». */
   key: string;
-  /** Nom affiché, ex. « Horaire régulier (automne / hiver / printemps) ». */
-  label: string;
   /** Premier jour de la session, ISO « 2026-09-08 ». */
   startsOn: string;
   /** Dernier jour de la session, ISO « 2027-06-19 ». */
@@ -240,7 +238,6 @@ function parseSession(
 
   return {
     key,
-    label: asText(session.label, `session ${key}.label`),
     startsOn,
     endsOn,
     ...('note' in session ? { note: asText(session.note, `session ${key}.note`) } : {}),
