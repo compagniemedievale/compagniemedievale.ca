@@ -1066,9 +1066,11 @@ components:
           media: false
       - name: plateCredit
         label: Crédit des planches
-        type: string
+        type: rich-text
         required: true
         description: >-
           Une seule ligne — ex. « Planches gravées issues de traités d'escrime
           anciens, domaine public ». Les sources de chaque planche restent
           documentées dans le code du site.
+        options:
+          media: false
