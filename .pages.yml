@@ -19,11 +19,11 @@
 # `media:` est la bibliothèque d'images : elle donne aux champs `image` (et aux
 # images du texte riche) le bouton « Téléverser » et le sélecteur. Un envoi
 # atterrit dans `input`, un dossier du dépôt, et le chemin écrit dans le contenu
-# est `output`. La bibliothèque couvre les photos du club, donc l'éditeur voit
-# ce qui est publié et réutilise une photo existante ; les portraits neufs se
-# déposent dans public/photos/portraits/ (voir le champ `portrait`), un
-# sous-dossier que le rafraîchissement Instagram ne touche jamais — c'est ce qui
-# distingue un portrait téléversé des photos qu'il gère lui-même.
+# est `output`. La bibliothèque est le dossier des photos du club lui-même :
+# l'éditeur voit tout ce qui est publié, en choisit une existante, et un envoi
+# arrive à côté des autres. Un champ `image` qui n'ouvre pas de sous-dossier
+# (`options.path`) s'ouvre sur ce dossier : c'est ce qui fait apparaître les
+# photos déjà publiées dans le sélecteur.
 media:
   - name: photos
     label: Photos du club
@@ -407,12 +407,11 @@ components:
         label: Portrait
         type: image
         required: true
-        options:
-          # Ouvre le dossier des portraits téléversés ; l'éditeur peut aussi y
-          # choisir un portrait déjà publié, et le bouton « Téléverser » dépose
-          # le nouveau dans public/photos/portraits/.
-          path: public/photos/portraits
-        description: Le bouton Téléverser envoie la photo ; les anciens portraits publiés restent dans la bibliothèque.
+        # Pas de `options.path` : le sélecteur s'ouvre alors sur la bibliothèque,
+        # donc les portraits déjà publiés (public/photos/portrait-*.jpg) sont
+        # visibles, et un envoi atterrit à côté d'eux. Un sous-dossier ouvert au
+        # premier clic cacherait ces fichiers, qui ne sont pas dedans.
+        description: 'Nommez le fichier portrait-<nom>.jpg (ex. portrait-jerome-vigeant.jpg) : le site reconnaît ce préfixe et l''affiche en portrait. Le bouton Téléverser envoie la photo ; les portraits déjà publiés restent dans la bibliothèque.'
       - name: credit
         label: Crédit photo
         type: string

@@ -94,8 +94,11 @@ entries are conservative: editors revise existing pages, they cannot create, ren
 delete files, so the CMS never adds a route by accident. It also configures a **media
 library** over `public/photos/`: an instructor's `portrait` is an `image` field, so an
 editor uploads the file from the form and the public path is written into the front
-matter. Uploads land in `public/photos/portraits/`, and `tools/photo-normalize.ts` brings
-them into the club's photo pipeline (≤ 1400 px, no EXIF, progressive) during the build.
+matter. The picker opens on the library root, so the club's published photos are visible
+to reuse, and an upload lands beside them; `tools/photo-normalize.ts` brings it into the
+club's photo pipeline (≤ 1400 px, no EXIF, progressive) during the build. Name a portrait
+upload `portrait-<name>.jpg` (the shape the seven published portraits already have): the
+renderer gives that prefix the face-sized card.
 
 `content/**` is excluded from oxfmt, so a CMS save cannot fail CI because of its line
 wrapping or front matter style. Content still passes validation and the export check.

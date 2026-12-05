@@ -34,8 +34,8 @@ export type ImageSize = { width: number; height: number };
 export const maxPhotoDimension = 1400;
 
 // Une photo du site vit dans public/photos/ et son contenu la nomme
-// `/photos/<fichier>`, sous-dossiers compris : un portrait téléversé se dépose
-// dans public/photos/portraits/.
+// `/photos/<fichier>` : un portrait téléversé depuis Pages CMS atterrit dans ce
+// même dossier, à côté des photos publiées.
 const photosDir = 'public/photos';
 const photosAddress = '/photos/';
 const jpegExtensionPattern = /\.jpe?g$/iu;

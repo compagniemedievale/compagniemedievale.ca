@@ -31,12 +31,14 @@ function resolvePhotoSrc(src: string): string {
  * (an instructor portrait, named by its own heading) is a .gallery-portrait:
  * the same card, sized for a face rather than a scene.
  *
- * A portrait is recognised by its address: the club's published portraits are
- * /photos/portrait-<name>.jpg, and one uploaded through Pages CMS lands in the
- * /photos/portraits/ folder. Both get the face-sized card; a photo the editor
- * names otherwise reads as a scene, with no caption to explain it.
+ * A portrait is recognised by its address, /photos/portrait-<name>.jpg — the
+ * shape all seven published portraits already have. The Pages CMS media library
+ * renames an upload to a URL-safe form but keeps its own name, so a file named
+ * `Portrait Jérôme (2).JPG` arrives as `portrait-jerome-2.jpg` and keeps the
+ * card; one named anything else reads as a scene. The field's description tells
+ * the editor the convention, which is the one thing the CMS cannot enforce.
  */
-const portraitPrefixes = ['/photos/portrait-', '/photos/portraits/'];
+const portraitPrefix = '/photos/portrait-';
 
 function MarkdownPhoto({ src, alt = '', title }: ComponentProps<'img'> & ExtraProps) {
   // React types an image source as string | Blob; a Markdown image is always a
@@ -46,7 +48,7 @@ function MarkdownPhoto({ src, alt = '', title }: ComponentProps<'img'> & ExtraPr
   // depuis Pages CMS arrive sans que personne n'ait mis à jour de table, et la
   // page doit réserver sa place quand même.
   const size = publishedPhotoSize(source);
-  const isPortrait = portraitPrefixes.some((prefix) => source.startsWith(prefix));
+  const isPortrait = source.startsWith(portraitPrefix);
 
   return createElement(
     'figure',
