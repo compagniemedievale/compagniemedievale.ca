@@ -51,9 +51,6 @@ venues:
     address: '5740 15e Avenue, Montréal, QC H1X 2V2'
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=5740+15e+Avenue%2C+Montr%C3%A9al%2C+QC+H1X+2V2'
     when: toute l'année
-    gettingThere: >-
-      Entrée par la porte latérale du gymnase, stationnement gratuit dans la
-      rue ; l'arrêt d'autobus 97 (15e Avenue) est à deux minutes.
 
   - key: centre-du-plateau
     name: Centre du Plateau
@@ -61,9 +58,6 @@ venues:
     address: '2275 Bd Saint-Joseph E local #1.120, Montréal, QC H2H 1G4'
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=2275+Bd+Saint-Joseph+E%2C+Montr%C3%A9al%2C+QC+H2H+1G4'
     when: de l'automne au printemps
-    gettingThere: >-
-      Gymnase au local #1.120, au sous-sol : entrée par la porte est, puis
-      l'escalier ; stationnement payant dans les rues voisines.
 
   - key: college-rosemont
     name: Collège Rosemont
@@ -77,9 +71,6 @@ venues:
     address: '5945 R. Cartier, Montréal, QC H2G 1S7'
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=5945+R.+Cartier%2C+Montr%C3%A9al%2C+QC+H2G+1S7'
     when: l'été
-    gettingThere: >-
-      Gymnase à l'arrière du centre communautaire ; stationnement gratuit
-      dans le lot adjacent.
 
   - key: centre-st-lambert
     name: Centre de loisirs de St-Lambert
