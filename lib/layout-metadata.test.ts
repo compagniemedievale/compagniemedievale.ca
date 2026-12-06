@@ -25,7 +25,7 @@ function aLayout(overrides: Record<string, unknown> = {}): Record<string, unknow
       identity: 'Montréal · Depuis 1995',
       tagline: 'Une phrase de présentation.',
       note: '© Compagnie Médiévale.',
-      plateCredit: 'Planches gravées issues de traités d’escrime anciens, domaine public',
+      plateCredit: 'Planches (domaine public) : Hans Talhoffer, *Fechtbuch* (1467).',
     },
     ...overrides,
   };
@@ -45,7 +45,7 @@ describe('parseLayoutMetadata', () => {
     ]);
     expect(layout.footer.identity).toBe('Montréal · Depuis 1995');
     expect(layout.footer.plateCredit).toBe(
-      'Planches gravées issues de traités d’escrime anciens, domaine public',
+      'Planches (domaine public) : Hans Talhoffer, *Fechtbuch* (1467).',
     );
   });
 
@@ -148,6 +148,7 @@ describe('parseLayoutMetadata', () => {
     const layout = readLayoutMetadata();
 
     expect(layout.header.name).toBe('La Compagnie Médiévale');
+    expect(layout.footer.plateCredit).toContain('Fechtbuch');
     expect(layout.footer.plateCredit).toContain('domaine public');
     expect(readLayoutMetadata()).toBe(layout);
   });

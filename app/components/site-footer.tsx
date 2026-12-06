@@ -1,7 +1,11 @@
+import type { ComponentProps } from 'react';
+import Markdown from 'react-markdown';
+import type { Components, ExtraProps } from 'react-markdown';
 import { practiceSummaries } from '../../lib/club-schedule.ts';
 import { engravingSrc } from '../../lib/engravings.ts';
 import { readLayoutMetadata } from '../../lib/layout-metadata.ts';
 import { navGroups, pageHref, type NavGroup } from '../../lib/navigation.ts';
+import { markdownComponents } from '../../lib/page-photos.ts';
 import { clubSocials } from '../../lib/socials.ts';
 import { venueMapsTitle } from '../../lib/ui-links.ts';
 import { uiStrings } from '../../lib/ui-strings.ts';
@@ -15,6 +19,20 @@ import { SocialLinks } from './social-links.tsx';
 // content/layout.yml et les horaires de content/club.yml ; les colonnes de
 // liens restent du code — le pied de page liste toujours toutes les pages du
 // club, ce n'est pas un choix éditorial.
+
+// Le paragraphe du crédit des planches : le texte est du Markdown édité
+// dans le CMS (les titres des traités y passent en italique), rendu comme
+// les autres Markdown du site mais dans le style propre au bas de page.
+function PlateCreditParagraph({ children }: ComponentProps<'p'> & ExtraProps) {
+  return <p className="footer-plate-credit">{children}</p>;
+}
+
+// Les renderers du crédit : les images et liens suivent les règles du site,
+// seul le paragraphe porte la classe du bas de page.
+const plateCreditComponents: Components = {
+  ...markdownComponents,
+  p: PlateCreditParagraph,
+};
 
 /**
  * Regroupe les 4 groupes de navigation en 3 colonnes de hauteur équilibrée
@@ -116,7 +134,9 @@ export function SiteFooter({ current }: { current: string }) {
       </div>
       <div className="footer-bottom">
         <p className="footer-note">{footer.note}</p>
-        <p className="footer-plate-credit">{footer.plateCredit}</p>
+        <Markdown skipHtml components={plateCreditComponents}>
+          {footer.plateCredit}
+        </Markdown>
       </div>
     </footer>
   );

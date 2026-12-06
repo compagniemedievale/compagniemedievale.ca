@@ -1057,8 +1057,8 @@ components:
         type: rich-text
         required: true
         description: >-
-          Une seule ligne — ex. « Planches gravées issues de traités d'escrime
-          anciens, domaine public ». Les sources de chaque planche restent
-          documentées dans le code du site.
+          La phrase d'ouverture et la liste des sources, en texte libre —
+          les titres des traités peuvent passer en italique, ex.
+          « *Fechtbuch* (1467) ».
         options:
           media: false

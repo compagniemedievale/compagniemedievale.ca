@@ -37,7 +37,10 @@ footer:
   note: >-
     © Compagnie Médiévale · Les sources anciennes citées appartiennent à leurs
     auteurs d'origine.
-  # Le crédit des planches gravées, une seule ligne — les sources de chaque
-  # planche restent documentées dans le code du site, pas au pied de page.
+  # Le crédit des planches gravées : la phrase d'ouverture et la liste des
+  # sources, en texte libre — les titres peuvent passer en italique.
   plateCredit: >-
-    Planches gravées issues de traités d'escrime anciens, domaine public
+    Planches (domaine public) : Hans Talhoffer, *Fechtbuch* (1467) ; Achille
+    Marozzo, *Opera Nova* (1536 / 1568) ; Joachim Meyer (1570) ; Gérard
+    Thibault, *Académie de l'épée* (1628) ; Francisco Antonio de Ettenhard,
+    *Compendio de la verdadera destreza* (1675).
