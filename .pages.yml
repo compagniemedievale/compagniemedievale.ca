@@ -81,8 +81,6 @@ content:
             label: Message
             type: rich-text
             required: true
-            options:
-              media: false
           - name: home
             component: layout-home
             label: Carton et sections
@@ -180,8 +178,6 @@ content:
           - name: body
             label: Introduction
             type: rich-text
-            options:
-              media: false
           - name: sections
             component: course-card
             label: Cartes
@@ -211,8 +207,6 @@ content:
           - name: body
             label: Contenu
             type: rich-text
-            options:
-              media: false
           - name: sections
             component: page-section
             label: Cartes
@@ -242,8 +236,6 @@ content:
           - name: body
             label: Contenu
             type: rich-text
-            options:
-              media: false
           - name: sections
             component: page-section
             label: Cartes
@@ -273,8 +265,6 @@ content:
           - name: body
             label: Contenu
             type: rich-text
-            options:
-              media: false
           - name: sections
             component: page-section
             label: Cartes
@@ -304,8 +294,6 @@ content:
           - name: body
             label: Contenu
             type: rich-text
-            options:
-              media: false
           - name: sections
             component: page-section
             label: Cartes
@@ -335,8 +323,6 @@ content:
           - name: body
             label: Contenu
             type: rich-text
-            options:
-              media: false
           - name: sections
             component: page-section
             label: Cartes
@@ -404,8 +390,6 @@ content:
           - name: body
             label: Introduction
             type: rich-text
-            options:
-              media: false
           - name: sections
             component: session-card
             label: Cartes
@@ -435,8 +419,6 @@ content:
           - name: body
             label: Contenu
             type: rich-text
-            options:
-              media: false
           - name: sections
             component: page-section
             label: Cartes
@@ -469,8 +451,6 @@ content:
           - name: body
             label: Introduction
             type: rich-text
-            options:
-              media: false
           - name: sections
             label: Cartes
             type: block
@@ -493,13 +473,9 @@ content:
                   - name: intro
                     label: Texte au-dessus des lieux
                     type: rich-text
-                    options:
-                      media: false
                   - name: outro
                     label: Texte en dessous des lieux
                     type: rich-text
-                    options:
-                      media: false
               - name: socials
                 label: Réseaux sociaux
                 fields:
@@ -529,8 +505,6 @@ content:
           - name: body
             label: Contenu
             type: rich-text
-            options:
-              media: false
           - name: sections
             component: page-section
             label: Cartes
@@ -566,8 +540,6 @@ content:
           - name: body
             label: Contenu
             type: rich-text
-            options:
-              media: false
           - name: sections
             component: page-section
             label: Cartes
@@ -597,8 +569,6 @@ content:
           - name: body
             label: Contenu
             type: rich-text
-            options:
-              media: false
           - name: sections
             component: page-section
             label: Cartes
@@ -628,8 +598,6 @@ content:
           - name: body
             label: Contenu
             type: rich-text
-            options:
-              media: false
           - name: sections
             component: page-section
             label: Cartes
@@ -659,8 +627,6 @@ content:
           - name: body
             label: Contenu
             type: rich-text
-            options:
-              media: false
           - name: sections
             component: page-section
             label: Cartes
@@ -690,8 +656,6 @@ content:
           - name: body
             label: Contenu
             type: rich-text
-            options:
-              media: false
           - name: sections
             component: page-section
             label: Cartes
@@ -713,8 +677,6 @@ components:
         label: Contenu
         type: rich-text
         required: true
-        options:
-          media: false
 
   # Une carte de Cours & Sources : `href` rend l'intertitre cliquable et ajoute
   # l'appel « En apprendre plus → ».
@@ -733,8 +695,6 @@ components:
         label: Contenu
         type: rich-text
         required: true
-        options:
-          media: false
 
   # Une carte d'Horaires & Tarifs : les créneaux et les lieux viennent de
   # Données du club ; le texte libre porte les tarifs entre les deux.
@@ -757,8 +717,6 @@ components:
         label: Tarifs et précisions
         type: rich-text
         description: Inséré entre les horaires et les lieux de la session.
-        options:
-          media: false
 
   # Un membre de l'équipe : son portrait et sa biographie.
   page-instructor:
@@ -784,8 +742,6 @@ components:
         label: Biographie
         type: rich-text
         required: true
-        options:
-          media: false
 
   # Une session du club : ses dates servent au choix de la session courante —
   # le pied de page et l'accueil passent à l'horaire d'été d'eux-mêmes pendant
@@ -816,8 +772,6 @@ components:
         label: Note de session
         type: rich-text
         description: 'Ex. : les cours au parc sont déplacés au jour suivant en cas de mauvais temps.'
-        options:
-          media: false
       - name: slots
         component: club-slot
         label: Créneaux
@@ -897,8 +851,6 @@ components:
         label: Comment s'y rendre
         type: rich-text
         description: Transport, stationnement, entrée à prendre — affiché sur la page Contact.
-        options:
-          media: false
 
   # L'accueil : le carton d'ouverture (surtitre, accroche, actions, tarif en
   # bref) et les intertitres des sections de la page — prochaines activités,
@@ -1058,5 +1010,3 @@ components:
           La phrase d'ouverture et la liste des sources, en texte libre —
           les titres des traités peuvent passer en italique, ex.
           « *Fechtbuch* (1467) ».
-        options:
-          media: false

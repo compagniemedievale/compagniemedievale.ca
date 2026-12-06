@@ -5,7 +5,9 @@ import { describe, expect, it } from 'vitest';
 
 type CmsField = {
   name?: string;
+  type?: string;
   component?: string;
+  options?: { media?: unknown };
   fields?: CmsField[];
   blocks?: { name: string; component?: string; fields?: CmsField[] }[];
 };
@@ -102,5 +104,51 @@ describe('.pages.yml configuration', () => {
       .sort();
 
     expect(cmsPaths).toEqual(diskFiles);
+  });
+
+  it('keeps the media library on every rich-text field that renders block Markdown', () => {
+    // Pages CMS maps a saved `/photos/x.jpg` back to the repository file only
+    // while the field resolves a media library: `media: false` makes it return
+    // the stored path untouched, so the editor asks app.pagescms.org for the
+    // image and the body shows a 404 (see src/features/editor/rich-text-media
+    // and resolveFieldMedia in the Pages CMS source). Only the fields rendered
+    // as an inline phrase — a fee line, a footer tagline, the sentence above
+    // the calendar — carry no image and may stay opted out.
+    const inlinePhrases = [
+      'components.layout-home.fields.fee',
+      'components.layout-home-sections.fields.calendarIntro',
+      'components.layout-home-sections.fields.galleryIntro',
+      'components.layout-footer.fields.tagline',
+      'components.layout-footer.fields.note',
+    ];
+
+    const richTextFields: { where: string; media: unknown }[] = [];
+    const walk = (fields: CmsField[] = [], where: string) => {
+      for (const field of fields) {
+        const path = `${where}.fields.${field.name ?? ''}`;
+        if (field.type === 'rich-text') {
+          richTextFields.push({ where: path, media: field.options?.media });
+        }
+        walk(field.fields, path);
+        for (const block of field.blocks ?? []) {
+          walk(block.fields, `${where}.${block.name}`);
+        }
+      }
+    };
+
+    for (const entry of entries) {
+      walk(entry.fields, entry.name);
+    }
+    for (const [name, component] of Object.entries(config.components ?? {})) {
+      walk(component.fields, `components.${name}`);
+    }
+
+    expect(richTextFields.length).toBeGreaterThan(20);
+    const optedOut = richTextFields
+      .filter((field) => field.media === false)
+      .map((field) => field.where)
+      .sort();
+
+    expect(optedOut).toEqual([...inlinePhrases].sort());
   });
 });
