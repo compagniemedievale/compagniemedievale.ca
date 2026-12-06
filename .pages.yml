@@ -984,9 +984,7 @@ components:
         label: Introduction de la galerie
         type: rich-text
         required: true
-        description: >-
-          La phrase au-dessus des photos ; écrivez [son compte Instagram] et
-          le lien vers le profil du club s'y tisse tout seul.
+        description: La phrase au-dessus des photos, liens en Markdown ordinaire.
         options:
           media: false
 

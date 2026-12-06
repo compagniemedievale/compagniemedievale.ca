@@ -23,8 +23,10 @@ home:
       du club.
     galleryTitle: La vie du club
     galleryIntro: >-
-      Photographies publiées par le club sur [son compte Instagram], montrant
-      les pratiques et les démonstrations — pas que des planches de traités.
+      Photographies publiées par le club sur
+      [son compte Instagram](https://www.instagram.com/lacompagniemedievale/),
+      montrant les pratiques et les démonstrations — pas que des planches de
+      traités.
 ---
 
 Académie d'escrime ancienne établie à Montréal, Québec, depuis 1995.

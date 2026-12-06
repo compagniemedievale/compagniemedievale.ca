@@ -38,8 +38,8 @@ export const uiStrings = {
   upcomingQuiet:
     "Rien n'est au calendrier pour les prochains jours — entre deux sessions, le club programme ses prochaines activités un peu plus tard.",
   /** Le repli, indice : où suivre le club entre les sessions. Le site tisse
-   * les liens sur les marqueurs entre crochets — [page Facebook du club],
-   * [courriel] — à la place de ces mots-là. */
+   * les liens du texte sur la page Facebook et le courriel officiels du
+   * club (lib/socials.ts), sans que le texte porte les adresses. */
   upcomingQuietHint:
     "Les dernières nouvelles passent d'abord par la [page Facebook du club]; pour une question, écrivez-nous à [courriel].",
 

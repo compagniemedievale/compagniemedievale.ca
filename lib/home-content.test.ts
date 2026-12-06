@@ -34,7 +34,9 @@ function sectionsBlock(): string {
     disciplinesTitle: Trois disciplines enseignées
     calendarIntro: Les pratiques à venir.
     galleryTitle: La vie du club
-    galleryIntro: Photographies publiées sur [son compte Instagram].`;
+    galleryIntro: >-
+      Photographies publiées sur
+      [son compte Instagram](https://www.instagram.com/lacompagniemedievale/).`;
 }
 
 const validFront = () => `home:

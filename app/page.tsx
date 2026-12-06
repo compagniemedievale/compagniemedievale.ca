@@ -13,7 +13,6 @@ import { layoutLinkProblems, readLayoutMetadata } from '../lib/layout-metadata.t
 import { coverageProblems, navSlugs, pageHref } from '../lib/navigation.ts';
 import { markdownComponents } from '../lib/page-photos.ts';
 import { homeGallery, photoSrc } from '../lib/photos.ts';
-import { instagramLink } from '../lib/ui-links.ts';
 import { uiStrings } from '../lib/ui-strings.ts';
 import { EventsSummary } from './components/events-summary.tsx';
 import { InlineMarkdown } from './components/markdown-body.tsx';
@@ -124,7 +123,7 @@ export default async function HomePage() {
       <section className="gallery" aria-labelledby="gallery-heading">
         <h2 id="gallery-heading">{sections.galleryTitle}</h2>
         <p className="gallery-intro">
-          <InlineMarkdown>{instagramLink(sections.galleryIntro)}</InlineMarkdown>
+          <InlineMarkdown>{sections.galleryIntro}</InlineMarkdown>
         </p>
         <ul className="gallery-grid">
           {homeGallery.map((photo) => (

@@ -3,14 +3,14 @@ import { clubSocials } from './socials.ts';
 import {
   fallbackLinks,
   inlineSegments,
-  instagramLink,
   socialChannel,
   venueMapsTitle,
 } from './ui-links.ts';
 
-// Les marqueurs — [son compte Instagram], [page Facebook du club],
-// [courriel] — tissent les adresses officielles du club, jamais une adresse
-// recopiée : les tests le vérifient contre lib/socials.ts, la source.
+// Le repli des prochaines activités tisse les adresses officielles du club,
+// jamais une adresse recopiée : les tests le vérifient contre
+// lib/socials.ts, la source. Les champs éditoriaux, eux, portent leurs
+// liens en Markdown ordinaire — adresse comprise.
 
 describe('socialChannel', () => {
   it('resolves an official channel by its stable id', () => {
@@ -20,22 +20,6 @@ describe('socialChannel', () => {
   it('fails the build when the channel list has lost a cited channel', () => {
     expect(() => socialChannel('morse')).toThrow(
       'lib/socials.ts is missing the social channel « morse ».',
-    );
-  });
-});
-
-describe('instagramLink', () => {
-  const instagram = clubSocials.find((link) => link.id === 'instagram')?.href;
-
-  it('weaves the club profile link over the marker', () => {
-    expect(instagramLink('publiées par le club sur [son compte Instagram].')).toBe(
-      `publiées par le club sur [son compte Instagram](${instagram}).`,
-    );
-  });
-
-  it('leaves the word alone without its brackets', () => {
-    expect(instagramLink('Sur son compte Instagram du club.')).toBe(
-      'Sur son compte Instagram du club.',
     );
   });
 });
