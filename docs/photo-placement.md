@@ -67,11 +67,21 @@ et la banque ne supprime que les fichiers rafraîchis depuis Instagram.
 fourni une nouvelle photo (source `CM-20`, 3072 × 2047) pour la carte de tête de
 `/rapière/` ; elle remplace `rapiere-liaison.jpg`, qui reste publié et vit dans
 la galerie de l'accueil depuis le manifeste. Repassée par la chaîne sous
-`rapiere-cours-gymnase.jpg` (1400 × 933, progressif, EXIF retirés). L'arme est
-vérifiée à l'œil comme pour l'épée longue : coquille et lame fine, tenue à une
-main — une rapière. À noter : la photo montre un visage nettement identifiable
-au premier plan, ce que la règle 2 de [`docs/photos.md`](photos.md) évite pour
-les photos de la banque ; elle est publiée sur demande du club.
+`rapiere-cours-gymnase.jpg` (progressif, EXIF retirés). À noter : la photo montre
+un visage nettement identifiable au premier plan, ce que la règle 2 de
+[`docs/photos.md`](photos.md) évite pour les photos de la banque ; elle est
+publiée sur demande du club.
+
+**Cadrage du 2026-12-09 — couper juste au-dessus de la tête.** La carte de tête
+montrait le plafond du gymnase : le plafond de `.gallery-card img`
+(`max-height: 24rem`, `object-position: 50% 25%`) ne rogne l'image qu'au-dessus
+d'environ 656 px de fenêtre — sur mobile la carte montre la photo entière. Un
+réglage `object-position` n'aurait donc corrigé que le bureau, et il est partagé
+par les cinq photos de page (épée longue, épée & bocle, sources, équipement). Le
+fichier a plutôt été **recadré à la source** : `rapiere-cours-gymnase.jpg` est
+passé de 1400 × 933 à **1400 × 680** (proportion 2,059, plus large que la carte
+2,042), donc la carte ne le rogne plus jamais et le cadrage est le même partout.
+Vérifié au rendu à 320, 390 et 1280 px.
 
 La légende de l'épée longue ne nomme pas de lieu : le plan proposait « au
 gymnase du Collège Rosemont. », mais le site du club ne nomme aucun lieu de

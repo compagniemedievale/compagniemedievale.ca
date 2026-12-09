@@ -242,9 +242,10 @@ vérifie à l'œil**, jamais sur la foi d'un nom de fichier ou d'une catégorie.
 `CM-20`, 3072 × 2047) qui remplace `rapiere-liaison.jpg` en tête de `/rapière/`.
 Elle n'est pas passée par la récolte Instagram : elle vient du club, et elle est
 rangée dans la banque sous `rapiere-cours-gymnase.jpg` après la chaîne habituelle
-(1400 × 933, progressif, EXIF retirés). L'arme est vérifiée à l'œil : coquille et
-lame fine, tenue à une main. La photo n'entre pas dans la galerie de l'accueil —
-`rapiere-liaison.jpg` y reste, servi par le manifeste.
+(1400 × 680, progressif, EXIF retirés ; le cadrage est décrit dans
+[`docs/photo-placement.md`](photo-placement.md)). L'arme est vérifiée à l'œil :
+coquille et lame fine, tenue à une main. La photo n'entre pas dans la galerie de
+l'accueil — `rapiere-liaison.jpg` y reste, servi par le manifeste.
 
 ## Portraits des instructeurs — `public/photos/`
 
