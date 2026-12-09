@@ -49,11 +49,11 @@ personne ait touché au code.
 
 Fait : une carte photo en tête de page, après le titre, avant le texte.
 
-| Page        | Photo (`public/photos/`)    | Légende publiée                                    |
-| ----------- | --------------------------- | -------------------------------------------------- |
-| épée longue | entrainement-halle-bois.jpg | « Entraînement à l'épée longue, automne 2019. »    |
-| rapière     | rapiere-liaison.jpg         | « Liaison à la rapière, en salle d'entraînement. » |
-| épée bocle  | epee-bocle-drapeau.jpg      | « Épée et bocle en démonstration publique. »       |
+| Page        | Photo (`public/photos/`)    | Légende publiée                                 |
+| ----------- | --------------------------- | ----------------------------------------------- |
+| épée longue | entrainement-halle-bois.jpg | « Entraînement à l'épée longue, automne 2019. » |
+| rapière     | rapiere-cours-gymnase.jpg   | « Cours de rapière, en salle d'entraînement. »  |
+| épée bocle  | epee-bocle-drapeau.jpg      | « Épée et bocle en démonstration publique. »    |
 
 **Correction du 2026-12-04 — la photo de rapière.** Le club a demandé de
 remplacer la carte de tête de `/rapière/` par `rapiere-liaison.jpg` (deux
@@ -62,6 +62,16 @@ déjà publié et conforme à la chaîne (1367 × 1367, progressif, EXIF supprim
 donc aucune retouche n'a été nécessaire. `rapiere-affrontement.jpg`, qui
 occupait la place, reste publié sous `public/photos/` : c'est une photo du club,
 et la banque ne supprime que les fichiers rafraîchis depuis Instagram.
+
+**Correction du 2026-12-09 — la carte de rapière vient du club.** Le club a
+fourni une nouvelle photo (source `CM-20`, 3072 × 2047) pour la carte de tête de
+`/rapière/` ; elle remplace `rapiere-liaison.jpg`, qui reste publié et vit dans
+la galerie de l'accueil depuis le manifeste. Repassée par la chaîne sous
+`rapiere-cours-gymnase.jpg` (1400 × 933, progressif, EXIF retirés). L'arme est
+vérifiée à l'œil comme pour l'épée longue : coquille et lame fine, tenue à une
+main — une rapière. À noter : la photo montre un visage nettement identifiable
+au premier plan, ce que la règle 2 de [`docs/photos.md`](photos.md) évite pour
+les photos de la banque ; elle est publiée sur demande du club.
 
 La légende de l'épée longue ne nomme pas de lieu : le plan proposait « au
 gymnase du Collège Rosemont. », mais le site du club ne nomme aucun lieu de

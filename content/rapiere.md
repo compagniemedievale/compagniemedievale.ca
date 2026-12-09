@@ -2,7 +2,7 @@
 title: Rapière
 ---
 
-![Deux escrimeurs à la rapière croisant le fer dans une salle d'entraînement, un troisième les observe](/photos/rapiere-liaison.jpg "Liaison à la rapière, en salle d'entraînement.")
+![Un escrimeur en veste blanche en garde à la rapière, face à un partenaire vu de dos, dans un gymnase ; un autre pratiquant à l'arrière-plan](/photos/rapiere-cours-gymnase.jpg "Cours de rapière, en salle d'entraînement.")
 
 La rapière est une arme bien connue vue dans tout bon film de cape et d'épée. Cette arme, longue, fine mais relativement pesante, capable d'estoc et de coupe, arme de duel par excellence, se retrouva à travers toute l'Europe aux alentours du XVIIe siècle.
 

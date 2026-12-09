@@ -223,7 +223,8 @@ pages) ne sont jamais touchés.
 | Fichier                     | Date       | Publication d'origine                    | Usage prévu                             |
 | --------------------------- | ---------- | ---------------------------------------- | --------------------------------------- |
 | entrainement-halle-bois.jpg | 2019-09-15 | https://www.instagram.com/p/B2csapOA9t9/ | épée longue                             |
-| rapiere-liaison.jpg         | 2025-08-03 | https://www.instagram.com/p/DM3_o-esdno/ | rapière                                 |
+| rapiere-cours-gymnase.jpg   | —          | fourni par le club (`CM-20`)             | rapière                                 |
+| rapiere-liaison.jpg         | 2025-08-03 | https://www.instagram.com/p/DM3_o-esdno/ | galerie d'accueil                       |
 | epee-bocle-drapeau.jpg      | 2025-07-28 | https://www.instagram.com/p/DMorHViMT50/ | épée bocle                              |
 | sources-meyer-dussack.jpg   | 2024-08-22 | https://www.instagram.com/p/C-848kHTGfo/ | sources / autres armes (Meyer, dussack) |
 | equipement-collectif.jpg    | 2022-07-10 | https://www.instagram.com/p/Cf2ExB3OPcb/ | conseils d'équipement                   |
@@ -236,6 +237,14 @@ outre le même cliché que `2024-06-18-c8x-x7gs9y2-1.jpg` de la galerie. Il a é
 retiré, et `/epee-longue/` porte maintenant `entrainement-halle-bois.jpg`, une
 rangée d'élèves en garde à l'épée longue. Leçon pour la banque : **l'arme se
 vérifie à l'œil**, jamais sur la foi d'un nom de fichier ou d'une catégorie.
+
+**Ajout du 2026-12-09.** Le club a fourni une photo du cours de rapière (source
+`CM-20`, 3072 × 2047) qui remplace `rapiere-liaison.jpg` en tête de `/rapière/`.
+Elle n'est pas passée par la récolte Instagram : elle vient du club, et elle est
+rangée dans la banque sous `rapiere-cours-gymnase.jpg` après la chaîne habituelle
+(1400 × 933, progressif, EXIF retirés). L'arme est vérifiée à l'œil : coquille et
+lame fine, tenue à une main. La photo n'entre pas dans la galerie de l'accueil —
+`rapiere-liaison.jpg` y reste, servi par le manifeste.
 
 ## Portraits des instructeurs — `public/photos/`
 
