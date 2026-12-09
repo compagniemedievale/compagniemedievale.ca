@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
+import { organizationSchema } from '../lib/schema.ts';
+import { rootMetadata } from '../lib/seo.ts';
 import { ClubSealDef } from './components/club-seal.tsx';
 import './globals.css';
 
@@ -24,9 +26,7 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  title: 'Compagnie médiévale — escrime ancienne à Montréal',
-  description:
-    "Académie d'escrime ancienne établie à Montréal depuis 1995 : épée longue, rapière et épée-bocle, des cours pour tous niveaux.",
+  ...rootMetadata(),
   other: { 'build-revision': process.env.GITHUB_SHA ?? 'local' },
 };
 
@@ -34,6 +34,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr" className={`${fraunces.variable} ${inter.variable}`}>
       <body>
+        {/* Les données structurées du club (Organization schema.org), une
+            seule fois pour tout le site. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: organizationSchema() }}
+        />
         {/* Le sceau, gravé une fois par document pour tous les <use>. */}
         <ClubSealDef />
         {children}

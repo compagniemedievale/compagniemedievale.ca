@@ -1,5 +1,6 @@
 ---
 title: Liens
+description: Sources, chaînes et communautés pour aller plus loin en escrime historique — Wiktenauer, Acta Periodica Duellatorum, Schola Gladiatoria.
 sections:
   - heading: Sources
     text: |-

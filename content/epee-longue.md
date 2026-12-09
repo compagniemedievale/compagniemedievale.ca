@@ -1,5 +1,6 @@
 ---
 title: Épée longue
+description: L'épée longue selon la tradition allemande, de Liechtenauer à Meyer — cours tous niveaux à Montréal depuis 1995.
 sections:
   - heading: Sources
     text: |-

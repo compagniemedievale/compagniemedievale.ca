@@ -257,10 +257,48 @@ describe('content page', () => {
     ]);
   });
 
-  it('uses the page title as its metadata', async () => {
+  it('uses the page title and description as its metadata, with its canonical address', async () => {
+    vi.mocked(readPageContent).mockResolvedValue({
+      title: 'Rapière',
+      body: 'Verdadera Destreza.',
+      description: 'La rapière selon la Verdadera Destreza espagnole.',
+      sections: [],
+      instructors: [],
+    });
+
     await expect(
       generateMetadata({ params: Promise.resolve({ slug: 'rapiere' }) }),
-    ).resolves.toEqual({ title: 'Épée longue' });
+    ).resolves.toEqual({
+      title: { absolute: 'Rapière | La Compagnie Médiévale' },
+      description: 'La rapière selon la Verdadera Destreza espagnole.',
+      alternates: {
+        canonical: 'https://compagniemedievale.github.io/compagniemedievale.ca/rapiere/',
+      },
+      openGraph: {
+        type: 'website',
+        siteName: 'La Compagnie Médiévale',
+        locale: 'fr_CA',
+        images: [
+          {
+            url: 'https://compagniemedievale.github.io/compagniemedievale.ca/og-image.jpg',
+            width: 1200,
+            height: 630,
+            alt: "Deux escrimeurs masqués en échange d'épée longue à l'entraînement du club",
+          },
+        ],
+        url: 'https://compagniemedievale.github.io/compagniemedievale.ca/rapiere/',
+        title: 'Rapière | La Compagnie Médiévale',
+        description: 'La rapière selon la Verdadera Destreza espagnole.',
+      },
+      twitter: {
+        card: 'summary_large_image',
+        images: [
+          'https://compagniemedievale.github.io/compagniemedievale.ca/og-image.jpg',
+        ],
+        title: 'Rapière | La Compagnie Médiévale',
+        description: 'La rapière selon la Verdadera Destreza espagnole.',
+      },
+    });
     expect(readPageContent).toHaveBeenLastCalledWith('rapiere');
   });
 });

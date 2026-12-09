@@ -5,7 +5,7 @@ import { isCalendarConfigured } from '../lib/calendar.ts';
 import { readHomeContent, readPageSlugs } from '../lib/content.ts';
 import { navSlugs } from '../lib/navigation.ts';
 import { homeGallery } from '../lib/photos.ts';
-import HomePage from './page.tsx';
+import HomePage, { generateMetadata } from './page.tsx';
 
 vi.mock('../lib/content.ts', () => ({
   readHomeContent: vi.fn(),
@@ -168,5 +168,50 @@ describe('home page', () => {
     expect(html).toContain('aria-current="page"');
     // Les liens du menu portent le base path du build.
     expect(html).toContain('href="/compagniemedievale.ca/epee-longue/"');
+  });
+
+  it('carries the home canonical, the club description and the shared social image', async () => {
+    vi.mocked(readHomeContent).mockResolvedValue({
+      sections: [],
+      instructors: [],
+      title: 'La Compagnie Médiévale',
+      body: 'Bienvenue au club.',
+      description: "Académie d'escrime ancienne à Montréal depuis 1995.",
+    });
+
+    await expect(generateMetadata()).resolves.toEqual({
+      title: {
+        absolute:
+          'La Compagnie Médiévale — arts martiaux historiques européens à Montréal',
+      },
+      description: "Académie d'escrime ancienne à Montréal depuis 1995.",
+      alternates: {
+        canonical: 'https://compagniemedievale.github.io/compagniemedievale.ca/',
+      },
+      openGraph: {
+        type: 'website',
+        siteName: 'La Compagnie Médiévale',
+        locale: 'fr_CA',
+        images: [
+          {
+            url: 'https://compagniemedievale.github.io/compagniemedievale.ca/og-image.jpg',
+            width: 1200,
+            height: 630,
+            alt: "Deux escrimeurs masqués en échange d'épée longue à l'entraînement du club",
+          },
+        ],
+        url: 'https://compagniemedievale.github.io/compagniemedievale.ca/',
+        title: 'La Compagnie Médiévale — arts martiaux historiques européens à Montréal',
+        description: "Académie d'escrime ancienne à Montréal depuis 1995.",
+      },
+      twitter: {
+        card: 'summary_large_image',
+        images: [
+          'https://compagniemedievale.github.io/compagniemedievale.ca/og-image.jpg',
+        ],
+        title: 'La Compagnie Médiévale — arts martiaux historiques européens à Montréal',
+        description: "Académie d'escrime ancienne à Montréal depuis 1995.",
+      },
+    });
   });
 });

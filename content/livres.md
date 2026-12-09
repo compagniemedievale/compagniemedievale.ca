@@ -1,5 +1,6 @@
 ---
 title: Livres
+description: Éditeurs et distributeurs de livres d'escrime historique — Fallen Rook, Freelance Academy Press, HEMA Bookshelf et autres adresses.
 ---
 
 Les sources en pdf, c'est excellent. Les livres, c'est plus joli et c'est concrètement de l'équipement. Voici quelques bons éditeurs ou distributeurs.

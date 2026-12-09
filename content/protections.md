@@ -1,5 +1,6 @@
 ---
 title: Protections
+description: Masques, gants et protections pour l'escrime historique — de la norme CEN2 aux revendeurs canadiens.
 sections:
   - heading: Masques
     text: |-

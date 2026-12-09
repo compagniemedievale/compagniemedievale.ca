@@ -1,5 +1,6 @@
 ---
 title: Contact
+description: Joindre la Compagnie Médiévale — courriel, téléphone, lieux de pratique selon la saison et réseaux sociaux du club.
 sections:
   - kind: venues
     heading: Venez nous voir

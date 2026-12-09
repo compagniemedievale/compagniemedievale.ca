@@ -1,5 +1,6 @@
 ---
 title: Activités sur demande
+description: Initiations, démonstrations et cours privés d'escrime historique pour événements, écoles et groupes — tarifs et formules sur demande.
 sections:
   - heading: Tarifs
     text: |-

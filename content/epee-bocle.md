@@ -1,5 +1,6 @@
 ---
 title: Épée & Bocle
+description: L'épée et le bocle, du manuscrit I.33 à la tradition italienne de Marozzo — la plus ancienne escrime documentée, enseignée au club.
 sections:
   - heading: Sources
     text: |-

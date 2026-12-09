@@ -1,5 +1,6 @@
 ---
 title: Horaires & Tarifs
+description: Horaires et tarifs des cours — deux entraînements par semaine, session régulière de 12 semaines à 150 $, horaire d'été au parc.
 sections:
   - heading: Horaire régulier (automne / hiver / printemps)
     session: standard

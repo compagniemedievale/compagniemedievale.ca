@@ -1,5 +1,6 @@
 ---
 title: Inscriptions
+description: Tout ce qu'il faut savoir pour s'inscrire — âge minimum 14 ans, premier cours gratuit, contrat du participant et modalités de paiement.
 sections:
   - heading: Cadre général de pratique
     text: |-

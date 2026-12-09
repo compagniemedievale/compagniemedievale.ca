@@ -1,5 +1,6 @@
 ---
 title: Armes
+description: Choisir ses armes d'entraînement — simulateurs synthétiques pour débuter, puis feder et épées métalliques, avec les revendeurs qui en vendent.
 sections:
   - heading: Épées en matériaux synthétiques
     text: |-

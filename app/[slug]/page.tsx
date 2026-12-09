@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { withClubCards } from '../../lib/club-sections.ts';
 import { readPageContent, readPageSlugs, type PageContent } from '../../lib/content.ts';
 import { friezeForSlug, plateForSlug } from '../../lib/engravings.ts';
+import { pageMetadata } from '../../lib/seo.ts';
 import { PageShell } from '../components/page-shell.tsx';
 import { ContactPage } from '../components/pages/contact-page.tsx';
 import { CoursesOverviewPage } from '../components/pages/courses-overview-page.tsx';
@@ -23,9 +24,9 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const { title } = await readPageContent(slug);
+  const { title, description } = await readPageContent(slug);
 
-  return { title };
+  return pageMetadata(slug, title, description);
 }
 
 /**

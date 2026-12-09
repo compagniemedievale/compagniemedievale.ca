@@ -120,6 +120,42 @@ describe('migrated pages', () => {
     },
   );
 
+  it('reads the SEO description written in the front matter, trimmed', async () => {
+    vi.mocked(readFile).mockResolvedValue(`---
+title: Épée longue
+description: L'épée longue selon la tradition allemande.
+---
+
+La tradition **allemande**.
+`);
+
+    await expect(readPageContent('epee-longue')).resolves.toMatchObject({
+      title: 'Épée longue',
+      description: "L'épée longue selon la tradition allemande.",
+    });
+  });
+
+  it('keeps the SEO description on a single line, like a META tag', () => {
+    expect(() =>
+      parsePageContent(
+        `---
+title: Épée longue
+description: |-
+  Une description
+  sur deux lignes.
+---
+
+La tradition allemande.
+`,
+        'epee-longue',
+      ),
+    ).toThrow(/single line/);
+  });
+
+  it('keeps the description optional, for a page created in the CMS without one', () => {
+    expect(parseHomeContent(validContent)).not.toHaveProperty('description');
+  });
+
   it('names the offending file when a migrated page is invalid', () => {
     expect(() => parsePageContent('Pas de titre.', 'calendrier')).toThrow(
       /content\/calendrier.md must have a non-empty title/,

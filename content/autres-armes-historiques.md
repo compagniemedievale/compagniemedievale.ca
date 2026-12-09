@@ -1,5 +1,6 @@
 ---
 title: Autres armes historiques
+description: Hache, messer, dussack et sabre — les autres armes historiques explorées au club, avec leurs sources anciennes.
 sections:
   - heading: Sources
     text: |-

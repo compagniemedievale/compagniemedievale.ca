@@ -1,5 +1,6 @@
 ---
 title: Rapière
+description: La rapière selon la Verdadera Destreza espagnole — rapière seule, à la dague et à la cape, dans la tradition de Thibault et Ettenhard.
 ---
 
 ![Un escrimeur en veste blanche en garde à la rapière, face à un partenaire vu de dos, dans un gymnase ; un autre pratiquant à l'arrière-plan](/photos/rapiere-cours-gymnase.jpg "Cours de rapière, en salle d'entraînement.")

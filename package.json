@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build --turbopack && node tools/photo-normalize.ts && node tools/verify-export.ts",
+    "build": "next build --turbopack && node tools/og-image.ts && node tools/photo-normalize.ts && node tools/verify-export.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "yarn typecheck && oxlint . --type-aware && oxfmt . --check",
     "format": "oxfmt .",

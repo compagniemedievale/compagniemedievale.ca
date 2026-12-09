@@ -77,6 +77,13 @@ content:
             label: Titre
             type: string
             required: true
+          - name: description
+            label: Description (référencement)
+            type: text
+            description: >-
+              Une à deux phrases pour les résultats de recherche et les
+              partages, sur une seule ligne.
+            required: false
           - name: body
             label: Message
             type: rich-text
@@ -175,6 +182,13 @@ content:
             label: Titre
             type: string
             required: true
+          - name: description
+            label: Description (référencement)
+            type: text
+            description: >-
+              Une à deux phrases pour les résultats de recherche et les
+              partages, sur une seule ligne.
+            required: false
           - name: body
             label: Introduction
             type: rich-text
@@ -204,6 +218,13 @@ content:
             label: Titre
             type: string
             required: true
+          - name: description
+            label: Description (référencement)
+            type: text
+            description: >-
+              Une à deux phrases pour les résultats de recherche et les
+              partages, sur une seule ligne.
+            required: false
           - name: body
             label: Contenu
             type: rich-text
@@ -233,6 +254,13 @@ content:
             label: Titre
             type: string
             required: true
+          - name: description
+            label: Description (référencement)
+            type: text
+            description: >-
+              Une à deux phrases pour les résultats de recherche et les
+              partages, sur une seule ligne.
+            required: false
           - name: body
             label: Contenu
             type: rich-text
@@ -262,6 +290,13 @@ content:
             label: Titre
             type: string
             required: true
+          - name: description
+            label: Description (référencement)
+            type: text
+            description: >-
+              Une à deux phrases pour les résultats de recherche et les
+              partages, sur une seule ligne.
+            required: false
           - name: body
             label: Contenu
             type: rich-text
@@ -291,6 +326,13 @@ content:
             label: Titre
             type: string
             required: true
+          - name: description
+            label: Description (référencement)
+            type: text
+            description: >-
+              Une à deux phrases pour les résultats de recherche et les
+              partages, sur une seule ligne.
+            required: false
           - name: body
             label: Contenu
             type: rich-text
@@ -320,6 +362,13 @@ content:
             label: Titre
             type: string
             required: true
+          - name: description
+            label: Description (référencement)
+            type: text
+            description: >-
+              Une à deux phrases pour les résultats de recherche et les
+              partages, sur une seule ligne.
+            required: false
           - name: body
             label: Contenu
             type: rich-text
@@ -358,6 +407,13 @@ content:
             label: Titre
             type: string
             required: true
+          - name: description
+            label: Description (référencement)
+            type: text
+            description: >-
+              Une à deux phrases pour les résultats de recherche et les
+              partages, sur une seule ligne.
+            required: false
           - name: instructors
             component: page-instructor
             label: Instructeurs
@@ -387,6 +443,13 @@ content:
             label: Titre
             type: string
             required: true
+          - name: description
+            label: Description (référencement)
+            type: text
+            description: >-
+              Une à deux phrases pour les résultats de recherche et les
+              partages, sur une seule ligne.
+            required: false
           - name: body
             label: Introduction
             type: rich-text
@@ -416,6 +479,13 @@ content:
             label: Titre
             type: string
             required: true
+          - name: description
+            label: Description (référencement)
+            type: text
+            description: >-
+              Une à deux phrases pour les résultats de recherche et les
+              partages, sur une seule ligne.
+            required: false
           - name: body
             label: Contenu
             type: rich-text
@@ -448,6 +518,13 @@ content:
             label: Titre
             type: string
             required: true
+          - name: description
+            label: Description (référencement)
+            type: text
+            description: >-
+              Une à deux phrases pour les résultats de recherche et les
+              partages, sur une seule ligne.
+            required: false
           - name: body
             label: Introduction
             type: rich-text
@@ -502,6 +579,13 @@ content:
             label: Titre
             type: string
             required: true
+          - name: description
+            label: Description (référencement)
+            type: text
+            description: >-
+              Une à deux phrases pour les résultats de recherche et les
+              partages, sur une seule ligne.
+            required: false
           - name: body
             label: Contenu
             type: rich-text
@@ -537,6 +621,13 @@ content:
             label: Titre
             type: string
             required: true
+          - name: description
+            label: Description (référencement)
+            type: text
+            description: >-
+              Une à deux phrases pour les résultats de recherche et les
+              partages, sur une seule ligne.
+            required: false
           - name: body
             label: Contenu
             type: rich-text
@@ -566,6 +657,13 @@ content:
             label: Titre
             type: string
             required: true
+          - name: description
+            label: Description (référencement)
+            type: text
+            description: >-
+              Une à deux phrases pour les résultats de recherche et les
+              partages, sur une seule ligne.
+            required: false
           - name: body
             label: Contenu
             type: rich-text
@@ -595,6 +693,13 @@ content:
             label: Titre
             type: string
             required: true
+          - name: description
+            label: Description (référencement)
+            type: text
+            description: >-
+              Une à deux phrases pour les résultats de recherche et les
+              partages, sur une seule ligne.
+            required: false
           - name: body
             label: Contenu
             type: rich-text
@@ -624,6 +729,13 @@ content:
             label: Titre
             type: string
             required: true
+          - name: description
+            label: Description (référencement)
+            type: text
+            description: >-
+              Une à deux phrases pour les résultats de recherche et les
+              partages, sur une seule ligne.
+            required: false
           - name: body
             label: Contenu
             type: rich-text
@@ -653,6 +765,13 @@ content:
             label: Titre
             type: string
             required: true
+          - name: description
+            label: Description (référencement)
+            type: text
+            description: >-
+              Une à deux phrases pour les résultats de recherche et les
+              partages, sur une seule ligne.
+            required: false
           - name: body
             label: Contenu
             type: rich-text

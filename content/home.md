@@ -1,5 +1,6 @@
 ---
 title: La Compagnie Médiévale
+description: Académie d'arts martiaux historiques européens à Montréal depuis 1995 — épée longue, rapière et épée-bocle, tous niveaux, premier cours d'essai gratuit.
 home:
   # Le carton d'ouverture, à plat : ses textes se lisent au premier
   # niveau, sans groupe intermédiaire. Les deux boutons gardent chacun

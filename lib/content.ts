@@ -64,6 +64,14 @@ type PageStructures = {
 
 export type PageContent = {
   title: string;
+  /**
+   * La description SEO de la page, une à deux phrases écrites dans Pages
+   * CMS : elle sert de description dans les métadonnées et d'aperçu sous le
+   * titre dans les résultats de recherche. Facultative pour garder une page
+   * CMS sans description publiée — le champ y est offert, et la description
+   * de l'accueil la remplace.
+   */
+  description?: string;
   body: string;
 } & PageStructures;
 
@@ -387,6 +395,12 @@ export function parsePageContent(source: string, slug: string): PageContent {
 
   const record = data as Record<string, unknown>;
   const { sections, instructors } = parsePageStructures(record, slug);
+  // Une description sur une seule ligne, telle quelle : les balises META
+  // n'acceptent pas les sauts de ligne, et un saut y est le symptôme d'un
+  // collage venu du corps de la page.
+  const description = optional(record.description, (v) =>
+    asInlineText(v, slug, 'description'),
+  );
   const body = parsed.content.trim();
 
   if (!body && sections.length === 0 && instructors.length === 0) {
@@ -400,7 +414,13 @@ export function parsePageContent(source: string, slug: string): PageContent {
     invalid(slug, 'must keep the body prose-only when it declares sections.');
   }
 
-  return { title: (record.title as string).trim(), body, sections, instructors };
+  return {
+    title: (record.title as string).trim(),
+    ...(description === undefined ? {} : { description }),
+    body,
+    sections,
+    instructors,
+  };
 }
 
 export async function readPageContent(slug: string): Promise<PageContent> {

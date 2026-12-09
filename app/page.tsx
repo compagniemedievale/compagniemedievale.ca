@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Markdown from 'react-markdown';
 import {
   buildCalendarEmbedUrl,
@@ -13,12 +14,19 @@ import { layoutLinkProblems, readLayoutMetadata } from '../lib/layout-metadata.t
 import { coverageProblems, navSlugs, pageHref } from '../lib/navigation.ts';
 import { markdownComponents } from '../lib/page-photos.ts';
 import { homeGallery, photoSrc } from '../lib/photos.ts';
+import { pageMetadata } from '../lib/seo.ts';
 import { uiStrings } from '../lib/ui-strings.ts';
 import { EventsSummary } from './components/events-summary.tsx';
 import { InlineMarkdown } from './components/markdown-body.tsx';
 import { HomeShell } from './components/page-shell.tsx';
 
 export const dynamic = 'force-static';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { title, description } = await readHomeContent();
+
+  return pageMetadata('', title, description);
+}
 
 export default async function HomePage() {
   // Le menu doit couvrir exactement les pages servies : une page migrée

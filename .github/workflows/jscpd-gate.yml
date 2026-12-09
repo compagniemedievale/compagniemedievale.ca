@@ -62,10 +62,16 @@ jobs:
       # The console-full reporter prints each [NEW] clone with its file
       # positions and the duplicated fragment, so the failing job log shows
       # exactly what to deduplicate — no report artifact to open.
+      # .pages.yml is the Pages CMS configuration, not code: every entry
+      # repeats the same field blocks (title, description, i18n, operations)
+      # by design, and Pages CMS cannot share flat entry-level fields — its
+      # `components:` always nest under a field name. The file's structure
+      # is guarded by lib/pages-cms.test.ts (1-to-1 content mapping,
+      # resolved components, media libraries) instead.
       - name: jscpd — fail on clones new vs origin/main 🔍
         run: |
           yarn jscpd . \
-            --ignore "**/node_modules/**,**/*.json,**/*.md,**/content/**,**/out/**,**/.next/**,**/coverage/**" \
+            --ignore "**/node_modules/**,**/*.json,**/*.md,**/content/**,**/out/**,**/.next/**,**/coverage/**,**/.pages.yml" \
             --min-tokens 70 \
             --baseline-from-ref origin/main \
             --fail-on-new-clones 0 \

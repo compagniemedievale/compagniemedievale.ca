@@ -1,5 +1,6 @@
 ---
 title: Cours & Sources
+description: Les disciplines enseignées au club — épée longue allemande, rapière espagnole, épée-bocle — et les sources anciennes qui les portent.
 sections:
   - heading: Épée longue
     href: ../epee-longue/

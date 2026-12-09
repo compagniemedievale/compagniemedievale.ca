@@ -1,5 +1,6 @@
 ---
 title: Équipe
+description: L'équipe d'instructeurs de la Compagnie Médiévale — des historiens et escrimeurs de l'épée longue au messer.
 instructors:
   - name: Philippe Mandeville Gauthier
     portrait: /photos/portrait-philippe-mandeville-gauthier.jpg

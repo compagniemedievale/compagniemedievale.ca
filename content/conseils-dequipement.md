@@ -1,5 +1,6 @@
 ---
 title: Équipement
+description: Par quoi commencer — vêtements de sport et gants suffisent pour un premier cours ; le club prête simulateurs et lunettes.
 sections:
   - heading: Conseils par catégorie
     text: |-
