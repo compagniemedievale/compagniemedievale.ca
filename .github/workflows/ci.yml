@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - uses: SBoudrias/fast-setup-node@95d68654de46bf028db39ab4106675eb11017e98 # v1, same as cocktails
+      - uses: SBoudrias/fast-setup-node@4d209a1da790e72079015f71c547eff79331b630 # v1, same as cocktails
       - name: Lint, TypeScript and formatting
         run: yarn lint
       - name: Unused code and dependencies
