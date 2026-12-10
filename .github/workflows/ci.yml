@@ -68,7 +68,7 @@ jobs:
       # old workflow-based deploy served. The deploy commit carries exactly
       # the export the gates checked.
       - name: Download the verified export
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: github-pages
           path: artifact
