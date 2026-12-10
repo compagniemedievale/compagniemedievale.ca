@@ -1,0 +1,6 @@
+:HL["/compagniemedievale.ca/pr-preview/pr-10/_next/static/chunks/3ssxkzb7tlk0q.css","style"]
+:HL["/compagniemedievale.ca/pr-preview/pr-10/_next/static/media/fraunces_latin-s.p.0ggqn9ig56u4s.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/compagniemedievale.ca/pr-preview/pr-10/_next/static/media/inter_latin-s.p.2bn3s6zvc0dyp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/compagniemedievale.ca/pr-preview/pr-10/engravings/meyer-155.webp","image"]
+1:[["children",{"s":"__PAGE__","h":128}]]
+0:{"b":"C251MuIRsEG9AkawSJeNB","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

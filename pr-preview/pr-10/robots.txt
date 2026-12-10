@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://compagniemedievale.github.io/compagniemedievale.ca/pr-preview/pr-10/sitemap.xml
