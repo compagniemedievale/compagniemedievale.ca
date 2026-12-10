@@ -1,0 +1,4 @@
+:HL["/compagniemedievale.ca/pr-preview/pr-7/_next/static/chunks/3ssxkzb7tlk0q.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
+0:{"b":"l_ia_V8MJq5XOv36CoMQw","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
