@@ -12,6 +12,14 @@ const ogImage = {
   alt: "Deux escrimeurs masqués en échange d'épée longue à l'entraînement du club",
 };
 
+// La carte propre à l'accueil (lib/seo.ts) : la rangée d'élèves.
+const homeOgImage = {
+  url: `${homeUrl}og-home.jpg`,
+  width: 1200,
+  height: 630,
+  alt: "Rangée d'élèves à l'entraînement d'épée longue, dans un gymnase du club",
+};
+
 // Les champs sociaux partagés par toutes les pages (lib/seo.ts) : chaque page
 // complète ces bases, elle ne les remplace pas.
 const sharedOpenGraph = {
@@ -79,6 +87,13 @@ describe('page metadata', () => {
     expect(pageMetadata('', clubName, 'AMHE à Montréal.').title).toEqual({
       absolute: homeTitle,
     });
+  });
+
+  it('gives the home page its own card, the training row photo', () => {
+    const { openGraph, twitter } = pageMetadata('', clubName, 'AMHE à Montréal.');
+
+    expect(openGraph?.images).toEqual([homeOgImage]);
+    expect(twitter?.images).toEqual([`${homeUrl}og-home.jpg`]);
   });
 
   it('leaves the description unset when the page has none, inheriting the site one', () => {

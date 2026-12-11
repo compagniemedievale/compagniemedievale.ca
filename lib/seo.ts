@@ -14,9 +14,17 @@ import { siteUrl } from './site-origin.ts';
 const clubName = 'La Compagnie Médiévale';
 const homeTitle = `${clubName} — arts martiaux historiques européens à Montréal`;
 
-// L'image sociale, servie à la racine de l'export : un échange d'épée longue
-// au gymnase, recadré en 1200×630 (généré depuis public/photos/ par
-// tools/og-image.ts — voir ce fichier pour la recette du recadrage).
+// Les cartes sociales, servies à la racine de l'export en 1200×630
+// (générées depuis public/photos/ par tools/og-image.ts — voir ce fichier
+// pour la recette du recadrage). L'accueil a la rangée d'élèves à
+// l'entraînement ; les autres pages partagent l'échange d'épée longue.
+const homeOgImage = {
+  url: `${siteUrl('')}og-home.jpg`,
+  width: 1200,
+  height: 630,
+  alt: "Rangée d'élèves à l'entraînement d'épée longue, dans un gymnase du club",
+};
+
 const ogImage = {
   url: `${siteUrl('')}og-image.jpg`,
   width: 1200,
@@ -72,12 +80,21 @@ export function pageMetadata(
 ): Metadata {
   const fullTitle = slug === '' ? homeTitle : `${title} | ${clubName}`;
   const described = description === undefined ? {} : { description };
+  // L'accueil partage sa propre carte (la rangée d'élèves), les autres pages
+  // partagent celle du site.
+  const image = slug === '' ? homeOgImage : ogImage;
 
   return {
     title: { absolute: fullTitle },
     ...described,
     alternates: { canonical: siteUrl(slug) },
-    openGraph: { ...sharedOpenGraph, url: siteUrl(slug), title: fullTitle, ...described },
-    twitter: { ...sharedTwitter, title: fullTitle, ...described },
+    openGraph: {
+      ...sharedOpenGraph,
+      images: [image],
+      url: siteUrl(slug),
+      title: fullTitle,
+      ...described,
+    },
+    twitter: { ...sharedTwitter, images: [image.url], title: fullTitle, ...described },
   };
 }

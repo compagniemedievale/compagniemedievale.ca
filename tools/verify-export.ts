@@ -68,7 +68,7 @@ assert.ok(
   'The exported home page must carry its canonical address.',
 );
 assert.ok(
-  html.includes(`property="og:image" content="${homeAddress}og-image.jpg"`),
+  html.includes(`property="og:image" content="${homeAddress}og-home.jpg"`),
   'The exported home page must point its social image at an absolute address.',
 );
 assert.ok(
@@ -84,6 +84,7 @@ assert.ok(
   'The organization schema must point at the exported logo.',
 );
 await access('out/og-image.jpg');
+await access('out/og-home.jpg');
 await access('out/icon-512.png');
 
 // The exploration files reach the export at the base path: robots.txt

@@ -194,10 +194,10 @@ describe('home page', () => {
         locale: 'fr_CA',
         images: [
           {
-            url: 'https://compagniemedievale.github.io/compagniemedievale.ca/og-image.jpg',
+            url: 'https://compagniemedievale.github.io/compagniemedievale.ca/og-home.jpg',
             width: 1200,
             height: 630,
-            alt: "Deux escrimeurs masqués en échange d'épée longue à l'entraînement du club",
+            alt: "Rangée d'élèves à l'entraînement d'épée longue, dans un gymnase du club",
           },
         ],
         url: 'https://compagniemedievale.github.io/compagniemedievale.ca/',
@@ -207,7 +207,7 @@ describe('home page', () => {
       twitter: {
         card: 'summary_large_image',
         images: [
-          'https://compagniemedievale.github.io/compagniemedievale.ca/og-image.jpg',
+          'https://compagniemedievale.github.io/compagniemedievale.ca/og-home.jpg',
         ],
         title: 'La Compagnie Médiévale — arts martiaux historiques européens à Montréal',
         description: "Académie d'escrime ancienne à Montréal depuis 1995.",
