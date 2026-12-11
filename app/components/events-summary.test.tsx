@@ -77,12 +77,14 @@ describe('EventsSummary', () => {
 
     const html = render();
 
-    // L'apostrophe rendue par React : &#x27; — le texte dit bien qu'aucune
-    // activité n'est programmée, sans paraître cassée.
+    // L'apostrophe rendue par React : &#x27; — le repli de l'utilisateur :
+    // rien au calendrier, mais peut-être une mise à jour sur Facebook, et
+    // l'invitation à écrire au club.
     expect(html).toContain('Rien n&#x27;est au calendrier');
-    expect(html).toContain('entre deux sessions');
+    expect(html).toContain('peut-être une mise à jour');
     expect(html).toContain('https://www.facebook.com/compagniemedievale.mtl');
     expect(html).toContain('page Facebook du club');
+    expect(html).toContain('N&#x27;hésitez pas non plus à nous écrire');
     expect(html).toContain('mailto:lacompagniemedievale.mtl@gmail.com');
     // Le repli n'est pas une carte vide : le titre reste, la liste parle.
     expect(html).toContain('Prochaines activités');

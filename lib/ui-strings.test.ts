@@ -21,8 +21,12 @@ describe('uiStrings', () => {
 
   it('weaves the fallback links through their placeholders', () => {
     // Les marqueurs entre crochets sont remplacés par lib/ui-links.ts : ils
-    // doivent y être écrits pareils, au mot près.
-    expect(uiStrings.upcomingQuietHint).toContain('[page Facebook du club]');
-    expect(uiStrings.upcomingQuietHint).toContain('[courriel]');
+    // doivent y être écrits pareils, au mot près. La page Facebook ouvre
+    // le repli, le courriel le ferme — les deux paragraphes portent un
+    // lien chacun.
+    expect(uiStrings.upcomingQuiet).toContain('[page Facebook du club]');
+    expect(uiStrings.upcomingQuietHint).toBe(
+      "N'hésitez pas non plus à nous écrire à [courriel].",
+    );
   });
 });

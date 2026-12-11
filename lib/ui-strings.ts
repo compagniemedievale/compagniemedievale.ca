@@ -34,14 +34,14 @@ export const uiStrings = {
   homeDisciplines: 'Disciplines principales',
 
   // ── Prochaines activités ────────────────────────────────────────────────
-  /** Le repli, premier paragraphe : rien de programmé pour l'instant. */
+  /** Le repli, premier paragraphe : rien de programmé, mais la page
+   * Facebook du club peut avoir du neuf. */
   upcomingQuiet:
-    "Rien n'est au calendrier pour les prochains jours — entre deux sessions, le club programme ses prochaines activités un peu plus tard.",
-  /** Le repli, indice : où suivre le club entre les sessions. Le site tisse
-   * les liens du texte sur la page Facebook et le courriel officiels du
-   * club (lib/socials.ts), sans que le texte porte les adresses. */
-  upcomingQuietHint:
-    "Les dernières nouvelles passent d'abord par la [page Facebook du club]; pour une question, écrivez-nous à [courriel].",
+    "Rien n'est au calendrier pour les prochains jours — mais on a peut-être une mise à jour sur la [page Facebook du club].",
+  /** Le repli, indice : l'invitation à écrire au club. Le site tisse les
+   * liens du texte sur la page Facebook et le courriel officiels du club
+   * (lib/socials.ts), sans que le texte porte les adresses. */
+  upcomingQuietHint: "N'hésitez pas non plus à nous écrire à [courriel].",
 
   // ── Calendrier public ────────────────────────────────────────────────────
   /** Titre de la section du calendrier public de l'accueil. */

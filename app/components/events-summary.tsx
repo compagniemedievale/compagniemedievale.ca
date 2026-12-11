@@ -64,7 +64,9 @@ function EventRow({
 function FallbackRow() {
   return (
     <li className="upcoming-quiet">
-      <p>{uiStrings.upcomingQuiet}</p>
+      <p>
+        <InlineMarkdown>{fallbackLinks(uiStrings.upcomingQuiet)}</InlineMarkdown>
+      </p>
       <p className="upcoming-quiet-hint">
         <InlineMarkdown>{fallbackLinks(uiStrings.upcomingQuietHint)}</InlineMarkdown>
       </p>
