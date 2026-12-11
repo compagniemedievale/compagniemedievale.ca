@@ -4,4 +4,4 @@
 :HL["/compagniemedievale.ca/engravings/thibault-bolswert.webp","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"rapiere","s":["components","fonts"]},"h":64,"c":"$Q2"}]]
-0:{"b":"0T6Oq1YFWJCuBVM-FNTl7","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"yhEcVGoLOHzWGSsLna61h","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
