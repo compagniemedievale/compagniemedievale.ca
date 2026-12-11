@@ -9,7 +9,7 @@ sections:
       - Il est de la responsabilité du participant de tenir au courant la Compagnie Médiévale de tout changement aux informations personnelles.
   - heading: Inscription et paiement
     text: |-
-      À l'inscription, vous remplissez une fiche d'informations personnelles. Le contrat du participant en fait partie : il couvre les risques et responsabilités. Il n'y a qu'un seul contrat à remplir, offert en français ou en anglais. Remplissez-le, puis envoyez-le par courriel à [lacompagniemedievale.mtl@gmail.com](mailto:lacompagniemedievale.mtl@gmail.com).
+      À l'inscription, vous remplissez le contrat du participant : il couvre les risques et responsabilités. Téléchargez-le ci-dessous (français ou anglais), puis envoyez-le par courriel à [lacompagniemedievale.mtl@gmail.com](mailto:lacompagniemedievale.mtl@gmail.com).
 
       - [Contrat du participant (PDF, français)](../documents/contrat-du-participant-fr.pdf)
       - [Contrat du participant (PDF, anglais)](../documents/contrat-du-participant-en.pdf)

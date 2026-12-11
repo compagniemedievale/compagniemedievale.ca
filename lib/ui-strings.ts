@@ -68,7 +68,7 @@ export const uiStrings = {
   coursesCtaTitle: 'Prêt à essayer un cours ?',
   /** Le texte du bandeau d'inscription. */
   coursesCtaText:
-    "Le premier cours est gratuit et sans engagement. Consultez les modalités et remplissez la fiche d'inscription.",
+    'Le premier cours est gratuit et sans engagement. Consultez les modalités et remplissez le contrat du participant.',
   /** aria-label du bandeau des activités sur demande. */
   coursesOndemand: 'Activités sur demande',
   /** L'annonce des activités sur demande, avec le lien intégré. */
