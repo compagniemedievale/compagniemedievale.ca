@@ -9,12 +9,12 @@ sections:
       - Il est de la responsabilité du participant de tenir au courant la Compagnie Médiévale de tout changement aux informations personnelles.
   - heading: Inscription et paiement
     text: |-
-      Une fiche d'informations personnelles est remplie lors de l'inscription. Le contrat du participant, ci-dessous, couvre les risques et responsabilités et fait partie de cette fiche : une fois rempli, retournez-le par courriel à [lacompagniemedievale.mtl@gmail.com](mailto:lacompagniemedievale.mtl@gmail.com).
+      À l'inscription, vous remplissez une fiche d'informations personnelles. Le contrat du participant en fait partie : il couvre les risques et responsabilités. Téléchargez-le ci-dessous, remplissez-le, puis envoyez-le par courriel à [lacompagniemedievale.mtl@gmail.com](mailto:lacompagniemedievale.mtl@gmail.com).
 
       - [Contrat du participant (FR)](../documents/contrat-du-participant-fr.pdf)
       - [Contrat du participant (EN)](../documents/contrat-du-participant-en.pdf)
 
-      Les frais de participation se paient au début de chaque session (chèque, comptant, Paypal ou virement Interac à la même adresse) et sont non-remboursables / non-échangeables.
+      Les frais se paient au début de chaque session : chèque, comptant, Paypal ou virement Interac à la même adresse. Ils ne sont ni remboursables ni échangeables.
 ---
 
 Les arts martiaux historiques européens ont une longue tradition d'inclusivité, et dans ce cadre, la Compagnie Médiévale met un point d'honneur à fournir à ses élèves un environnement de pratique sain, serein et sécuritaire favorisant l'apprentissage et le développement de chacun dans la pratique de l'escrime historique. Il est donc attendu que tous les participants, élèves, instructeurs et invités, respectent le code de conduite et les politiques de l'école.
