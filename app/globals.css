@@ -52,9 +52,11 @@ html {
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    animation-delay: 0ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -1791,5 +1793,122 @@ video {
   .page-shell::after {
     right: 0;
     background-image: var(--pilaster-right);
+  }
+}
+
+/* ---------- Mouvement subtil (Atelier Moderne, 100 % CSS) ---------- */
+/* Quatre touches retenues : planches d'ouverture qui se posent, arrivée douce
+ * des cartons et cartes au chargement, léger relief des photos et des boutons
+ * au survol. Uniquement transform/opacity (zéro décalage de mise en page), et
+ * entièrement désactivé sous prefers-reduced-motion: reduce. */
+
+@keyframes plate-settle {
+  from {
+    transform: scale(1.06);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Planches d'ouverture (accueil + pages d'armes) : lent recul à l'échelle 1. */
+  .home-hero-plate,
+  .page-header-plate img {
+    animation: plate-settle 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform-origin: center 35%;
+  }
+
+  /* 2. Cartons opaques d'ouverture et cartes structurées : arrivée posée. */
+  .home-hero-card,
+  .page-header-plate h1 {
+    animation: rise-in 480ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+  }
+
+  .page-split > *,
+  .sections-grid > .section-card {
+    animation: rise-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .page-split > :nth-child(2),
+  .sections-grid > .section-card:nth-child(2) {
+    animation-delay: 50ms;
+  }
+
+  .sections-grid > .section-card:nth-child(3) {
+    animation-delay: 100ms;
+  }
+
+  .sections-grid > .section-card:nth-child(n + 4) {
+    animation-delay: 150ms;
+  }
+
+  /* 3. Flèches directionnelles et relief tactile des boutons / icônes. */
+  .cta-primary,
+  .cta-ghost,
+  .section-card-more a,
+  .site-footer .social-icons a {
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease,
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .section-card-more a span[aria-hidden='true'],
+  .courses-ondemand a span[aria-hidden='true'] {
+    display: inline-block;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .section-card-more a:hover span[aria-hidden='true'],
+  .section-card-more a:focus-visible span[aria-hidden='true'],
+  .courses-ondemand a:hover span[aria-hidden='true'],
+  .courses-ondemand a:focus-visible span[aria-hidden='true'] {
+    transform: translateX(3px);
+  }
+}
+
+/* 4. Cartes photo de la galerie et boutons au survol (pointeur uniquement :
+ * évite les états figés après un défilement tactile sur mobile). */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .cta-primary:hover,
+  .cta-ghost:hover,
+  .section-card-more a:hover,
+  .site-footer .social-icons a:hover {
+    transform: translateY(-1px);
+  }
+
+  .cta-primary:active,
+  .cta-ghost:active,
+  .section-card-more a:active,
+  .site-footer .social-icons a:active {
+    transform: translateY(0);
+  }
+
+  .gallery-grid .gallery-card {
+    transition:
+      transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 240ms ease,
+      box-shadow 240ms ease;
+  }
+
+  .gallery-grid .gallery-card:hover {
+    transform: translateY(-2px);
+    border-color: #d4d0c7;
+    box-shadow: 0 8px 20px rgba(20, 20, 19, 0.08);
   }
 }
