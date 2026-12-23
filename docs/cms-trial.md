@@ -4,6 +4,14 @@ The club's editors change the site through Pages CMS at <https://app.pagescms.or
 no GitHub account, no local tooling. This file records what the editing flow is and
 what was verified; the configuration itself lives in [`.pages.yml`](../.pages.yml).
 
+The editors' tutorial is the repository wiki, in French, one page per task:
+<https://github.com/compagniemedievale/compagniemedievale.ca/wiki>. It names the
+French labels this configuration sets (a page name, a field label, a group) and
+shows the service's own English buttons. **Rename a label or a group here and the
+wiki page that names it has to follow** — a search of the old word in the wiki
+finds the pages to update. Screenshots are dated on each page; recheck them once a
+year or when Pages CMS changes its layout.
+
 ## The flow
 
 1. An editor opens Pages CMS, picks **Contenu (français)** or **Pages**, edits,
