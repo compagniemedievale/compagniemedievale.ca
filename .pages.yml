@@ -849,9 +849,8 @@ components:
             - { value: standard, label: 'Session régulière (automne–printemps)' }
             - { value: ete, label: 'Été' }
         description: >-
-          La session de Horaire des sessions dont cette carte tire ses
-          horaires, ses lieux et ses tarifs. Le choix est enregistré par la clé
-          de la session (standard ou ete).
+          La session dont cette carte montre les horaires, les lieux et les
+          tarifs — choisis-la dans la liste des sessions.
       - name: text
         label: Précisions
         type: rich-text
@@ -904,9 +903,8 @@ components:
             - { value: standard, label: 'Session régulière (automne–printemps)' }
             - { value: ete, label: 'Été' }
         description: >-
-          L'identifiant de la session, auquel les cartes d'Horaires & tarifs se
-          rattachent. Le site ne connaît que ces deux clés : une autre valeur
-          fait échouer le build.
+          La session que décrivent ces dates, ces créneaux et ces tarifs — les
+          cartes de la page Horaires & tarifs la reprennent par ce même choix.
       - name: startsOn
         label: Premier jour
         type: date
@@ -966,9 +964,8 @@ components:
             - { value: centre-st-lambert, label: 'Centre de loisirs de St-Lambert' }
             - { value: parc-pere-marquette, label: 'Parc du Père Marquette' }
         description: >-
-          Le lieu de ce créneau, choisi dans les Lieux de pratique de Horaire
-          des sessions. Corriger le nom ou l'adresse d'un lieu ne change rien
-          ici : le lien passe par sa clé.
+          Le lieu de ce créneau — choisis-le dans la liste des lieux de
+          pratique.
 
   # Un tarif de la session : sa ligne de texte et son montant. Un seul tarif
   # par session porte la durée abrégée — celle du « tarif en bref » du hero
@@ -1016,10 +1013,8 @@ components:
             - { value: centre-st-lambert, label: 'Centre de loisirs de St-Lambert' }
             - { value: parc-pere-marquette, label: 'Parc du Père Marquette' }
         description: >-
-          L'identifiant de ce lieu, auquel les créneaux des sessions et le
-          calendrier public se rattachent. C'est la clé qui est enregistrée ;
-          une clé que le site ne connaît pas fait échouer le build. Le nom
-          public du lieu se règle dans les champs ci-dessous.
+          À quel lieu de la liste ces renseignements s'appliquent. Le nom et
+          l'adresse publics s'écrivent dans les champs ci-dessous.
       - name: name
         label: Nom complet
         type: string
