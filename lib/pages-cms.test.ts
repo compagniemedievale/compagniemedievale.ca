@@ -112,10 +112,9 @@ describe('.pages.yml configuration', () => {
     // the stored path untouched, so the editor asks app.pagescms.org for the
     // image and the body shows a 404 (see src/features/editor/rich-text-media
     // and resolveFieldMedia in the Pages CMS source). Only the fields rendered
-    // as an inline phrase — a fee line, a footer tagline, the sentence above
+    // as an inline phrase — a footer tagline, the sentence above
     // the calendar — carry no image and may stay opted out.
     const inlinePhrases = [
-      'components.layout-home.fields.fee',
       'components.layout-home-sections.fields.calendarIntro',
       'components.layout-home-sections.fields.galleryIntro',
       'components.layout-footer.fields.tagline',

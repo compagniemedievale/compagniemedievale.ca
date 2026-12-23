@@ -6,6 +6,7 @@
 import {
   currentSession,
   dayShort,
+  heroFee,
   readClubMetadata,
   timeShort,
   todayIso,
@@ -41,4 +42,17 @@ export function practiceSummaries(now: number = Date.now()): PracticeSummary[] {
       time: timeShort(slot.startTime),
       venue: venueByKey(club.venues, slot.venue),
     }));
+}
+
+/** Le tarif en bref de la session courante, pour le hero de l'accueil : le
+ * montant de la session complète et sa durée abrégée. Il suit la session
+ * comme les horaires — l'été, il affiche la durée de l'été. */
+export function heroFeeSummary(now: number = Date.now()): {
+  amount: string;
+  short: string;
+} {
+  const club = readClubMetadata();
+  const session = currentSession(club.sessions, todayIso(now));
+
+  return heroFee(session);
 }

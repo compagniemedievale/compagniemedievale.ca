@@ -73,7 +73,19 @@ type PracticeSlot = {
   venue: string;
 };
 
-/** Une session du club : sa plage de dates et les créneaux qui la composent. */
+/** Un tarif d'une session : sa ligne (« Session complète de 12 semaines »),
+ * son montant, et pour celui que reprend le hero de l'accueil, la durée
+ * abrégée qui suit le montant (« 12 sem. »). */
+export type SessionPrice = {
+  /** Le libellé de la ligne, sans le montant. */
+  label: string;
+  /** Le montant en dollars, un nombre. */
+  amount: number;
+  /** La durée abrégée du tarif de la session complète, pour le hero. */
+  short?: string;
+};
+
+/** Une session du club : sa plage de dates, ses créneaux, ses tarifs. */
 export type ClubSession = {
   /** Clé stable, ex. « standard » ou « ete ». */
   key: string;
@@ -85,6 +97,8 @@ export type ClubSession = {
   note?: string;
   /** Les créneaux de pratique, dans l'ordre d'affichage. */
   slots: PracticeSlot[];
+  /** Les tarifs de la session, dans l'ordre d'affichage. */
+  prices: SessionPrice[];
 };
 
 /** Le fichier de données du club, lu et validé une fois au build. */
@@ -233,6 +247,47 @@ function parseSlot(value: unknown, venueKeys: readonly string[]): PracticeSlot {
   };
 }
 
+/** Un montant de dollars : un nombre positif, jamais un texte libre. */
+function asAmount(value: unknown, where: string): number {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) {
+    invalid(`needs ${where} to be an amount in dollars, a positive number.`);
+  }
+
+  return value;
+}
+
+function parsePrice(value: unknown, sessionKey: string, index: number): SessionPrice {
+  const where = `session ${sessionKey}.prices[${index}]`;
+  const price = asRecord(value, where);
+
+  return {
+    label: asText(price.label, `${where}.label`),
+    amount: asAmount(price.amount, `${where}.amount`),
+    ...('short' in price ? { short: asText(price.short, `${where}.short`) } : {}),
+  };
+}
+
+/** Les tarifs d'une session : au moins un, et un seul porte la durée abrégée
+ * que le hero de l'accueil affiche à côté du montant. */
+function parsePrices(value: unknown, sessionKey: string): SessionPrice[] {
+  const prices = asList(value, `session ${sessionKey}.prices`);
+
+  if (prices.length === 0) {
+    invalid(`needs at least one price in session ${sessionKey}.`);
+  }
+
+  const parsed = prices.map((price, index) => parsePrice(price, sessionKey, index));
+  const shortCount = parsed.filter((price) => price.short !== undefined).length;
+
+  if (shortCount !== 1) {
+    invalid(
+      `needs exactly one price with a short label in session ${sessionKey} (the home hero shows it).`,
+    );
+  }
+
+  return parsed;
+}
+
 function parseSession(
   value: unknown,
   venueKeys: readonly string[],
@@ -267,6 +322,7 @@ function parseSession(
     endsOn,
     ...('note' in session ? { note: asText(session.note, `session ${key}.note`) } : {}),
     slots: slots.map((slot) => parseSlot(slot, venueKeys)),
+    prices: parsePrices(session.prices, key),
   };
 }
 
@@ -319,6 +375,30 @@ export function parseClubMetadata(source: string): ClubMetadata {
   }
 
   return { sessions, venues };
+}
+
+/** Le montant en dollars, écrit comme le site l'affiche : « 150 $ ». */
+function amountLabel(amount: number): string {
+  return `${amount} $`;
+}
+
+/** La ligne d'un tarif, telle qu'elle s'affiche sur la page Horaires :
+ * « Session complète de 12 semaines : 150 $ ». */
+export function priceLine(price: SessionPrice): string {
+  return `${price.label} : ${amountLabel(price.amount)}`;
+}
+
+/** Le tarif en bref de la session pour le hero de l'accueil : le montant de
+ * la session complète et sa durée abrégée — « 150 $ » et « 12 sem. ». Un
+ * seul tarif porte le `short` (la validation du fichier l'exige). */
+export function heroFee(session: ClubSession): { amount: string; short: string } {
+  const price = session.prices.find((candidate) => candidate.short !== undefined);
+
+  if (price?.short === undefined) {
+    invalid(`needs session ${session.key} to give one price a short label.`);
+  }
+
+  return { amount: amountLabel(price.amount), short: price.short };
 }
 
 const fileCache: { source?: string; value?: ClubMetadata } = {};

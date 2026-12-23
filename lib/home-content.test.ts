@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { feeSegments, parseHomeTexts, readHomeTexts } from './home-content.ts';
+import { parseHomeTexts, readHomeTexts } from './home-content.ts';
 
 // Les gabarits sont construits en front matter : chaque cas invalide change
 // un champ, le corps Markdown reste celui de l'accueil.
@@ -19,7 +19,6 @@ Le corps de la page d'accueil.
 function heroBlock(): string {
   return `  kicker: Académie d’escrime ancienne · Montréal
   lead: Arts martiaux historiques européens.
-  fee: '**150 $** / 12 sem.'
   essai:
     action: essai-cours
     label: Essayer un cours
@@ -50,7 +49,6 @@ describe('parseHomeTexts', () => {
     expect(home.hero).toEqual({
       kicker: 'Académie d’escrime ancienne · Montréal',
       lead: 'Arts martiaux historiques européens.',
-      fee: '**150 $** / 12 sem.',
       primary: { slug: 'politiques', label: 'Essayer un cours' },
       secondary: { slug: 'calendrier', label: 'Horaires & tarifs' },
     });
@@ -110,21 +108,7 @@ ${heroBlock()}
     const home = readHomeTexts();
 
     expect(home.hero.kicker).toBe("Académie d'escrime ancienne · Montréal");
-    expect(home.hero.fee).toBe('**150 $** / 12 sem.');
     expect(home.sections.galleryTitle).toBe('La vie du club');
     expect(readHomeTexts()).toBe(home);
-  });
-});
-
-describe('feeSegments', () => {
-  it('cuts the brief fee on its bold spans', () => {
-    expect(feeSegments('**150 $** / 12 sem.')).toEqual([
-      { text: '150 $', bold: true },
-      { text: ' / 12 sem.', bold: false },
-    ]);
-  });
-
-  it('keeps a plain fee as one unbolded segment', () => {
-    expect(feeSegments('Gratuit')).toEqual([{ text: 'Gratuit', bold: false }]);
   });
 });

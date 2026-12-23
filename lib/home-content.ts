@@ -18,15 +18,13 @@ type HomeAction = {
 };
 
 /** Le carton d'ouverture de l'accueil, à plat dans le bloc `home` :
- * surtitre, phrase d'accroche, tarif en bref (Markdown — le montant peut y
- * passer en gras) — et ses deux actions, chacune vers une page du site.
- * Les champs se lisent au premier niveau, sans groupe intermédiaire. */
+ * surtitre, phrase d'accroche — et ses deux actions, chacune vers une page
+ * du site. Les champs se lisent au premier niveau, sans groupe
+ * intermédiaire. Le tarif en bref ne s'écrit pas ici : il se dérive de la
+ * session courante de content/club.yml. */
 type HomeHero = {
   kicker: string;
   lead: string;
-  /** Le tarif en bref, la dernière ligne de la liste : « **150 $** / 12
-   * sem. » — le gras fait partie du texte. */
-  fee: string;
   primary: HomeAction;
   secondary: HomeAction;
 };
@@ -120,7 +118,6 @@ export function parseHomeTexts(source: string): HomeTexts {
     hero: {
       kicker: asText(home.kicker, 'home.kicker'),
       lead: asText(home.lead, 'home.lead'),
-      fee: asText(home.fee, 'home.fee'),
       primary: parseHeroAction(home.essai, 'essai-cours'),
       secondary: parseHeroAction(home.tarifs, 'horaires-tarifs'),
     },
@@ -138,24 +135,6 @@ export function parseHomeTexts(source: string): HomeTexts {
 }
 
 const fileCache: { source?: string; value?: HomeTexts } = {};
-
-/** Un morceau du tarif en bref : en gras (« **150 $** ») ou en texte. */
-export type FeeSegment = {
-  text: string;
-  bold: boolean;
-};
-
-/**
- * Le tarif en bref, coupé sur ses gras : « **150 $** / 12 sem. » devient
- * « 150 $ » en gras, puis « / 12 sem. » en texte. Le gras fait partie du
- * texte éditable ; le rendu recompose la même ligne qu'avant la fusion.
- */
-export function feeSegments(fee: string): FeeSegment[] {
-  return fee
-    .split(/\*\*/u)
-    .map((text, index) => ({ text, bold: index % 2 === 1 }))
-    .filter((segment) => segment.text.length > 0);
-}
 
 /** Les textes de l'accueil, lus au build et validés une fois. */
 export function readHomeTexts(): HomeTexts {

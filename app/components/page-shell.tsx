@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { practiceSummaries } from '../../lib/club-schedule.ts';
+import { heroFeeSummary, practiceSummaries } from '../../lib/club-schedule.ts';
 import { engravingSrc, plateAlt } from '../../lib/engravings.ts';
-import { feeSegments, readHomeTexts } from '../../lib/home-content.ts';
+import { readHomeTexts } from '../../lib/home-content.ts';
 import { pageHref } from '../../lib/navigation.ts';
 import { venueMapsTitle } from '../../lib/ui-links.ts';
 import { uiStrings } from '../../lib/ui-strings.ts';
@@ -48,10 +48,12 @@ export function PageShell({
 
 // Le carton opaque du hero : le seul endroit où le texte s'y pose — la
 // planche de Meyer reste un fond, jamais une surface de lecture. Ses textes
-// viennent de content/layout.yml (home.hero), les horaires de club.yml.
+// viennent de content/home.md (home), ses horaires et son tarif en bref de
+// la session courante de content/club.yml.
 /** Le bandeau d'ouverture de l'accueil : planche Meyer, carton opaque, actions. */
 function HomeHero() {
   const { hero } = readHomeTexts();
+  const fee = heroFeeSummary();
 
   return (
     <section className="home-hero" aria-label={uiStrings.homeHero}>
@@ -90,13 +92,8 @@ function HomeHero() {
               </li>
             ))}
             <li>
-              {feeSegments(hero.fee).map((segment) =>
-                segment.bold ? (
-                  <b key={segment.text}>{segment.text}</b>
-                ) : (
-                  <span key={segment.text}>{segment.text}</span>
-                ),
-              )}
+              <b>{fee.amount}</b>
+              <span>{` / ${fee.short}`}</span>
             </li>
           </ul>
         </div>

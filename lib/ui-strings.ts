@@ -86,6 +86,8 @@ export const uiStrings = {
   /** La ligne d'audience d'une carte de session, ex. « Tous niveaux : » —
    * un fait du club rendu dans les cartes composées depuis club.yml. */
   sessionAudience: 'Tous niveaux :',
+  /** L'intertitre de la liste des tarifs, dans une carte de session. */
+  sessionPricesHeading: 'Tarifs',
   /** L'intertitre de la liste des lieux, dans une carte de session. */
   sessionVenueHeading: 'Lieu',
 

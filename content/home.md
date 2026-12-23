@@ -9,7 +9,6 @@ home:
   lead: >-
     Arts martiaux historiques européens — épée longue, rapière,
     épée-bocle — enseignés depuis 1995.
-  fee: '**150 $** / 12 sem.'
   essai:
     action: essai-cours
     label: Essayer un cours

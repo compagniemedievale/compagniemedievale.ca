@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 import {
   currentSession,
   dayShort,
+  heroFee,
   parseClubMetadata,
+  priceLine,
   readClubMetadata,
   timeShort,
   todayIso,
@@ -36,12 +38,23 @@ const sixVenues = [
     : aVenue(key),
 );
 
+const aPrice = (overrides: Record<string, unknown> = {}): Record<string, unknown> => ({
+  label: 'Session complète de 12 semaines',
+  amount: 150,
+  short: '12 sem.',
+  ...overrides,
+});
+
 function aSession(overrides: Record<string, unknown> = {}): Record<string, unknown> {
   return {
     key: 'standard',
     startsOn: '2026-09-08',
     endsOn: '2027-06-19',
     slots: [{ day: 'Jeudi', startTime: '20:00', endTime: '22:00', venue: 'st-brendan' }],
+    prices: [
+      aPrice(),
+      aPrice({ label: 'Cours à l’unité', amount: 20, short: undefined }),
+    ],
     ...overrides,
   };
 }
@@ -56,6 +69,7 @@ const ete = aSession({
   slots: [
     { day: 'Samedi', startTime: '10:00', endTime: '12:00', venue: 'parc-pere-marquette' },
   ],
+  prices: [aPrice({ label: 'Session complète (3 mois)', short: '3 mois' })],
 });
 
 function sourceOf(sessions: unknown[], venues: unknown[] = sixVenues): string {
@@ -254,6 +268,70 @@ describe('parseClubMetadata', () => {
     ).toThrow('needs a non-empty slot on Jeudi.startTime.');
   });
 
+  it('rejects a session without prices, a bad amount or a missing short label', () => {
+    expect(() => parseClubMetadata(sourceOf([aSession({ prices: [] }), ete]))).toThrow(
+      'needs at least one price in session standard.',
+    );
+
+    expect(() =>
+      parseClubMetadata(
+        sourceOf([
+          aSession({
+            prices: [
+              aPrice({ amount: '150 $' }),
+              aPrice({ label: 'Cours à l’unité', amount: 20, short: undefined }),
+            ],
+          }),
+          ete,
+        ]),
+      ),
+    ).toThrow(
+      'needs session standard.prices[0].amount to be an amount in dollars, a positive number.',
+    );
+
+    expect(() =>
+      parseClubMetadata(sourceOf([aSession({ prices: [aPrice({ amount: 0 })] }), ete])),
+    ).toThrow(
+      'needs session standard.prices[0].amount to be an amount in dollars, a positive number.',
+    );
+
+    expect(() =>
+      parseClubMetadata(
+        sourceOf([
+          aSession({
+            prices: [
+              aPrice({ short: undefined }),
+              aPrice({ amount: 20, label: 'Cours à l’unité', short: undefined }),
+            ],
+          }),
+          ete,
+        ]),
+      ),
+    ).toThrow(
+      'needs exactly one price with a short label in session standard (the home hero shows it).',
+    );
+
+    expect(() =>
+      parseClubMetadata(
+        sourceOf([
+          aSession({
+            prices: [
+              aPrice(),
+              aPrice({ label: 'Cours à l’unité', amount: 20, short: '20 $' }),
+            ],
+          }),
+          ete,
+        ]),
+      ),
+    ).toThrow(
+      'needs exactly one price with a short label in session standard (the home hero shows it).',
+    );
+
+    expect(() =>
+      parseClubMetadata(sourceOf([aSession({ prices: [aPrice({ label: '' })] }), ete])),
+    ).toThrow('needs a non-empty session standard.prices[0].label.');
+  });
+
   it('reads the committed club.yml and validates it', () => {
     expect(readClubMetadata().sessions.map((session) => session.key)).toEqual([
       'standard',
@@ -305,6 +383,26 @@ describe('labels and helpers', () => {
 
   it('turns an instant into the ISO date of the day', () => {
     expect(todayIso(Date.parse('2026-12-04T23:30:00Z'))).toBe('2026-12-04');
+  });
+
+  it('writes a price line and the hero fee from the session data', () => {
+    const { sessions } = parseClubMetadata(validSource());
+    const standardSession = sessions[0];
+
+    expect(standardSession).toBeDefined();
+    expect(priceLine(standardSession.prices[0])).toBe(
+      'Session complète de 12 semaines : 150 $',
+    );
+    expect(heroFee(standardSession)).toEqual({ amount: '150 $', short: '12 sem.' });
+    expect(heroFee(sessions[1])).toEqual({ amount: '150 $', short: '3 mois' });
+  });
+
+  it('refuses a hero fee on a session whose prices carry no short label', () => {
+    const { sessions } = parseClubMetadata(validSource());
+
+    expect(() =>
+      heroFee({ ...sessions[0], prices: [{ label: 'Session complète', amount: 150 }] }),
+    ).toThrow('needs session standard to give one price a short label.');
   });
 
   it('finds a venue by key and fails loudly on an unknown one', () => {

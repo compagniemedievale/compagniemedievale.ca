@@ -3,7 +3,12 @@
 // produisent des PageCard ordinaires (un intertitre et son Markdown) que les
 // gabarits ContactPage et StandardPage rendent directement.
 
-import { readClubMetadata, venueByKey, type ClubVenueData } from './club-metadata.ts';
+import {
+  priceLine,
+  readClubMetadata,
+  venueByKey,
+  type ClubVenueData,
+} from './club-metadata.ts';
 import type { PageCard, PageContent } from './content.ts';
 import { uiStrings } from './ui-strings.ts';
 
@@ -61,10 +66,11 @@ function contactVenueCard(
   return { heading: card.heading, text: parts.join('\n\n') };
 }
 
-/** La carte d'horaire d'une session : ses créneaux viennent du fichier de
- * données, le texte de l'éditeur (les tarifs) passe entre les créneaux et les
- * lieux, et la note de session — le parc et la pluie, l'été — termine la
- * carte. L'intertitre est celui que l'éditeur a écrit. */
+/** La carte d'horaire d'une session : ses créneaux et ses tarifs viennent
+ * du fichier de données, le texte de l'éditeur (prose, sans tarif) passe
+ * entre les créneaux et les tarifs, et la note de session — le parc et la
+ * pluie, l'été — termine la carte. L'intertitre est celui que l'éditeur a
+ * écrit. */
 function clubSessionCard(
   sessionKey: string,
   heading: string,
@@ -89,6 +95,8 @@ function clubSessionCard(
   }
 
   parts.push(
+    `### ${uiStrings.sessionPricesHeading}`,
+    session.prices.map((price) => `- ${priceLine(price)}`).join('\n'),
     `### ${uiStrings.sessionVenueHeading}`,
     session.slots
       .map((slot) => {

@@ -23,6 +23,18 @@ sessions:
         endTime: '18:15'
         venue: centre-du-plateau
 
+    # Les tarifs de la session, tels qu'ils s'affichent sur la page Horaires
+    # et dans le « tarif en bref » du hero de l'accueil. Le `short` est la
+    # durée abrégée de la session complète, celui du hero.
+    prices:
+      - label: Session complète de 12 semaines
+        amount: 150
+        short: 12 sem.
+      - label: Cours à l'unité pour les visiteurs
+        amount: 20
+      - label: Participation aux semaines de combat libre (dernière de chaque session) pour les externes
+        amount: 10
+
   # L'été : horaires allégés, samedi au parc.
   - key: ete
     startsOn: '2027-06-22'
@@ -43,6 +55,13 @@ sessions:
         startTime: '10:00'
         endTime: '12:00'
         venue: parc-pere-marquette
+
+    prices:
+      - label: Session complète (3 mois)
+        amount: 150
+        short: 3 mois
+      - label: Cours à l'unité pour les visiteurs
+        amount: 10
 
 venues:
   - key: st-brendan

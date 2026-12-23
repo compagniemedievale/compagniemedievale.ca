@@ -833,9 +833,11 @@ components:
           Compose automatiquement les horaires et les lieux depuis Données du
           club.
       - name: text
-        label: Tarifs et précisions
+        label: Précisions
         type: rich-text
-        description: Inséré entre les horaires et les lieux de la session.
+        description: >-
+          Prose insérée entre les horaires et les tarifs de la session — les
+          tarifs eux-mêmes viennent de Horaire des sessions (club.yml).
 
   # Un membre de l'équipe : son portrait et sa biographie.
   page-instructor:
@@ -895,6 +897,10 @@ components:
         component: club-slot
         label: Créneaux
         list: true
+      - name: prices
+        component: club-price
+        label: Tarifs
+        list: true
 
   # Un créneau de pratique : un jour, une heure, un lieu déclaré.
   club-slot:
@@ -928,6 +934,29 @@ components:
               centre-st-lambert,
               parc-pere-marquette,
             ]
+
+  # Un tarif de la session : sa ligne de texte et son montant. Un seul tarif
+  # par session porte la durée abrégée — celle du « tarif en bref » du hero
+  # de l'accueil (« 150 $ / 12 sem. »).
+  club-price:
+    type: object
+    fields:
+      - name: label
+        label: Libellé
+        type: string
+        required: true
+        description: 'La ligne du tarif, sans le montant — ex. « Session complète de 12 semaines ».'
+      - name: amount
+        label: Montant ($)
+        type: number
+        required: true
+        description: Le montant en dollars, un nombre — le site écrit « 150 $ ».
+      - name: short
+        label: Durée abrégée (accueil)
+        type: string
+        description: >-
+          Sur un seul tarif : la durée qui suit le montant dans le hero de
+          l'accueil, ex. « 12 sem. ».
 
   # Un lieu de pratique : nom, adresse, saison et repères d'accès. Le lien
   # Google Maps se dérive de l'adresse au build. La clé est fixe — les
@@ -990,15 +1019,6 @@ components:
         type: string
         required: true
         description: La phrase de présentation du carton.
-      - name: fee
-        label: Tarif en bref
-        type: rich-text
-        required: true
-        description: >-
-          La dernière ligne de la liste des horaires — le gras fait partie du
-          texte, ex. « **150 $** / 12 sem. ».
-        options:
-          media: false
       - name: essai
         component: layout-hero-action
         label: Bouton principal
