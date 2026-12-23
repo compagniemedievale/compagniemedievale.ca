@@ -100,6 +100,18 @@ content:
       # Horaires & tarifs. Le fichier n'est pas une page : ses listes se
       # remplissent champ par champ, et le build refuse un lieu inconnu ou
       # des dates qui se chevauchent, donc une sauvegarde fautive ne publie pas.
+      #
+      # Les données se lient d'un endroit à l'autre par une clé — un
+      # identifiant stable : chaque session porte la sienne (`standard`,
+      # `ete`), chaque lieu aussi (`st-brendan`, `centre-du-plateau`…). Un
+      # créneau nomme son lieu par cette clé, une carte d'Horaires & tarifs
+      # nomme sa session par la sienne, et le calendrier public rattache ses
+      # événements aux lieux par les mêmes clés. Dans Pages CMS, ces champs
+      # affichent un nom lisible (« Été », « Parc du Père Marquette ») : c'est
+      # la clé qui est enregistrée. Corriger le nom, l'adresse ou le texte d'un
+      # lieu ne casse rien ; changer une clé demande un développeur, car le
+      # site tient la liste fermée (lib/club-metadata.ts) et refuse au build
+      # une clé qu'il ne connaît pas.
       - name: donnees-club
         label: Horaire des sessions
         type: file
@@ -119,14 +131,17 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: '{index}. {key}'
+                # Les résumés lisent les valeurs enregistrées : la clé d'une
+                # session n'est qu'un identifiant (« standard »), donc on
+                # montre ses dates, qui la distinguent d'une session à l'autre.
+                summary: '{index}. {startsOn} → {endsOn}'
           - name: venues
             component: club-venue
             label: Lieux de pratique
             list:
               collapsible:
                 collapsed: true
-                summary: '{index}. {key}'
+                summary: '{index}. {name}'
 
       # La mise en page du site : le nom, le sous-titre et les liens du haut
       # de l'en-tête, les textes du pied de page — identité, présentation,
@@ -816,7 +831,7 @@ components:
         required: true
 
   # Une carte d'Horaires & Tarifs : les créneaux et les lieux viennent de
-  # Données du club ; le texte libre porte les tarifs entre les deux.
+  # Horaire des sessions ; le texte libre porte les précisions entre les deux.
   session-card:
     type: object
     fields:
@@ -824,14 +839,19 @@ components:
         label: Intertitre
         type: string
         required: true
+      # Le lien vers une session : la valeur enregistrée est sa clé
+      # (`standard`, `ete`), l'option affiche le nom lisible de la session.
       - name: session
         label: Session du club
         type: select
         options:
-          values: [standard, ete]
+          values:
+            - { value: standard, label: 'Session régulière (automne–printemps)' }
+            - { value: ete, label: 'Été' }
         description: >-
-          Compose automatiquement les horaires et les lieux depuis Données du
-          club.
+          La session de Horaire des sessions dont cette carte tire ses
+          horaires, ses lieux et ses tarifs. Le choix est enregistré par la clé
+          de la session (standard ou ete).
       - name: text
         label: Précisions
         type: rich-text
@@ -871,12 +891,22 @@ components:
   club-session:
     type: object
     fields:
+      # La clé est l'identifiant stable de la session : les cartes d'Horaires
+      # & tarifs (champ « Session du club ») et le choix de la session
+      # courante s'y rattachent. Les options portent un nom lisible ; c'est la
+      # valeur (`standard`, `ete`) qui est enregistrée dans club.yml.
       - name: key
         label: Session
         type: select
         default: standard
         options:
-          values: [standard, ete]
+          values:
+            - { value: standard, label: 'Session régulière (automne–printemps)' }
+            - { value: ete, label: 'Été' }
+        description: >-
+          L'identifiant de la session, auquel les cartes d'Horaires & tarifs se
+          rattachent. Le site ne connaît que ces deux clés : une autre valeur
+          fait échouer le build.
       - name: startsOn
         label: Premier jour
         type: date
@@ -921,19 +951,24 @@ components:
         type: string
         required: true
         description: 'Format 24 h : 22:00'
+      # Le lieu de ce créneau, choisi dans la liste des « Lieux de pratique »
+      # ci-dessus : la valeur enregistrée est la clé du lieu (`st-brendan`…),
+      # l'option affiche son nom.
       - name: venue
         label: Lieu
         type: select
         options:
           values:
-            [
-              st-brendan,
-              centre-du-plateau,
-              college-rosemont,
-              centre-cartier,
-              centre-st-lambert,
-              parc-pere-marquette,
-            ]
+            - { value: st-brendan, label: 'Gymnase de la paroisse St-Brendan' }
+            - { value: centre-du-plateau, label: 'Centre du Plateau' }
+            - { value: college-rosemont, label: 'Collège Rosemont' }
+            - { value: centre-cartier, label: 'Centre Cartier' }
+            - { value: centre-st-lambert, label: 'Centre de loisirs de St-Lambert' }
+            - { value: parc-pere-marquette, label: 'Parc du Père Marquette' }
+        description: >-
+          Le lieu de ce créneau, choisi dans les Lieux de pratique de Horaire
+          des sessions. Corriger le nom ou l'adresse d'un lieu ne change rien
+          ici : le lien passe par sa clé.
 
   # Un tarif de la session : sa ligne de texte et son montant. Un seul tarif
   # par session porte la durée abrégée — celle du « tarif en bref » du hero
@@ -965,19 +1000,26 @@ components:
   club-venue:
     type: object
     fields:
+      # L'identité du lieu dans les données : c'est la clé que les créneaux
+      # (`club-slot.venue`) et le calendrier public visent. Son libellé
+      # ci-dessous ne donne pas le nom du lieu — celui s'écrit dans « Nom
+      # complet » et « Nom court », que l'éditeur corrige librement.
       - name: key
-        label: Lieu
+        label: Identifiant du lieu
         type: select
         options:
           values:
-            [
-              st-brendan,
-              centre-du-plateau,
-              college-rosemont,
-              centre-cartier,
-              centre-st-lambert,
-              parc-pere-marquette,
-            ]
+            - { value: st-brendan, label: 'Gymnase de la paroisse St-Brendan' }
+            - { value: centre-du-plateau, label: 'Centre du Plateau' }
+            - { value: college-rosemont, label: 'Collège Rosemont' }
+            - { value: centre-cartier, label: 'Centre Cartier' }
+            - { value: centre-st-lambert, label: 'Centre de loisirs de St-Lambert' }
+            - { value: parc-pere-marquette, label: 'Parc du Père Marquette' }
+        description: >-
+          L'identifiant de ce lieu, auquel les créneaux des sessions et le
+          calendrier public se rattachent. C'est la clé qui est enregistrée ;
+          une clé que le site ne connaît pas fait échouer le build. Le nom
+          public du lieu se règle dans les champs ci-dessous.
       - name: name
         label: Nom complet
         type: string

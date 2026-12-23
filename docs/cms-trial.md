@@ -27,6 +27,21 @@ name an upload `portrait-<name>.jpg` and the build's photo pass
 (`tools/photo-normalize.ts`) brings it into the club pipeline. Nobody types a
 file path.
 
+## Keys that link the data
+
+Data in `content/club.yml` refers to itself by a fixed key, not by a name: a
+session's key (`standard`, `ete`), a venue's key (`st-brendan`,
+`centre-du-plateau`, …). A slot picks its venue by that key, an Horaires & tarifs
+card picks its session by that key, and the public calendar matches its event
+locations against the venue keys (`lib/venues.ts`). In Pages CMS, every field
+that stores a key is a `select` whose `options.values` are `{ value, label }`
+objects: the editor reads a human label (« Été », « Parc du Père Marquette »)
+while the file keeps the key. The lists' collapsed summaries show stored values,
+so they show the venue's `name` and the session's dates rather than the raw key.
+Editing a venue's name, address or text is free; changing a key is a developer
+change — the site holds both lists closed (`lib/club-metadata.ts`) and the build
+refuses a key it does not know.
+
 ## What a bad save does
 
 A missing title, an empty page, malformed structured front matter (a card without
