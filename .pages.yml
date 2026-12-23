@@ -853,7 +853,7 @@ components:
         # donc les portraits déjà publiés (public/photos/portrait-*.jpg) sont
         # visibles, et un envoi atterrit à côté d'eux. Un sous-dossier ouvert au
         # premier clic cacherait ces fichiers, qui ne sont pas dedans.
-        description: "Nommez le fichier portrait-<nom>.jpg (ex. portrait-jerome-vigeant.jpg) : le site reconnaît ce préfixe et l'affiche en portrait. Le bouton Téléverser envoie la photo ; les portraits déjà publiés restent dans la bibliothèque."
+        description: "Une photo JPEG de la personne. « upload » envoie la photo ; « select » choisit une photo déjà publiée dans la bibliothèque. Le site l'affiche en portrait, quel que soit le nom du fichier."
       - name: credit
         label: Crédit photo
         type: string

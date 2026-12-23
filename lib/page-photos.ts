@@ -35,8 +35,11 @@ function resolvePhotoSrc(src: string): string {
  * shape all seven published portraits already have. The Pages CMS media library
  * renames an upload to a URL-safe form but keeps its own name, so a file named
  * `Portrait Jérôme (2).JPG` arrives as `portrait-jerome-2.jpg` and keeps the
- * card; one named anything else reads as a scene. The field's description tells
- * the editor the convention, which is the one thing the CMS cannot enforce.
+ * card; one named anything else reads as a scene. Only a photo written into a
+ * page body goes through this path: the Équipe portraits come from the
+ * instructors list and are sized as portraits whatever their filename
+ * (app/components/pages/team-page.tsx). The wiki tutorial states the prefix
+ * for body photos; the CMS cannot enforce a filename.
  */
 const portraitPrefix = '/photos/portrait-';
 
