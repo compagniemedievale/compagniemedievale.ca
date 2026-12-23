@@ -53,20 +53,29 @@ describe('photo cards', () => {
     expect(html).toContain('loading="lazy"');
   });
 
-  it('leaves a photo without a legend uncaptioned, and keeps portrait class on all portraits', () => {
+  it('leaves a photo without a legend uncaptioned', () => {
     const uncaptioned = render(
       '![Philippe](/photos/portrait-philippe-mandeville-gauthier.jpg)',
     );
-    expect(uncaptioned).toContain('<figure class="gallery-card gallery-portrait">');
+    expect(uncaptioned).toContain('<figure class="gallery-card">');
     expect(uncaptioned).not.toContain('figcaption');
 
     const credited = render(
       '![Jérôme](/photos/portrait-jerome-vigeant.jpg "Photo : Sophie Baillargeon-Laporte")',
     );
-    expect(credited).toContain('<figure class="gallery-card gallery-portrait">');
     expect(credited).toContain(
       '<figcaption class="gallery-caption">Photo : Sophie Baillargeon-Laporte</figcaption>',
     );
+  });
+
+  it('sizes a body photo as a scene whatever its filename', () => {
+    // Un portrait de la bibliothèque posé dans le texte d'une page reste une
+    // scène : seule la liste structurée des instructeurs produit une carte
+    // portrait (app/components/pages/team-page.tsx), jamais le nom du fichier.
+    const html = render('![Philippe](/photos/portrait-philippe-mandeville-gauthier.jpg)');
+
+    expect(html).toContain('<figure class="gallery-card">');
+    expect(html).not.toContain('gallery-portrait');
   });
 
   it('keeps a photo out of its wrapping paragraph, which would be invalid HTML', () => {

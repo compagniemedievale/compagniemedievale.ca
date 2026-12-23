@@ -23,9 +23,10 @@ year or when Pages CMS changes its layout.
 Editors revise existing pages; creating, renaming or deleting routes stays a
 developer change (`operations: false` in `.pages.yml`). Images upload through the
 media library over `public/photos/` — an instructor portrait is an image field;
-name an upload `portrait-<name>.jpg` and the build's photo pass
+an upload keeps whatever name Pages CMS gives it, and the build's photo pass
 (`tools/photo-normalize.ts`) brings it into the club pipeline. Nobody types a
-file path.
+file path, and no filename convention decides how a photo is shown: the field it
+lands in does.
 
 ## Keys that link the data
 

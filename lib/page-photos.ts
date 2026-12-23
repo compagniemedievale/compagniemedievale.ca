@@ -27,22 +27,16 @@ function resolvePhotoSrc(src: string): string {
  * A photo in the body becomes the club's white card: the image in its frame,
  * the caption in the card below it, never text over the photo. The treatment
  * is .gallery-card / .gallery-caption in app/globals.css, shared with the home
- * page gallery. The Markdown title carries the caption; a photo without one
- * (an instructor portrait, named by its own heading) is a .gallery-portrait:
- * the same card, sized for a face rather than a scene.
+ * page gallery. The Markdown title carries the caption; without one the card
+ * has none.
  *
- * A portrait is recognised by its address, /photos/portrait-<name>.jpg — the
- * shape all seven published portraits already have. The Pages CMS media library
- * renames an upload to a URL-safe form but keeps its own name, so a file named
- * `Portrait Jérôme (2).JPG` arrives as `portrait-jerome-2.jpg` and keeps the
- * card; one named anything else reads as a scene. Only a photo written into a
- * page body goes through this path: the Équipe portraits come from the
- * instructors list and are sized as portraits whatever their filename
- * (app/components/pages/team-page.tsx). The wiki tutorial states the prefix
- * for body photos; the CMS cannot enforce a filename.
+ * What the photo IS in the page decides its card, never its filename: a photo
+ * written into a page body is a scene, so it always renders as a .gallery-card.
+ * The instructor portraits — the .gallery-portrait, sized for a face — come
+ * from the Équipe page's structured instructors list
+ * (app/components/pages/team-page.tsx), so no page body ever produces one and
+ * no editor has to think about how a file is named.
  */
-const portraitPrefix = '/photos/portrait-';
-
 function MarkdownPhoto({ src, alt = '', title }: ComponentProps<'img'> & ExtraProps) {
   // React types an image source as string | Blob; a Markdown image is always a
   // URL, so anything else is treated as absent rather than indexed.
@@ -51,11 +45,10 @@ function MarkdownPhoto({ src, alt = '', title }: ComponentProps<'img'> & ExtraPr
   // depuis Pages CMS arrive sans que personne n'ait mis à jour de table, et la
   // page doit réserver sa place quand même.
   const size = publishedPhotoSize(source);
-  const isPortrait = source.startsWith(portraitPrefix);
 
   return createElement(
     'figure',
-    { className: isPortrait ? 'gallery-card gallery-portrait' : 'gallery-card' },
+    { className: 'gallery-card' },
     createElement('img', {
       // An absent source omits the attribute rather than emitting src="",
       // which would make the browser re-request the page.
