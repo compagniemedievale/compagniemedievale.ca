@@ -81,8 +81,9 @@ content:
             label: Description (référencement)
             type: text
             description: >-
-              Une à deux phrases pour les résultats de recherche et les
-              partages, sur une seule ligne.
+              Ne s'affiche pas sur la page : une à deux phrases pour les
+              résultats de recherche et les partages, sur une seule ligne.
+              Vide, la page reprend la description du site.
             required: false
           - name: body
             label: Message
@@ -201,8 +202,9 @@ content:
             label: Description (référencement)
             type: text
             description: >-
-              Une à deux phrases pour les résultats de recherche et les
-              partages, sur une seule ligne.
+              Ne s'affiche pas sur la page : une à deux phrases pour les
+              résultats de recherche et les partages, sur une seule ligne.
+              Vide, la page reprend la description du site.
             required: false
           - name: body
             label: Introduction
@@ -237,8 +239,9 @@ content:
             label: Description (référencement)
             type: text
             description: >-
-              Une à deux phrases pour les résultats de recherche et les
-              partages, sur une seule ligne.
+              Ne s'affiche pas sur la page : une à deux phrases pour les
+              résultats de recherche et les partages, sur une seule ligne.
+              Vide, la page reprend la description du site.
             required: false
           - name: body
             label: Contenu
@@ -273,8 +276,9 @@ content:
             label: Description (référencement)
             type: text
             description: >-
-              Une à deux phrases pour les résultats de recherche et les
-              partages, sur une seule ligne.
+              Ne s'affiche pas sur la page : une à deux phrases pour les
+              résultats de recherche et les partages, sur une seule ligne.
+              Vide, la page reprend la description du site.
             required: false
           - name: body
             label: Contenu
@@ -309,8 +313,9 @@ content:
             label: Description (référencement)
             type: text
             description: >-
-              Une à deux phrases pour les résultats de recherche et les
-              partages, sur une seule ligne.
+              Ne s'affiche pas sur la page : une à deux phrases pour les
+              résultats de recherche et les partages, sur une seule ligne.
+              Vide, la page reprend la description du site.
             required: false
           - name: body
             label: Contenu
@@ -345,8 +350,9 @@ content:
             label: Description (référencement)
             type: text
             description: >-
-              Une à deux phrases pour les résultats de recherche et les
-              partages, sur une seule ligne.
+              Ne s'affiche pas sur la page : une à deux phrases pour les
+              résultats de recherche et les partages, sur une seule ligne.
+              Vide, la page reprend la description du site.
             required: false
           - name: body
             label: Contenu
@@ -381,8 +387,9 @@ content:
             label: Description (référencement)
             type: text
             description: >-
-              Une à deux phrases pour les résultats de recherche et les
-              partages, sur une seule ligne.
+              Ne s'affiche pas sur la page : une à deux phrases pour les
+              résultats de recherche et les partages, sur une seule ligne.
+              Vide, la page reprend la description du site.
             required: false
           - name: body
             label: Contenu
@@ -426,8 +433,9 @@ content:
             label: Description (référencement)
             type: text
             description: >-
-              Une à deux phrases pour les résultats de recherche et les
-              partages, sur une seule ligne.
+              Ne s'affiche pas sur la page : une à deux phrases pour les
+              résultats de recherche et les partages, sur une seule ligne.
+              Vide, la page reprend la description du site.
             required: false
           - name: instructors
             component: page-instructor
@@ -462,8 +470,9 @@ content:
             label: Description (référencement)
             type: text
             description: >-
-              Une à deux phrases pour les résultats de recherche et les
-              partages, sur une seule ligne.
+              Ne s'affiche pas sur la page : une à deux phrases pour les
+              résultats de recherche et les partages, sur une seule ligne.
+              Vide, la page reprend la description du site.
             required: false
           - name: body
             label: Introduction
@@ -498,8 +507,9 @@ content:
             label: Description (référencement)
             type: text
             description: >-
-              Une à deux phrases pour les résultats de recherche et les
-              partages, sur une seule ligne.
+              Ne s'affiche pas sur la page : une à deux phrases pour les
+              résultats de recherche et les partages, sur une seule ligne.
+              Vide, la page reprend la description du site.
             required: false
           - name: body
             label: Contenu
@@ -537,8 +547,9 @@ content:
             label: Description (référencement)
             type: text
             description: >-
-              Une à deux phrases pour les résultats de recherche et les
-              partages, sur une seule ligne.
+              Ne s'affiche pas sur la page : une à deux phrases pour les
+              résultats de recherche et les partages, sur une seule ligne.
+              Vide, la page reprend la description du site.
             required: false
           - name: body
             label: Introduction
@@ -598,8 +609,9 @@ content:
             label: Description (référencement)
             type: text
             description: >-
-              Une à deux phrases pour les résultats de recherche et les
-              partages, sur une seule ligne.
+              Ne s'affiche pas sur la page : une à deux phrases pour les
+              résultats de recherche et les partages, sur une seule ligne.
+              Vide, la page reprend la description du site.
             required: false
           - name: body
             label: Contenu
@@ -640,8 +652,9 @@ content:
             label: Description (référencement)
             type: text
             description: >-
-              Une à deux phrases pour les résultats de recherche et les
-              partages, sur une seule ligne.
+              Ne s'affiche pas sur la page : une à deux phrases pour les
+              résultats de recherche et les partages, sur une seule ligne.
+              Vide, la page reprend la description du site.
             required: false
           - name: body
             label: Contenu
@@ -676,8 +689,9 @@ content:
             label: Description (référencement)
             type: text
             description: >-
-              Une à deux phrases pour les résultats de recherche et les
-              partages, sur une seule ligne.
+              Ne s'affiche pas sur la page : une à deux phrases pour les
+              résultats de recherche et les partages, sur une seule ligne.
+              Vide, la page reprend la description du site.
             required: false
           - name: body
             label: Contenu
@@ -712,8 +726,9 @@ content:
             label: Description (référencement)
             type: text
             description: >-
-              Une à deux phrases pour les résultats de recherche et les
-              partages, sur une seule ligne.
+              Ne s'affiche pas sur la page : une à deux phrases pour les
+              résultats de recherche et les partages, sur une seule ligne.
+              Vide, la page reprend la description du site.
             required: false
           - name: body
             label: Contenu
@@ -748,8 +763,9 @@ content:
             label: Description (référencement)
             type: text
             description: >-
-              Une à deux phrases pour les résultats de recherche et les
-              partages, sur une seule ligne.
+              Ne s'affiche pas sur la page : une à deux phrases pour les
+              résultats de recherche et les partages, sur une seule ligne.
+              Vide, la page reprend la description du site.
             required: false
           - name: body
             label: Contenu
@@ -784,8 +800,9 @@ content:
             label: Description (référencement)
             type: text
             description: >-
-              Une à deux phrases pour les résultats de recherche et les
-              partages, sur une seule ligne.
+              Ne s'affiche pas sur la page : une à deux phrases pour les
+              résultats de recherche et les partages, sur une seule ligne.
+              Vide, la page reprend la description du site.
             required: false
           - name: body
             label: Contenu
